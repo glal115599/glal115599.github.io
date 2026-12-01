@@ -16,6 +16,9 @@
             --text-pure: #ffffff;
             --text-dim: #bbbbbb;
             --border-royal: #333333;
+            --card-glass: rgba(15, 23, 42, 0.95);
+            --inner-glass: rgba(30, 41, 59, 0.85);
+            --gold-bright: #fbbf24;
         }
 
         * {
@@ -33,6 +36,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
         }
 
         header.main-header {
@@ -44,22 +48,25 @@
             width: 100%;
         }
 
-        header.main-header h1 {
-            color: var(--gold-accent);
-            font-size: 2.3rem;
+        header.main-header .main-dept-title {
+            color: var(--gold-light);
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.45rem;
             letter-spacing: 1px;
             text-shadow: 0 5px 15px rgba(212, 175, 55, 0.5);
-            margin-bottom: 0.4rem;
-            line-height: 1.3;
+            line-height: 1.25;
         }
 
-        header.main-header .sub-header-title {
-            color: var(--gold-light);
-            font-size: 1.6rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
+        header.main-header .top-sub-title {
+            color: var(--gold-accent);
+            font-size: 1.2rem;
             letter-spacing: 0.5px;
-            text-shadow: 0 3px 10px rgba(0,0,0,0.8);
+            text-shadow: 0 5px 15px rgba(212, 175, 55, 0.5);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            font-weight: 800;
+            white-space: nowrap;
         }
 
         .header-clocks-wrapper {
@@ -217,6 +224,7 @@
             margin-bottom: 1.2rem;
             display: flex;
             flex-direction: column;
+            position: relative;
         }
 
         .form-row .form-group { margin-bottom: 0; }
@@ -229,7 +237,7 @@
             font-weight: 700;
         }
 
-        input[type="text"], input[type="number"], input[type="date"], select {
+        input[type="text"], input[type="number"], input[type="date"], input[type="time"], select, textarea.note-textarea {
             width: 100%;
             padding: 0.9rem 1rem;
             background-color: var(--midnight-black);
@@ -238,9 +246,16 @@
             color: var(--text-pure);
             font-size: 1.05rem;
             transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
         }
 
-        input:focus {
+        textarea.note-textarea {
+            resize: vertical;
+            min-height: 85px;
+            line-height: 1.6;
+        }
+
+        input:focus, select:focus, textarea.note-textarea:focus {
             outline: none;
             border-color: var(--gold-accent);
             box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
@@ -251,6 +266,95 @@
             color: var(--gold-light);
             background-color: #0c0c0c;
             font-weight: bold;
+        }
+
+        .note-trigger-btn {
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--gold-light);
+            border: 1px dashed rgba(212, 175, 55, 0.5);
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 12px;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .note-trigger-btn:hover {
+            background: rgba(212, 175, 55, 0.16);
+            border-color: var(--gold-accent);
+            color: #ffffff;
+        }
+
+        .note-box-wrapper {
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border-royal);
+        }
+
+        .note-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .note-box-header label {
+            margin: 0;
+            color: var(--gold-light);
+            font-size: 0.98rem;
+        }
+
+        .note-hide-btn {
+            background: transparent;
+            border: 1px solid #444;
+            color: var(--text-dim);
+            border-radius: 6px;
+            padding: 2px 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .note-hide-btn:hover {
+            border-color: var(--gold-accent);
+            color: var(--gold-light);
+        }
+
+        .print-note-box {
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid #444;
+            border-right: 4px solid var(--gold-accent);
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .print-note-title {
+            color: var(--gold-accent);
+            font-size: 0.98rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .print-note-content {
+            color: var(--text-pure);
+            font-size: 0.96rem;
+            font-weight: 600;
+            line-height: 1.65;
+            white-space: pre-line;
+            word-break: break-word;
         }
 
         .btn {
@@ -318,11 +422,12 @@
         .welcome-screen.active { display: flex; }
 
         .welcome-screen h1 {
-            font-size: 2.5rem;
+            font-size: 1.65rem;
             color: var(--gold-accent);
             margin-bottom: 2rem;
-            text-shadow: 0 5px 15px rgba(0,0,0,0.9);
+            text-shadow: 0 4px 12px rgba(0,0,0,0.9);
             line-height: 1.4;
+            font-weight: 800;
         }
 
         .welcome-screen .btn {
@@ -359,6 +464,511 @@
             color: var(--gold-light);
             font-size: 1.8rem;
             pointer-events: none;
+        }
+
+        /* تنسيقات قسم التوثيق (التقرير المصور) */
+        .doc-header {
+            text-align: center;
+            background: linear-gradient(180deg, #0b0b0d 0%, #040405 100%);
+            border: 2px solid var(--gold-accent);
+            border-radius: 18px;
+            padding: 28px 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.95), 0 0 24px rgba(212, 175, 55, 0.14);
+        }
+
+        .doc-header h1 {
+            color: #ffffff;
+            font-size: 2.1rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: 0.4px;
+        }
+
+        .doc-header h2 {
+            color: #ffd700;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .report-title-main {
+            display: inline-block;
+            border: 1.5px solid var(--gold-accent);
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0.16));
+            border-radius: 30px;
+            padding: 10px 42px;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.25rem;
+            box-shadow: inset 0 0 14px rgba(212, 175, 55, 0.18);
+        }
+
+        .doc-meta-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-right: 5px solid var(--gold-bright);
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
+            position: relative;
+        }
+
+        .doc-meta-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; left: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .doc-meta-card .form-group label {
+            font-size: 0.98rem;
+            color: var(--gold-bright);
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .centered-field {
+            align-items: center;
+            text-align: center;
+        }
+
+        .centered-field input {
+            text-align: center;
+        }
+
+        .hijri-picker-input {
+            cursor: pointer;
+            text-align: center;
+            font-weight: 800;
+            color: var(--gold-light) !important;
+        }
+
+        .hijri-popover {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            left: 0;
+            z-index: 50;
+            background: #09090c;
+            border: 1.5px solid var(--gold-accent);
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.95), 0 0 18px rgba(212, 175, 55, 0.25);
+        }
+
+        .hijri-popover.open {
+            display: block;
+        }
+
+        .hijri-wheels {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .hijri-col-label {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            text-align: center;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .hijri-select {
+            padding: 9px 6px !important;
+            font-size: 0.9rem !important;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .hijri-popover-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: space-between;
+        }
+
+        .btn-hijri-today {
+            background: rgba(251, 191, 36, 0.15);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: var(--gold-bright);
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-hijri-done {
+            background: linear-gradient(135deg, var(--gold-accent), var(--gold-dark));
+            border: none;
+            color: #000000;
+            border-radius: 8px;
+            padding: 7px 16px;
+            font-size: 0.88rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .print-only-field {
+            display: none;
+        }
+
+        #locationsContainer {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .location-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            border-right: 6px solid var(--gold-bright);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(212, 175, 55, 0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .location-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; left: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .location-card:hover {
+            border-color: var(--gold-bright);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.95), 0 0 25px rgba(212, 175, 55, 0.22);
+        }
+
+        .loc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            border-bottom: 1px dashed rgba(251, 191, 36, 0.3);
+            padding-bottom: 12px;
+            gap: 10px;
+        }
+
+        .loc-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .loc-title {
+            background: rgba(251, 191, 36, 0.18);
+            padding: 4px 16px;
+            border-radius: 14px;
+            color: var(--gold-bright);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            font-size: 1.05rem;
+            font-weight: 900;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .loc-name-print-badge {
+            display: none;
+        }
+
+        .btn-delete {
+            background: rgba(127, 29, 29, 0.45);
+            color: #fecaca;
+            border: 1px solid #ef4444;
+            padding: 6px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 800;
+            transition: all 0.2s;
+        }
+
+        .btn-delete:hover {
+            background: #991b1b;
+            color: #ffffff;
+        }
+
+        .loc-controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 16px;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 12px 14px;
+            border-radius: 14px;
+        }
+
+        .loc-controls .form-group {
+            flex: 1;
+        }
+
+        .counter-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--midnight-black);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 10px;
+            padding: 6px 12px;
+            width: 100%;
+        }
+
+        .doc-counter-btn {
+            background: linear-gradient(135deg, var(--gold-accent), var(--gold-dark));
+            color: #000000;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-weight: 900;
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .doc-counter-btn:hover {
+            background: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .counter-val {
+            font-weight: 900;
+            font-size: 1.15rem;
+            color: var(--gold-light);
+        }
+
+        .photos-grid {
+            display: grid;
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .photos-grid.count-1 {
+            grid-template-columns: minmax(260px, 500px);
+            justify-content: center;
+        }
+
+        .photos-grid.count-1 .upload-label,
+        .photos-grid.count-1 .preview-img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            height: auto;
+        }
+
+        .photos-grid.count-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .photos-grid.count-2 .upload-label,
+        .photos-grid.count-2 .preview-img {
+            height: 210px;
+        }
+
+        .photos-grid.count-3,
+        .photos-grid.count-4,
+        .photos-grid.count-5,
+        .photos-grid.count-6 {
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        }
+
+        .photo-box {
+            border: 1.5px solid rgba(251, 191, 36, 0.35);
+            border-top: 3px solid var(--gold-bright);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+            background: var(--inner-glass);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .photo-box:hover {
+            border-color: var(--gold-bright);
+        }
+
+        .photo-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        .btn-clear-img {
+            background: rgba(255, 255, 255, 0.08);
+            color: #f4f4f5;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-clear-img:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .upload-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 165px;
+            cursor: pointer;
+            color: var(--gold-bright);
+            font-weight: 800;
+            font-size: 1.05rem;
+            border: 1.5px dashed rgba(251, 191, 36, 0.4);
+            background: rgba(5, 5, 5, 0.6);
+            border-radius: 10px;
+            transition: all 0.25s ease;
+        }
+
+        .upload-label:hover {
+            background: rgba(251, 191, 36, 0.08);
+            border-color: var(--gold-bright);
+        }
+
+        .preview-img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            display: none;
+        }
+
+        .notes-group {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.12);
+        }
+
+        .general-note-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            border-right: 5px solid var(--gold-bright);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
+        }
+
+        .general-note-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .general-note-title {
+            color: var(--gold-bright);
+            font-weight: 800;
+            font-size: 1.05rem;
+        }
+
+        .action-buttons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .action-buttons-grid.single-col {
+            grid-template-columns: 1fr;
+        }
+
+        .btn-add-loc {
+            width: 100%;
+            background: rgba(251, 191, 36, 0.12);
+            border: 2px dashed var(--gold-bright);
+            color: var(--gold-bright);
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .btn-add-loc:hover {
+            background: rgba(251, 191, 36, 0.22);
+        }
+
+        .btn-add-note {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .btn-add-note:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: var(--gold-bright);
+        }
+
+        .btn-add-note.hidden-once {
+            display: none;
+        }
+
+        .btn-doc-print {
+            width: 100%;
+            background: linear-gradient(135deg, #f59e0b, #92400e);
+            color: #ffffff;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 1.25rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .btn-doc-print:hover {
+            background: linear-gradient(135deg, #fbbf24, #b45309);
+        }
+
+        .print-footer-container {
+            display: none;
         }
 
         .actual-strength-box {
@@ -407,6 +1017,25 @@
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
         }
 
+        #display-wrap {
+            max-width: 680px;
+            padding: 18px;
+        }
+
+        #display-wrap .header-section h2 {
+            font-size: 1.45rem;
+        }
+
+        #display-wrap .header-section h3 {
+            font-size: 1.05rem;
+        }
+
+        #display-wrap .global-date-banner {
+            padding: 7px 14px;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+
         .header-section {
             text-align: center;
             margin-bottom: 20px;
@@ -429,13 +1058,8 @@
         }
 
         .header-section::after {
-            content: '';
-            display: block;
-            width: 120px;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #fbbf24, transparent);
-            margin: 10px auto 0;
-            border-radius: 2px;
+            display: none !important;
+            content: none !important;
         }
 
         .comp-title-support-row {
@@ -602,10 +1226,10 @@
         .match-card {
             background: rgba(30, 41, 59, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-right: 6px solid #fbbf24;
-            border-radius: 12px;
-            padding: 15px 20px;
-            margin-bottom: 15px;
+            border-right: 5px solid #fbbf24;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 10px;
             page-break-inside: avoid;
             break-inside: avoid;
         }
@@ -614,56 +1238,69 @@
             display: flex;
             justify-content: flex-end;
             align-items: center;
-            margin-bottom: 10px;
-            padding-bottom: 8px;
+            margin-bottom: 6px;
+            padding-bottom: 5px;
             border-bottom: 1px solid rgba(255,255,255,0.08);
         }
 
         .time-badge {
             background: rgba(251, 191, 36, 0.2);
-            padding: 4px 14px;
-            border-radius: 15px;
+            padding: 2px 10px;
+            border-radius: 12px;
             color: #fbbf24;
             border: 1px solid rgba(251, 191, 36, 0.4);
-            font-size: 1rem;
-            font-weight: 900;
+            font-size: 0.85rem;
+            font-weight: 800;
         }
 
         .teams-display {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            font-size: 1.4rem;
-            font-weight: 900;
-            margin: 15px 0;
+            gap: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin: 8px 0;
             color: #ffffff;
         }
 
-        .team-name { flex: 1; word-break: break-word; }
-        .team-name:first-child { text-align: right; }
-        .team-name:last-child { text-align: left; }
+        .team-name {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .team-name:first-child {
+            text-align: left;
+        }
+
+        .team-name:last-child {
+            text-align: right;
+        }
 
         .team-vs {
             color: #fbbf24;
-            margin: 0 12px;
-            font-size: 1.5rem;
+            margin: 0 4px;
+            font-size: 1.1rem;
             font-style: italic;
             font-weight: 900;
+            flex-shrink: 0;
         }
 
         .meta-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 15px;
+            gap: 6px;
+            margin-top: 8px;
             background: rgba(15, 23, 42, 0.6);
-            padding: 10px;
-            border-radius: 8px;
+            padding: 6px 8px;
+            border-radius: 6px;
         }
 
         .meta-item { text-align: center; }
-        .meta-label { display: block; color: #94a3b8; font-size: 0.8rem; margin-bottom: 2px; }
-        .meta-value { color: #ffffff; font-weight: 700; font-size: 1rem; }
+        .meta-label { display: block; color: #94a3b8; font-size: 0.72rem; margin-bottom: 1px; }
+        .meta-value { color: #ffffff; font-weight: 700; font-size: 0.85rem; }
 
         .match-btn-primary {
             background: linear-gradient(135deg, #f59e0b, #92400e);
@@ -769,17 +1406,29 @@
         }
 
         .signature-line {
-            border-top: 2px solid var(--text-pure);
-            width: 240px;
+            border-top: none !important;
+            width: auto;
+            min-width: 200px;
             margin-top: 2rem;
             text-align: center;
             padding-top: 0.4rem;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--gold-light);
+        }
+
+        @media (max-width: 650px) {
+            .grid-3,
+            .loc-controls,
+            .action-buttons-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 600px) {
-            header.main-header h1 { font-size: 1.5rem; }
-            header.main-header .sub-header-title { font-size: 1.2rem; }
-            .welcome-screen h1 { font-size: 1.9rem; }
+            header.main-header .main-dept-title { font-size: 1.95rem; }
+            header.main-header .top-sub-title { font-size: 1.02rem; }
+            .welcome-screen h1 { font-size: 1.4rem; }
             .card { padding: 1.4rem; }
             .form-row { grid-template-columns: 1fr; gap: 1rem; }
             .form-row.keep-two-cols { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
@@ -790,14 +1439,17 @@
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 10mm;
+                margin: 5mm;
             }
 
-            body {
+            html, body {
                 background: #050505 !important;
                 color: #ffffff !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                line-height: 1.18 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
 
             header.main-header,
@@ -810,6 +1462,7 @@
             .container {
                 padding: 0 !important;
                 max-width: 100% !important;
+                width: 100% !important;
                 margin: 0 !important;
             }
 
@@ -845,53 +1498,460 @@
                 break-inside: avoid;
             }
 
-            .header-section {
-                margin-bottom: 14px !important;
+            #view-matches.active .header-section,
+            #view-dailypower.active .header-section,
+            #view-completion.active .header-section {
+                margin-bottom: 18px !important;
             }
 
-            .header-section h2 {
+            #view-matches.active .header-section h2,
+            #view-dailypower.active .header-section h2,
+            #view-completion.active .header-section h2 {
                 display: block !important;
-                font-size: 1.6rem !important;
+                font-size: 2.3rem !important;
                 color: #fbbf24 !important;
+                font-weight: 900 !important;
+                margin-bottom: 8px !important;
+                line-height: 1.2 !important;
             }
 
-            .global-date-banner {
+            #view-matches.active .header-section h3,
+            #view-dailypower.active .header-section h3,
+            #view-completion.active .header-section h3,
+            #view-completion.active .comp-title-support-row h3 {
+                font-size: 1.75rem !important;
+                color: #ffffff !important;
+                font-weight: 900 !important;
+                margin-top: 4px !important;
+            }
+
+            #view-completion.active .support-print-badge {
+                font-size: 1.35rem !important;
+                padding: 5px 16px !important;
+            }
+
+            #view-matches.active .global-date-banner,
+            #view-dailypower.active .global-date-banner,
+            #view-completion.active .global-date-banner {
                 padding: 8px 15px !important;
                 margin-bottom: 14px !important;
+                font-size: 1.05rem !important;
+            }
+
+            #view-matches.active .match-card {
+                padding: 15px 20px !important;
+                margin-bottom: 15px !important;
+            }
+
+            #view-matches.active .time-badge {
+                padding: 4px 14px !important;
                 font-size: 1rem !important;
             }
 
-            .strength-cards-grid {
+            #view-matches.active .teams-display {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                gap: 16px !important;
+                font-size: 1.5rem !important;
+                margin: 15px 0 !important;
+            }
+
+            #view-matches.active .team-name {
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+            }
+
+            #view-matches.active .team-name:first-child {
+                text-align: left !important;
+            }
+
+            #view-matches.active .team-name:last-child {
+                text-align: right !important;
+            }
+
+            #view-matches.active .team-vs {
+                font-size: 1.55rem !important;
+                margin: 0 6px !important;
+            }
+
+            #view-matches.active .meta-grid {
+                padding: 10px !important;
+                margin-top: 15px !important;
+                gap: 10px !important;
+            }
+
+            #view-matches.active .meta-label {
+                font-size: 0.8rem !important;
+            }
+
+            #view-matches.active .meta-value {
+                font-size: 1rem !important;
+            }
+
+            #view-completion.active .strength-cards-grid {
                 margin-bottom: 12px !important;
             }
 
-            .strength-card-primary,
-            .strength-card-actual {
+            #view-completion.active .strength-card-primary,
+            #view-completion.active .strength-card-actual {
                 padding: 10px !important;
             }
 
-            .strength-card-value {
+            #view-completion.active .strength-card-value {
                 font-size: 1.4rem !important;
             }
 
-            .print-table th,
-            .print-table td {
+            #view-dailypower.active .print-table th,
+            #view-dailypower.active .print-table td,
+            #view-completion.active .print-table th,
+            #view-completion.active .print-table td {
                 padding: 0.45rem 0.6rem !important;
-                font-size: 0.9rem !important;
+                font-size: 0.95rem !important;
             }
 
-            .print-footer {
-                margin-top: 1.5rem !important;
+            #view-matches.active .print-note-box,
+            #view-dailypower.active .print-note-box,
+            #view-completion.active .print-note-box {
+                background: #141414 !important;
+                border-color: #444444 !important;
+                border-right: 4px solid #fbbf24 !important;
+                padding: 10px 14px !important;
+                margin-top: 12px !important;
+            }
+
+            #view-matches.active .print-note-title,
+            #view-dailypower.active .print-note-title,
+            #view-completion.active .print-note-title {
+                color: #fbbf24 !important;
+                font-size: 0.95rem !important;
+            }
+
+            #view-matches.active .print-note-content,
+            #view-dailypower.active .print-note-content,
+            #view-completion.active .print-note-content {
+                color: #ffffff !important;
+                font-size: 0.95rem !important;
+            }
+
+            #view-dailypower.active .print-footer,
+            #view-completion.active .print-footer {
+                margin-top: 1.8rem !important;
                 display: flex !important;
             }
+
+            #view-dailypower.active .signature-line,
+            #view-completion.active .signature-line {
+                border-top: none !important;
+                font-size: 1.3rem !important;
+                font-weight: 900 !important;
+                color: #ffffff !important;
+            }
+
+            /* طباعة قسم التوثيق */
+            #view-documentation.active .btn-delete,
+            #view-documentation.active .btn-clear-img,
+            #view-documentation.active .btn-add-loc,
+            #view-documentation.active .btn-add-note,
+            #view-documentation.active .action-buttons-grid,
+            #view-documentation.active .btn-doc-print,
+            #view-documentation.active .counter-wrapper,
+            #view-documentation.active .photo-box-header,
+            #view-documentation.active .screen-only-field,
+            #view-documentation.active .upload-label,
+            #view-documentation.active .loc-controls,
+            #view-documentation.active .hijri-popover,
+            #view-documentation.active .doc-meta-card::before,
+            #view-documentation.active .location-card::before {
+                display: none !important;
+            }
+
+            #view-documentation.active .print-only-field {
+                display: block !important;
+                background: rgba(15, 23, 42, 0.85) !important;
+                color: #ffffff !important;
+                border: 1px solid rgba(251, 191, 36, 0.35) !important;
+                padding: 3px 8px !important;
+                border-radius: 6px !important;
+                font-size: 0.78rem !important;
+                font-weight: 800 !important;
+                text-align: center !important;
+            }
+
+            #view-documentation.active .loc-name-print-badge {
+                display: inline-block !important;
+                background: rgba(251, 191, 36, 0.2) !important;
+                color: #fbbf24 !important;
+                border: 1.5px solid #fbbf24 !important;
+                padding: 2px 12px !important;
+                border-radius: 12px !important;
+                font-size: 0.85rem !important;
+                font-weight: 900 !important;
+            }
+
+            #view-documentation.active .time-group.empty-time,
+            #view-documentation.active .notes-group.empty-note,
+            #view-documentation.active .general-note-card.empty-note,
+            #view-documentation.active .photo-box.empty-photo,
+            #view-documentation.active #generalNotesContainer.all-empty {
+                display: none !important;
+            }
+
+            #view-documentation.active .doc-header {
+                background: #050507 !important;
+                border: 2px solid #d4af37 !important;
+                border-radius: 10px !important;
+                padding: 6px 10px !important;
+                margin-bottom: 5px !important;
+                box-shadow: none !important;
+            }
+
+            #view-documentation.active .doc-header h1 {
+                color: #ffffff !important;
+                font-size: 1.1rem !important;
+                margin-bottom: 1px !important;
+            }
+
+            #view-documentation.active .doc-header h2 {
+                color: #ffd700 !important;
+                font-size: 0.85rem !important;
+                margin-bottom: 3px !important;
+            }
+
+            #view-documentation.active .report-title-main {
+                background: rgba(212, 175, 55, 0.16) !important;
+                border: 1px solid #d4af37 !important;
+                color: #ffffff !important;
+                padding: 2px 16px !important;
+                font-size: 0.8rem !important;
+            }
+
+            #view-documentation.active .doc-meta-card {
+                background: linear-gradient(90deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.08)) !important;
+                border: 1px solid rgba(251, 191, 36, 0.45) !important;
+                border-right: 5px solid #fbbf24 !important;
+                border-radius: 10px !important;
+                padding: 5px 10px !important;
+                margin-bottom: 6px !important;
+                box-shadow: none !important;
+            }
+
+            #view-documentation.active .grid-3 {
+                grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)) !important;
+                gap: 6px !important;
+            }
+
+            #view-documentation.active .form-group label {
+                color: #fbbf24 !important;
+                font-size: 0.68rem !important;
+                margin-bottom: 2px !important;
+            }
+
+            #view-documentation.active #locationsContainer {
+                display: grid !important;
+                gap: 5px !important;
+                margin-bottom: 5px !important;
+                align-items: stretch !important;
+            }
+
+            #view-documentation.active .location-card {
+                background: rgba(30, 41, 59, 0.92) !important;
+                border: 1.5px solid rgba(251, 191, 36, 0.5) !important;
+                border-right: 5px solid #fbbf24 !important;
+                border-radius: 10px !important;
+                padding: 6px 9px !important;
+                box-shadow: none !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                margin: 0 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+            }
+
+            #view-documentation.active .loc-header {
+                margin-bottom: 4px !important;
+                padding-bottom: 3px !important;
+                justify-content: space-between !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+            }
+
+            #view-documentation.active .loc-title {
+                background: rgba(251, 191, 36, 0.2) !important;
+                border: 1px solid rgba(251, 191, 36, 0.45) !important;
+                color: #fbbf24 !important;
+                padding: 1px 10px !important;
+                border-radius: 10px !important;
+                font-size: 0.8rem !important;
+                font-weight: 800 !important;
+            }
+
+            #view-documentation.active .photo-box {
+                border: 1.5px solid rgba(251, 191, 36, 0.55) !important;
+                padding: 2px !important;
+                border-radius: 6px !important;
+                background: #0a0a0c !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            #view-documentation.active .preview-img {
+                width: 100% !important;
+                object-fit: cover !important;
+                border-radius: 4px !important;
+                border: none !important;
+                display: block !important;
+            }
+
+            #view-documentation.active .photos-grid {
+                display: grid !important;
+                gap: 4px !important;
+                margin-top: 2px !important;
+            }
+
+            #view-documentation.active #locationsContainer.density-1 { grid-template-columns: 1fr !important; }
+            #view-documentation.active #locationsContainer.density-1 .location-card { padding: 10px 12px !important; }
+            #view-documentation.active #locationsContainer.density-1 .loc-title { font-size: 0.95rem !important; }
+            #view-documentation.active #locationsContainer.density-1 .photos-grid.active-1 { grid-template-columns: minmax(240px, 420px) !important; justify-content: center !important; }
+            #view-documentation.active #locationsContainer.density-1 .photos-grid.active-1 .preview-img { aspect-ratio: 1 / 1 !important; height: auto !important; max-height: 140mm !important; }
+            #view-documentation.active #locationsContainer.density-1 .photos-grid.active-2 { grid-template-columns: repeat(2, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-1 .photos-grid.active-2 .preview-img { aspect-ratio: 1 / 1 !important; height: auto !important; max-height: 100mm !important; }
+            #view-documentation.active #locationsContainer.density-1 .photos-grid.active-3 { grid-template-columns: repeat(3, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-1 .photos-grid.active-3 .preview-img { aspect-ratio: 1 / 1 !important; height: auto !important; max-height: 75mm !important; }
+            #view-documentation.active #locationsContainer.density-1 .photos-grid.active-4 { grid-template-columns: repeat(2, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-1 .photos-grid.active-4 .preview-img { aspect-ratio: 1 / 1 !important; height: auto !important; max-height: 68mm !important; }
+            #view-documentation.active #locationsContainer.density-1 .photos-grid.active-5,
+            #view-documentation.active #locationsContainer.density-1 .photos-grid.active-6 { grid-template-columns: repeat(3, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-1 .photos-grid.active-5 .preview-img,
+            #view-documentation.active #locationsContainer.density-1 .photos-grid.active-6 .preview-img { aspect-ratio: 1 / 1 !important; height: auto !important; max-height: 65mm !important; }
+
+            #view-documentation.active #locationsContainer.density-2 { grid-template-columns: 1fr !important; gap: 6px !important; }
+            #view-documentation.active #locationsContainer.density-2 .photos-grid.active-1 { grid-template-columns: minmax(200px, 300px) !important; justify-content: center !important; }
+            #view-documentation.active #locationsContainer.density-2 .photos-grid.active-1 .preview-img { aspect-ratio: 1 / 1 !important; height: 68mm !important; }
+            #view-documentation.active #locationsContainer.density-2 .photos-grid.active-2 { grid-template-columns: repeat(2, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-2 .photos-grid.active-2 .preview-img { aspect-ratio: 1 / 1 !important; height: 60mm !important; }
+            #view-documentation.active #locationsContainer.density-2 .photos-grid.active-3 { grid-template-columns: repeat(3, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-2 .photos-grid.active-3 .preview-img { aspect-ratio: 1 / 1 !important; height: 55mm !important; }
+            #view-documentation.active #locationsContainer.density-2 .photos-grid.active-4,
+            #view-documentation.active #locationsContainer.density-2 .photos-grid.active-5,
+            #view-documentation.active #locationsContainer.density-2 .photos-grid.active-6 { grid-template-columns: repeat(3, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-2 .photos-grid.active-4 .preview-img,
+            #view-documentation.active #locationsContainer.density-2 .photos-grid.active-5 .preview-img,
+            #view-documentation.active #locationsContainer.density-2 .photos-grid.active-6 .preview-img { height: 32mm !important; }
+
+            #view-documentation.active #locationsContainer.density-3-4 { grid-template-columns: repeat(2, 1fr) !important; gap: 5px !important; }
+            #view-documentation.active #locationsContainer.density-3-4.odd-count .location-card:last-child { grid-column: 1 / -1 !important; }
+            #view-documentation.active #locationsContainer.density-3-4 .photos-grid.active-1 { grid-template-columns: minmax(130px, 220px) !important; justify-content: center !important; }
+            #view-documentation.active #locationsContainer.density-3-4 .photos-grid.active-1 .preview-img { aspect-ratio: 1 / 1 !important; height: 58mm !important; }
+            #view-documentation.active #locationsContainer.density-3-4 .photos-grid.active-2 { grid-template-columns: repeat(2, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-3-4 .photos-grid.active-2 .preview-img { aspect-ratio: 1 / 1 !important; height: 50mm !important; }
+            #view-documentation.active #locationsContainer.density-3-4 .photos-grid.active-3 { grid-template-columns: repeat(3, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-3-4 .photos-grid.active-3 .preview-img { aspect-ratio: 1 / 1 !important; height: 40mm !important; }
+            #view-documentation.active #locationsContainer.density-3-4 .photos-grid.active-4,
+            #view-documentation.active #locationsContainer.density-3-4 .photos-grid.active-5,
+            #view-documentation.active #locationsContainer.density-3-4 .photos-grid.active-6 { grid-template-columns: repeat(3, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-3-4 .photos-grid.active-4 .preview-img,
+            #view-documentation.active #locationsContainer.density-3-4 .photos-grid.active-5 .preview-img,
+            #view-documentation.active #locationsContainer.density-3-4 .photos-grid.active-6 .preview-img { height: 28mm !important; }
+
+            #view-documentation.active #locationsContainer.density-5-6 { grid-template-columns: repeat(2, 1fr) !important; gap: 4px !important; }
+            #view-documentation.active #locationsContainer.density-5-6.odd-count .location-card:last-child { grid-column: 1 / -1 !important; }
+            #view-documentation.active #locationsContainer.density-5-6 .location-card { padding: 4px 6px !important; }
+            #view-documentation.active #locationsContainer.density-5-6 .photos-grid.active-1 { grid-template-columns: minmax(100px, 160px) !important; justify-content: center !important; }
+            #view-documentation.active #locationsContainer.density-5-6 .photos-grid.active-1 .preview-img { aspect-ratio: 1 / 1 !important; height: 40mm !important; }
+            #view-documentation.active #locationsContainer.density-5-6 .photos-grid.active-2 { grid-template-columns: repeat(2, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-5-6 .photos-grid.active-2 .preview-img { height: 36mm !important; }
+            #view-documentation.active #locationsContainer.density-5-6 .photos-grid.active-3 { grid-template-columns: repeat(3, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-5-6 .photos-grid.active-3 .preview-img { height: 30mm !important; }
+            #view-documentation.active #locationsContainer.density-5-6 .photos-grid.active-4,
+            #view-documentation.active #locationsContainer.density-5-6 .photos-grid.active-5,
+            #view-documentation.active #locationsContainer.density-5-6 .photos-grid.active-6 { grid-template-columns: repeat(3, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-5-6 .photos-grid.active-4 .preview-img,
+            #view-documentation.active #locationsContainer.density-5-6 .photos-grid.active-5 .preview-img,
+            #view-documentation.active #locationsContainer.density-5-6 .photos-grid.active-6 .preview-img { height: 18mm !important; }
+
+            #view-documentation.active #locationsContainer.density-7-10 { grid-template-columns: repeat(2, 1fr) !important; gap: 3px !important; }
+            #view-documentation.active #locationsContainer.density-7-10.odd-count .location-card:last-child { grid-column: 1 / -1 !important; }
+            #view-documentation.active #locationsContainer.density-7-10 .location-card { padding: 3px 5px !important; border-radius: 8px !important; border-width: 1.5px !important; }
+            #view-documentation.active #locationsContainer.density-7-10 .loc-header { margin-bottom: 1px !important; padding-bottom: 1px !important; }
+            #view-documentation.active #locationsContainer.density-7-10 .loc-title { font-size: 0.68rem !important; }
+            #view-documentation.active #locationsContainer.density-7-10 .loc-name-print-badge { font-size: 0.65rem !important; padding: 0 5px !important; border-width: 1px !important; }
+            #view-documentation.active #locationsContainer.density-7-10 .photos-grid { gap: 2px !important; margin-top: 1px !important; }
+            #view-documentation.active #locationsContainer.density-7-10 .photo-box { padding: 1px !important; border-radius: 4px !important; }
+            #view-documentation.active #locationsContainer.density-7-10 .photos-grid.active-1 { grid-template-columns: minmax(70px, 110px) !important; justify-content: center !important; }
+            #view-documentation.active #locationsContainer.density-7-10 .photos-grid.active-1 .preview-img { height: 24mm !important; }
+            #view-documentation.active #locationsContainer.density-7-10 .photos-grid.active-2 { grid-template-columns: repeat(2, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-7-10 .photos-grid.active-2 .preview-img { height: 24mm !important; }
+            #view-documentation.active #locationsContainer.density-7-10 .photos-grid.active-3 { grid-template-columns: repeat(3, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-7-10 .photos-grid.active-3 .preview-img { height: 24mm !important; }
+            #view-documentation.active #locationsContainer.density-7-10 .photos-grid.active-4,
+            #view-documentation.active #locationsContainer.density-7-10 .photos-grid.active-5,
+            #view-documentation.active #locationsContainer.density-7-10 .photos-grid.active-6 { grid-template-columns: repeat(6, 1fr) !important; }
+            #view-documentation.active #locationsContainer.density-7-10 .photos-grid.active-4 .preview-img,
+            #view-documentation.active #locationsContainer.density-7-10 .photos-grid.active-5 .preview-img,
+            #view-documentation.active #locationsContainer.density-7-10 .photos-grid.active-6 .preview-img { height: 21mm !important; }
+
+            #view-documentation.active .notes-group { margin-top: 3px !important; padding-top: 2px !important; border-top: none !important; }
+            #view-documentation.active .notes-group label { display: none !important; }
+            #view-documentation.active .note-print {
+                font-size: 0.68rem !important;
+                padding: 3px 8px !important;
+                line-height: 1.25 !important;
+                text-align: right !important;
+                background: rgba(15, 23, 42, 0.75) !important;
+                border: 1px solid rgba(251, 191, 36, 0.3) !important;
+                border-right: 3px solid #fbbf24 !important;
+            }
+            #view-documentation.active .note-print .note-prefix { color: #fbbf24 !important; font-weight: 800 !important; }
+
+            #view-documentation.active #generalNotesContainer { display: flex !important; flex-direction: column !important; gap: 3px !important; margin-top: 4px !important; }
+            #view-documentation.active .general-note-card {
+                background: rgba(30, 41, 59, 0.85) !important;
+                border: 1.5px solid rgba(251, 191, 36, 0.5) !important;
+                border-right: 5px solid #fbbf24 !important;
+                border-radius: 8px !important;
+                padding: 4px 8px !important;
+                margin-bottom: 0 !important;
+                box-shadow: none !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            #view-documentation.active .general-note-header { margin-bottom: 2px !important; }
+            #view-documentation.active .general-note-title { color: #fbbf24 !important; font-size: 0.72rem !important; }
+            #view-documentation.active .general-note-print { font-size: 0.72rem !important; padding: 2px 6px !important; text-align: right !important; border: none !important; background: transparent !important; color: #ffffff !important; }
+
+            #view-documentation.active .print-footer-container {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                width: 100% !important;
+                height: 275mm !important;
+                padding: 15px 10px 10px !important;
+                background: #050505 !important;
+                page-break-before: always !important;
+                break-before: page !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            #view-documentation.active .footer-spacer { flex: 1; }
+            #view-documentation.active .footer-main { text-align: center !important; font-size: 4.3rem !important; font-weight: 800 !important; color: #ffffff !important; line-height: 1.25 !important; width: 100% !important; }
+            #view-documentation.active .footer-bottom-wrap { flex: 1; display: flex !important; align-items: flex-end !important; width: 100% !important; }
+            #view-documentation.active .footer-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; font-size: 1.2rem !important; font-weight: 700 !important; color: #fbbf24 !important; }
+            #view-documentation.active .footer-right { text-align: right !important; color: #fbbf24 !important; }
+            #view-documentation.active .footer-left { text-align: left !important; color: #fbbf24 !important; }
         }
     </style>
 </head>
 <body>
 
     <header class="main-header">
-        <h1>شرطة منطقة الجوف   </h1>
-        <div class="sub-header-title">قوة المهمات والواجبات الخاصة  </div>
+        <h1 class="main-dept-title">شرطة منطقة الجوف</h1>
+        <div class="top-sub-title">قوة المهمات والواجبات الخاصة</div>
         <div class="header-clocks-wrapper">
             <div class="analog-clock">
                 <div class="clock-center"></div>
@@ -930,6 +1990,102 @@
                 </div>
                 <div class="card nav-card" onclick="switchView('view-completion')">
                     <h3>التكميل</h3>
+                </div>
+                <div class="card nav-card" onclick="switchView('view-documentation')">
+                    <h3>التوثيق</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم التوثيق: تقرير مصور -->
+        <div id="view-documentation" class="view">
+            <div class="section-header-bar no-print">
+                <h2>التوثيق</h2>
+                <button class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
+            </div>
+
+            <header class="doc-header">
+                <h1>شرطة منطقة الجوف</h1>
+                <h2>قوة المهمات والواجبات الخاصة</h2>
+                <div class="report-title-main">تقرير مصور</div>
+            </header>
+
+            <section class="doc-meta-card">
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label>اليوم</label>
+                        <select id="daySelect" class="screen-only-field">
+                            <option value="الأحد">الأحد</option>
+                            <option value="الإثنين">الإثنين</option>
+                            <option value="الثلاثاء">الثلاثاء</option>
+                            <option value="الأربعاء">الأربعاء</option>
+                            <option value="الخميس">الخميس</option>
+                            <option value="الجمعة">الجمعة</option>
+                            <option value="السبت">السبت</option>
+                        </select>
+                        <div id="printDayText" class="print-only-field"></div>
+                    </div>
+
+                    <div class="form-group" id="hijriDateGroup">
+                        <label>التاريخ</label>
+                        <input
+                            type="text"
+                            id="hijriDateDisplay"
+                            class="hijri-picker-input screen-only-field"
+                            readonly
+                            onclick="toggleHijriPopover(event)"
+                            aria-label="التاريخ الهجري"
+                        >
+                        <div id="hijriPopover" class="hijri-popover" onclick="event.stopPropagation()">
+                            <div class="hijri-wheels">
+                                <div>
+                                    <div class="hijri-col-label">اليوم</div>
+                                    <select id="hijriDaySelect" class="hijri-select" onchange="onHijriWheelChange()"></select>
+                                </div>
+                                <div>
+                                    <div class="hijri-col-label">الشهر</div>
+                                    <select id="hijriMonthSelect" class="hijri-select" onchange="onHijriWheelChange()"></select>
+                                </div>
+                                <div>
+                                    <div class="hijri-col-label">السنة</div>
+                                    <select id="hijriYearSelect" class="hijri-select" onchange="onHijriWheelChange()"></select>
+                                </div>
+                            </div>
+                            <div class="hijri-popover-actions">
+                                <button type="button" class="btn-hijri-today" onclick="setTodayHijri()">اليوم</button>
+                                <button type="button" class="btn-hijri-done" onclick="closeHijriPopover()">تم</button>
+                            </div>
+                        </div>
+                        <div id="printDateHijriText" class="print-only-field"></div>
+                    </div>
+
+                    <div class="form-group time-group" id="timeGroup">
+                        <label>الوقت</label>
+                        <input type="time" id="timeInput" class="screen-only-field">
+                        <div id="printTimeText" class="print-only-field"></div>
+                    </div>
+                </div>
+            </section>
+
+            <div id="locationsContainer"></div>
+
+            <div id="generalNotesContainer"></div>
+
+            <div class="action-buttons-grid" id="actionButtonsGrid">
+                <button type="button" class="btn-add-loc" onclick="addLocation()">+ إضافة موقع آخر</button>
+                <button type="button" class="btn-add-note" id="addGeneralNoteBtn" onclick="addGeneralNote()">+ إضافة ملاحظة عامة</button>
+            </div>
+
+            <button type="button" class="btn-doc-print" onclick="prepareAndPrint()">طباعة التقرير / حفظ PDF</button>
+
+            <div class="print-footer-container">
+                <div class="footer-spacer"></div>
+                <div class="footer-main">والله ولي التوفيق</div>
+                <div class="footer-bottom-wrap">
+                    <div class="footer-bottom">
+                        <div class="footer-right">قوة المهمات والواجبات الخاصة</div>
+                        <div class="footer-left">جهود التوثيق</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -978,8 +2134,18 @@
                     </div>
                 </div>
 
-                <button class="match-btn-secondary" onclick="addEntry()">+ إضافة مباراة أخرى</button>
-                <button class="match-btn-primary" onclick="generateLuxuryDisplay()" style="margin-top: 15px;">عرض الجدول الفاخر</button>
+                <button type="button" class="match-btn-secondary" onclick="addEntry()">+ إضافة مباراة أخرى</button>
+
+                <button type="button" id="matches-note-btn" class="note-trigger-btn" onclick="toggleNoteBox('matches')">+ ملاحظة</button>
+                <div id="matches-note-box" class="note-box-wrapper" style="display: none;">
+                    <div class="note-box-header">
+                        <label for="matches-note-input">ملاحظة (اختياري)</label>
+                        <button type="button" class="note-hide-btn" onclick="toggleNoteBox('matches')">إخفاء</button>
+                    </div>
+                    <textarea id="matches-note-input" class="note-textarea" rows="3" placeholder="اكتب ملاحظتك هنا إن وجدت..."></textarea>
+                </div>
+
+                <button type="button" class="match-btn-primary" onclick="generateLuxuryDisplay()" style="margin-top: 15px;">عرض الجدول</button>
             </div>
 
             <div class="luxury-container" id="display-wrap" style="display: none;">
@@ -990,10 +2156,11 @@
 
                 <div id="global-banner-area"></div>
                 <div id="cards-area"></div>
+                <div id="matches-note-display"></div>
 
                 <div class="no-print-actions">
-                    <button class="match-btn-primary" onclick="window.print()">طباعة السجل</button>
-                    <button class="match-btn-secondary" onclick="resetView('form-wrap', 'display-wrap')">تعديل البيانات</button>
+                    <button type="button" class="match-btn-primary" onclick="window.print()">طباعة السجل</button>
+                    <button type="button" class="match-btn-secondary" onclick="resetView('form-wrap', 'display-wrap')">تعديل البيانات</button>
                 </div>
             </div>
         </div>
@@ -1013,11 +2180,11 @@
                 <div class="form-row keep-two-cols">
                     <div class="form-group">
                         <label>اليوم</label>
-                        <input type="text" id="power-day">
+                        <input type="text" id="power-day" placeholder="مثال: الخميس">
                     </div>
                     <div class="form-group">
                         <label>التاريخ</label>
-                        <input type="text" id="power-date">
+                        <input type="text" id="power-date" placeholder="مثال: 1448/6/2 هـ">
                     </div>
                 </div>
                 <div class="form-row">
@@ -1037,10 +2204,40 @@
                     </div>
                     <div class="form-group">
                         <label>أشخاص مطلوبين (اختياري)</label>
-                        <input type="number" id="power-wanted" placeholder="اتركه فارغاً إذا لم يوجد" min="0">
+                        <input type="number" id="power-wanted" placeholder="اتركه فارغاً أو صفر" min="0">
                     </div>
                 </div>
-                <button class="match-btn-primary" onclick="generatePowerDisplay()" style="margin-top: 15px;">عرض التقرير الفاخر</button>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ضبط مخدرات (اختياري)</label>
+                        <input type="number" id="power-drugs" placeholder="اتركه فارغاً أو صفر" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>ضبط مركبة مطلوبة (اختياري)</label>
+                        <input type="number" id="power-vehicle" placeholder="اتركه فارغاً أو صفر" min="0">
+                    </div>
+                </div>
+                <div class="form-row keep-two-cols">
+                    <div class="form-group">
+                        <label>مسمى المخالفة (اختياري)</label>
+                        <input type="text" id="power-custom-name" placeholder="اكتب مسمى المخالفة">
+                    </div>
+                    <div class="form-group">
+                        <label>عدد المخالفات (اختياري)</label>
+                        <input type="number" id="power-custom-count" placeholder="اتركه فارغاً أو صفر" min="0">
+                    </div>
+                </div>
+
+                <button type="button" id="power-note-btn" class="note-trigger-btn" onclick="toggleNoteBox('power')">+ ملاحظة</button>
+                <div id="power-note-box" class="note-box-wrapper" style="display: none;">
+                    <div class="note-box-header">
+                        <label for="power-note-input">ملاحظة (اختياري)</label>
+                        <button type="button" class="note-hide-btn" onclick="toggleNoteBox('power')">إخفاء</button>
+                    </div>
+                    <textarea id="power-note-input" class="note-textarea" rows="3" placeholder="اكتب ملاحظتك هنا إن وجدت..."></textarea>
+                </div>
+
+                <button type="button" class="match-btn-primary" onclick="generatePowerDisplay()" style="margin-top: 15px;">عرض التقرير</button>
             </div>
 
             <div class="luxury-container" id="power-display-wrap" style="display: none;">
@@ -1050,6 +2247,7 @@
                 </div>
                 <div id="power-banner-area"></div>
                 <div id="power-table-area"></div>
+                <div id="power-note-display"></div>
 
                 <div class="print-footer">
                     <div></div>
@@ -1057,8 +2255,8 @@
                 </div>
 
                 <div class="no-print-actions">
-                    <button class="match-btn-primary" onclick="window.print()">طباعة التقرير</button>
-                    <button class="match-btn-secondary" onclick="resetView('power-form-wrap', 'power-display-wrap')">تعديل البيانات</button>
+                    <button type="button" class="match-btn-primary" onclick="window.print()">طباعة التقرير</button>
+                    <button type="button" class="match-btn-secondary" onclick="resetView('power-form-wrap', 'power-display-wrap')">تعديل البيانات</button>
                 </div>
             </div>
         </div>
@@ -1159,6 +2357,30 @@
                         </div>
                         <div id="names-courses" class="names-inputs-container"></div>
                     </div>
+
+                    <div class="comp-category-box" data-cat="application">
+                        <div class="comp-category-header">
+                            <label>تطبيق</label>
+                            <div class="small-counter-group">
+                                <button type="button" class="counter-btn" onclick="adjustCount('application', -1)">-</button>
+                                <input type="number" id="count-application" class="counter-input small-input" value="0" min="0" onchange="updateNameInputs('application')">
+                                <button type="button" class="counter-btn" onclick="adjustCount('application', 1)">+</button>
+                            </div>
+                        </div>
+                        <div id="names-application" class="names-inputs-container"></div>
+                    </div>
+
+                    <div class="comp-category-box" data-cat="transfer">
+                        <div class="comp-category-header">
+                            <label>تعدية</label>
+                            <div class="small-counter-group">
+                                <button type="button" class="counter-btn" onclick="adjustCount('transfer', -1)">-</button>
+                                <input type="number" id="count-transfer" class="counter-input small-input" value="0" min="0" onchange="updateNameInputs('transfer')">
+                                <button type="button" class="counter-btn" onclick="adjustCount('transfer', 1)">+</button>
+                            </div>
+                        </div>
+                        <div id="names-transfer" class="names-inputs-container"></div>
+                    </div>
                 </div>
                 
                 <div class="actual-strength-box">
@@ -1180,7 +2402,16 @@
                     </div>
                 </div>
 
-                <button class="match-btn-primary" style="margin-top: 1.8rem;" onclick="generateCompletionDisplay()">عرض تقرير التكميل الفاخر</button>
+                <button type="button" id="comp-note-btn" class="note-trigger-btn" onclick="toggleNoteBox('comp')">+ ملاحظة</button>
+                <div id="comp-note-box" class="note-box-wrapper" style="display: none;">
+                    <div class="note-box-header">
+                        <label for="comp-note-input">ملاحظة (اختياري)</label>
+                        <button type="button" class="note-hide-btn" onclick="toggleNoteBox('comp')">إخفاء</button>
+                    </div>
+                    <textarea id="comp-note-input" class="note-textarea" rows="3" placeholder="اكتب ملاحظتك هنا إن وجدت..."></textarea>
+                </div>
+
+                <button type="button" class="match-btn-primary" style="margin-top: 1.8rem;" onclick="generateCompletionDisplay()">عرض تقرير التكميل</button>
             </div>
 
             <!-- عرض التقرير النهائي للتكميل -->
@@ -1194,6 +2425,7 @@
                 </div>
                 <div id="comp-banner-area"></div>
                 <div id="comp-table-area"></div>
+                <div id="comp-note-display"></div>
 
                 <div class="print-footer">
                     <div></div>
@@ -1201,14 +2433,60 @@
                 </div>
 
                 <div class="no-print-actions">
-                    <button class="match-btn-primary" onclick="window.print()">طباعة التقرير</button>
-                    <button class="match-btn-secondary" onclick="resetView('comp-form-wrap', 'comp-display-wrap')">تعديل البيانات</button>
+                    <button type="button" class="match-btn-primary" onclick="window.print()">طباعة التقرير</button>
+                    <button type="button" class="match-btn-secondary" onclick="resetView('comp-form-wrap', 'comp-display-wrap')">تعديل البيانات</button>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        window.toggleNoteBox = function(sectionKey) {
+            const box = document.getElementById(`${sectionKey}-note-box`);
+            const btn = document.getElementById(`${sectionKey}-note-btn`);
+            const input = document.getElementById(`${sectionKey}-note-input`);
+            if (!box) return;
+
+            const isHidden = box.style.display === 'none' || box.style.display === '';
+            if (isHidden) {
+                box.style.display = 'block';
+                if (btn) btn.style.display = 'none';
+                if (input) input.focus();
+            } else {
+                if (input) input.value = '';
+                box.style.display = 'none';
+                if (btn) btn.style.display = 'inline-flex';
+            }
+        };
+
+        function renderNoteSection(sectionKey, displayElementId) {
+            const target = document.getElementById(displayElementId);
+            const input = document.getElementById(`${sectionKey}-note-input`);
+            if (!target) return;
+
+            const noteValue = input ? input.value.trim() : '';
+            if (!noteValue) {
+                target.innerHTML = '';
+                return;
+            }
+
+            target.innerHTML = `
+                <div class="print-note-box">
+                    <div class="print-note-title">ملاحظة</div>
+                    <div class="print-note-content">${escapeHtml(noteValue)}</div>
+                </div>
+            `;
+        }
+
         window.switchView = function(viewId) {
             document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
             const targetView = document.getElementById(viewId);
@@ -1252,14 +2530,6 @@
             const dateString = now.toLocaleDateString('ar-SA', optionsDate);
             const staticDateDisplay = document.getElementById('static-date-display');
             if(staticDateDisplay) staticDateDisplay.innerText = dateString;
-
-            const dayName = now.toLocaleDateString('ar-SA', { weekday: 'long' });
-            const dayNumber = now.toLocaleDateString('ar-SA', { day: 'numeric', month: 'numeric', year: 'numeric' });
-
-            const powerDay = document.getElementById('power-day');
-            const powerDate = document.getElementById('power-date');
-            if(powerDay && !powerDay.value) powerDay.value = dayName;
-            if(powerDate && !powerDate.value) powerDate.value = dayNumber;
         }
 
         setInterval(updateClockAndDate, 1000);
@@ -1299,8 +2569,8 @@
             const bannerArea = document.getElementById('global-banner-area');
             bannerArea.innerHTML = `
                 <div class="global-date-banner">
-                    <span>📅 ${globalDay}</span>
-                    <span>الموافق: ${globalDate}</span>
+                    <span>اليوم: ${escapeHtml(globalDay)}</span>
+                    <span>التاريخ: ${escapeHtml(globalDate)}</span>
                 </div>
             `;
 
@@ -1319,21 +2589,23 @@
                 card.className = 'match-card';
                 card.innerHTML = `
                     <div class="match-header">
-                        <span class="time-badge">⏰ ${time}</span>
+                        <span class="time-badge">⏰ ${escapeHtml(time)}</span>
                     </div>
                     <div class="teams-display">
-                        <div class="team-name">${t1}</div>
+                        <div class="team-name">${escapeHtml(t1)}</div>
                         <div class="team-vs">VS</div>
-                        <div class="team-name">${t2}</div>
+                        <div class="team-name">${escapeHtml(t2)}</div>
                     </div>
                     <div class="meta-grid">
-                        <div class="meta-item"><span class="meta-label">اللعبة</span><span class="meta-value">${game}</span></div>
-                        <div class="meta-item"><span class="meta-label">الدرجة</span><span class="meta-value">${grade}</span></div>
-                        <div class="meta-item"><span class="meta-label">الموقع</span><span class="meta-value">${loc}</span></div>
+                        <div class="meta-item"><span class="meta-label">اللعبة</span><span class="meta-value">${escapeHtml(game)}</span></div>
+                        <div class="meta-item"><span class="meta-label">الدرجة</span><span class="meta-value">${escapeHtml(grade)}</span></div>
+                        <div class="meta-item"><span class="meta-label">الموقع</span><span class="meta-value">${escapeHtml(loc)}</span></div>
                     </div>
                 `;
                 cardsArea.appendChild(card);
             }
+
+            renderNoteSection('matches', 'matches-note-display');
 
             document.getElementById('form-wrap').style.display = 'none';
             document.getElementById('display-wrap').style.display = 'block';
@@ -1367,7 +2639,7 @@
                 const div = document.createElement('div');
                 div.className = 'name-input-item';
                 div.innerHTML = `
-                    <input type="text" class="name-field-${category}" placeholder="أدخل اسم الفرد رقم ${i + 1}" value="${val}">
+                    <input type="text" class="name-field-${category}" placeholder="أدخل اسم الفرد رقم ${i + 1}" value="${escapeHtml(val)}">
                 `;
                 container.appendChild(div);
             }
@@ -1382,8 +2654,10 @@
             const duties = parseInt(document.getElementById('count-duties').value) || 0;
             const detention = parseInt(document.getElementById('count-detention').value) || 0;
             const courses = parseInt(document.getElementById('count-courses').value) || 0;
+            const application = parseInt(document.getElementById('count-application').value) || 0;
+            const transfer = parseInt(document.getElementById('count-transfer').value) || 0;
 
-            const nonPresent = absent + leaves + sick + duties + detention + courses;
+            const nonPresent = absent + leaves + sick + duties + detention + courses + application + transfer;
             const actual = total - nonPresent;
 
             document.getElementById('comp-actual').value = actual;
@@ -1391,36 +2665,159 @@
 
         calculateActualStrength();
 
-        window.generatePowerDisplay = function() {
-            const day = document.getElementById('power-day').value || '---';
-            const date = document.getElementById('power-date').value || '---';
-            const violators = document.getElementById('power-violators').value || 0;
-            const traffic = document.getElementById('power-traffic').value || 0;
-            const publicViolations = document.getElementById('power-public').value || 0;
-            const wantedInput = document.getElementById('power-wanted').value;
+        window.generateCompletionDisplay = function() {
+            const total = parseInt(document.getElementById('comp-total').value) || 0;
+            const support = parseInt(document.getElementById('comp-support').value) || 0;
+            const actual = parseInt(document.getElementById('comp-actual').value) || 0;
 
-            document.getElementById('power-banner-area').innerHTML = `
+            const categoriesData = [
+                { key: 'absent', label: 'الغياب' },
+                { key: 'leaves', label: 'الإجازة' },
+                { key: 'sick', label: 'الإجازات المرضية' },
+                { key: 'duties', label: 'الانتدابات' },
+                { key: 'detention', label: 'توقيف' },
+                { key: 'courses', label: 'الدورات' },
+                { key: 'application', label: 'تطبيق' },
+                { key: 'transfer', label: 'تعدية' }
+            ];
+
+            let day = document.getElementById('comp-day-editable').value.trim();
+            let date = document.getElementById('comp-date-editable').value.trim();
+
+            if (!day || !date) {
+                const now = new Date();
+                const fallbackDay = now.toLocaleDateString('ar-SA', { weekday: 'long' });
+                const fallbackDate = now.toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+                if (!day) day = fallbackDay;
+                if (!date) date = fallbackDate;
+            }
+
+            const supportDisplay = document.getElementById('comp-support-display');
+            if (supportDisplay) supportDisplay.innerText = support;
+
+            const bannerArea = document.getElementById('comp-banner-area');
+            bannerArea.innerHTML = `
                 <div class="global-date-banner">
-                    <span>📅 ${day}</span>
-                    <span>الموافق: ${date}</span>
+                    <span>اليوم: ${escapeHtml(day)}</span>
+                    <span>التاريخ: ${escapeHtml(date)}</span>
                 </div>
             `;
 
-            let rowsHtml = `
-                <tr><td>مخالفي نظام الإقامة والعمل</td><td>${violators}</td></tr>
-                <tr><td>المخالفات المرورية</td><td>${traffic}</td></tr>
-                <tr><td>مخالفات الذوق العام</td><td>${publicViolations}</td></tr>
-            `;
+            let rowsHtml = '';
+            categoriesData.forEach(cat => {
+                const count = parseInt(document.getElementById(`count-${cat.key}`).value) || 0;
+                const nameInputs = document.querySelectorAll(`.name-field-${cat.key}`);
+                const names = Array.from(nameInputs)
+                    .map(inp => inp.value.trim())
+                    .filter(val => val !== '');
 
-            if (wantedInput !== '' && parseInt(wantedInput) > 0) {
-                rowsHtml += `<tr><td>أشخاص مطلوبين</td><td>${wantedInput}</td></tr>`;
-            }
+                const namesText = names.length > 0 ? names.join('، ') : '---';
 
-            document.getElementById('power-table-area').innerHTML = `
+                rowsHtml += `
+                    <tr>
+                        <td>${escapeHtml(cat.label)}</td>
+                        <td>${count}</td>
+                        <td>${escapeHtml(namesText)}</td>
+                    </tr>
+                `;
+            });
+
+            const tableArea = document.getElementById('comp-table-area');
+            tableArea.innerHTML = `
+                <div class="strength-cards-grid">
+                    <div class="strength-card-primary">
+                        <div class="strength-card-title">القوة الأساسية (الملاك)</div>
+                        <div class="strength-card-value">${total}</div>
+                    </div>
+                    <div class="strength-card-actual">
+                        <div class="strength-card-title">القوة الفعلية (الموجودة)</div>
+                        <div class="strength-card-value">${actual}</div>
+                    </div>
+                </div>
                 <table class="print-table">
                     <thead>
                         <tr>
-                            <th>نوع المخالفة / النشاط</th>
+                            <th>البند</th>
+                            <th>العدد</th>
+                            <th>الأسماء</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHtml}
+                    </tbody>
+                </table>
+            `;
+
+            renderNoteSection('comp', 'comp-note-display');
+
+            document.getElementById('comp-form-wrap').style.display = 'none';
+            document.getElementById('comp-display-wrap').style.display = 'block';
+        };
+
+        window.generatePowerDisplay = function() {
+            let day = document.getElementById('power-day').value.trim();
+            let date = document.getElementById('power-date').value.trim();
+
+            if (!day || !date) {
+                const now = new Date();
+                if (!day) day = now.toLocaleDateString('ar-SA', { weekday: 'long' });
+                if (!date) date = now.toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+            }
+
+            const violators = parseInt(document.getElementById('power-violators').value) || 0;
+            const traffic = parseInt(document.getElementById('power-traffic').value) || 0;
+            const publicViol = parseInt(document.getElementById('power-public').value) || 0;
+            const wantedRaw = document.getElementById('power-wanted').value.trim();
+            const drugsRaw = document.getElementById('power-drugs').value.trim();
+            const vehicleRaw = document.getElementById('power-vehicle').value.trim();
+            const customName = document.getElementById('power-custom-name').value.trim();
+            const customCountRaw = document.getElementById('power-custom-count').value.trim();
+
+            const bannerArea = document.getElementById('power-banner-area');
+            bannerArea.innerHTML = `
+                <div class="global-date-banner">
+                    <span>اليوم: ${escapeHtml(day)}</span>
+                    <span>التاريخ: ${escapeHtml(date)}</span>
+                </div>
+            `;
+
+            let rows = [
+                { label: 'مخالفي نظام الإقامة والعمل', value: violators },
+                { label: 'المخالفات المرورية', value: traffic },
+                { label: 'مخالفات الذوق العام', value: publicViol }
+            ];
+
+            if (wantedRaw !== '' && (parseInt(wantedRaw) || 0) > 0) {
+                rows.push({ label: 'أشخاص مطلوبين', value: parseInt(wantedRaw) || 0 });
+            }
+            if (drugsRaw !== '' && (parseInt(drugsRaw) || 0) > 0) {
+                rows.push({ label: 'ضبط مخدرات', value: parseInt(drugsRaw) || 0 });
+            }
+            if (vehicleRaw !== '' && (parseInt(vehicleRaw) || 0) > 0) {
+                rows.push({ label: 'ضبط مركبة مطلوبة', value: parseInt(vehicleRaw) || 0 });
+            }
+
+            const customCount = parseInt(customCountRaw) || 0;
+            if (customName || (customCountRaw !== '' && customCount > 0)) {
+                rows.push({
+                    label: customName || 'مخالفة إضافية',
+                    value: customCount
+                });
+            }
+
+            const rowsHtml = rows.map(r => `
+                <tr>
+                    <td>${escapeHtml(r.label)}</td>
+                    <td>${r.value}</td>
+                </tr>
+            `).join('');
+
+            const tableArea = document.getElementById('power-table-area');
+            tableArea.innerHTML = `
+                <table class="print-table">
+                    <thead>
+                        <tr>
+                            <th>البيان</th>
                             <th>العدد</th>
                         </tr>
                     </thead>
@@ -1430,87 +2827,522 @@
                 </table>
             `;
 
+            renderNoteSection('power', 'power-note-display');
+
             document.getElementById('power-form-wrap').style.display = 'none';
             document.getElementById('power-display-wrap').style.display = 'block';
         };
 
-        window.generateCompletionDisplay = function() {
-            const now = new Date();
-            const dayAuto = now.toLocaleDateString('ar-SA', { weekday: 'long' });
-            const dateAuto = now.toLocaleDateString('ar-SA', { day: 'numeric', month: 'numeric', year: 'numeric' });
+        /* منطق قسم التوثيق (التقرير المصور) */
+        let locationCount = 0;
 
-            const dayManual = document.getElementById('comp-day-editable').value;
-            const dateManual = document.getElementById('comp-date-editable').value;
+        const HIJRI_MONTHS = [
+            { num: 1, name: 'محرم' },
+            { num: 2, name: 'صفر' },
+            { num: 3, name: 'ربيع الأول' },
+            { num: 4, name: 'ربيع الآخر' },
+            { num: 5, name: 'جمادى الأولى' },
+            { num: 6, name: 'جمادى الآخرة' },
+            { num: 7, name: 'رجب' },
+            { num: 8, name: 'شعبان' },
+            { num: 9, name: 'رمضان' },
+            { num: 10, name: 'شوال' },
+            { num: 11, name: 'ذو القعدة' },
+            { num: 12, name: 'ذو الحجة' }
+        ];
 
-            const dayToUse = dayManual.trim() !== '' ? dayManual : dayAuto;
-            const dateToUse = dateManual.trim() !== '' ? dateManual : dateAuto;
+        function toArabicDigits(value) {
+            return String(value).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+        }
 
-            const support = document.getElementById('comp-support').value || 0;
-            const total = document.getElementById('comp-total').value || 0;
-            const actual = document.getElementById('comp-actual').value || 0;
+        function formatHijriDateString(day, month, year) {
+            const d = toArabicDigits(String(day).padStart(2, '0'));
+            const m = toArabicDigits(String(month).padStart(2, '0'));
+            const y = toArabicDigits(String(year));
+            return `${y}/${m}/${d}`;
+        }
 
-            document.getElementById('comp-support-display').innerText = support;
+        function gregorianToHijriParts(dateObj) {
+            const formatter = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+                timeZone: 'Asia/Riyadh',
+                year: 'numeric',
+                month: 'numeric',
+                day: 'numeric'
+            });
+            const parts = formatter.formatToParts(dateObj);
+            let year = 1448, month = 6, day = 1;
+            parts.forEach(p => {
+                if (p.type === 'year') year = parseInt(p.value, 10);
+                if (p.type === 'month') month = parseInt(p.value, 10);
+                if (p.type === 'day') day = parseInt(p.value, 10);
+            });
+            return { year, month, day };
+        }
 
-            document.getElementById('comp-banner-area').innerHTML = `
-                <div class="global-date-banner">
-                    <span>📅 ${dayToUse}</span>
-                    <span>الموافق: ${dateToUse}</span>
-                </div>
-            `;
+        function hijriToGregorianDate(hYear, hMonth, hDay) {
+            const approxJDN = Math.floor((11 * hYear + 3) / 30) + 354 * hYear + 30 * hMonth - Math.floor((hMonth - 1) / 2) + hDay + 1948440 - 385;
+            const baseDate = new Date((approxJDN - 2440587.5) * 86400000);
 
-            const getNamesList = (catClass) => {
-                const inputs = document.querySelectorAll(`.${catClass}`);
-                const names = Array.from(inputs).map(inp => inp.value.trim()).filter(n => n !== '');
-                return names.length > 0 ? names.join('، ') : '---';
-            };
+            for (let offset = -5; offset <= 5; offset++) {
+                const candidate = new Date(baseDate.getTime() + offset * 86400000);
+                const h = gregorianToHijriParts(candidate);
+                if (h.year === hYear && h.month === hMonth && h.day === hDay) {
+                    return candidate;
+                }
+            }
+            return baseDate;
+        }
 
-            const absentCount = document.getElementById('count-absent').value || 0;
-            const leavesCount = document.getElementById('count-leaves').value || 0;
-            const sickCount = document.getElementById('count-sick').value || 0;
-            const dutiesCount = document.getElementById('count-duties').value || 0;
-            const detentionCount = document.getElementById('count-detention').value || 0;
-            const coursesCount = document.getElementById('count-courses').value || 0;
+        function populateHijriWheels(selectedYear, selectedMonth, selectedDay) {
+            const daySel = document.getElementById('hijriDaySelect');
+            const monthSel = document.getElementById('hijriMonthSelect');
+            const yearSel = document.getElementById('hijriYearSelect');
 
-            const absentNames = getNamesList('name-field-absent');
-            const leavesNames = getNamesList('name-field-leaves');
-            const sickNames = getNamesList('name-field-sick');
-            const dutiesNames = getNamesList('name-field-duties');
-            const detentionNames = getNamesList('name-field-detention');
-            const coursesNames = getNamesList('name-field-courses');
+            daySel.innerHTML = '';
+            for (let d = 1; d <= 30; d++) {
+                const opt = document.createElement('option');
+                opt.value = String(d);
+                opt.textContent = toArabicDigits(String(d).padStart(2, '0'));
+                daySel.appendChild(opt);
+            }
 
-            document.getElementById('comp-table-area').innerHTML = `
-                <div class="strength-cards-grid">
-                    <div class="strength-card-primary">
-                        <div class="strength-card-title">القوة الأساسية</div>
-                        <div class="strength-card-value">(${total})</div>
-                    </div>
-                    <div class="strength-card-actual">
-                        <div class="strength-card-title">القوة الفعلية</div>
-                        <div class="strength-card-value">(${actual})</div>
-                    </div>
-                </div>
-                <table class="print-table">
-                    <thead>
-                        <tr>
-                            <th>البيان التفصيلي</th>
-                            <th>العدد</th>
-                            <th>الأسماء / التفاصيل</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>الغياب</td><td>${absentCount}</td><td>${absentNames}</td></tr>
-                        <tr><td>الإجازة</td><td>${leavesCount}</td><td>${leavesNames}</td></tr>
-                        <tr><td>الإجازات المرضية</td><td>${sickCount}</td><td>${sickNames}</td></tr>
-                        <tr><td>الانتدابات</td><td>${dutiesCount}</td><td>${dutiesNames}</td></tr>
-                        <tr><td>توقيف</td><td>${detentionCount}</td><td>${detentionNames}</td></tr>
-                        <tr><td>الدورات</td><td>${coursesCount}</td><td>${coursesNames}</td></tr>
-                    </tbody>
-                </table>
-            `;
+            monthSel.innerHTML = '';
+            HIJRI_MONTHS.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = String(m.num);
+                opt.textContent = `${toArabicDigits(String(m.num).padStart(2, '0'))} - ${m.name}`;
+                monthSel.appendChild(opt);
+            });
 
-            document.getElementById('comp-form-wrap').style.display = 'none';
-            document.getElementById('comp-display-wrap').style.display = 'block';
+            yearSel.innerHTML = '';
+            const startYear = Math.min(1440, selectedYear - 5);
+            const endYear = Math.max(1455, selectedYear + 5);
+            for (let y = startYear; y <= endYear; y++) {
+                const opt = document.createElement('option');
+                opt.value = String(y);
+                opt.textContent = toArabicDigits(String(y));
+                yearSel.appendChild(opt);
+            }
+
+            daySel.value = String(selectedDay);
+            monthSel.value = String(selectedMonth);
+            yearSel.value = String(selectedYear);
+        }
+
+        function syncHijriState(year, month, day, syncWeekday = true) {
+            const daySel = document.getElementById('hijriDaySelect');
+            const monthSel = document.getElementById('hijriMonthSelect');
+            const yearSel = document.getElementById('hijriYearSelect');
+
+            if (daySel) daySel.value = String(day);
+            if (monthSel) monthSel.value = String(month);
+            if (yearSel) yearSel.value = String(year);
+
+            const formatted = formatHijriDateString(day, month, year);
+            document.getElementById('hijriDateDisplay').value = formatted;
+            document.getElementById('printDateHijriText').textContent = formatted;
+
+            if (syncWeekday) {
+                const gDate = hijriToGregorianDate(year, month, day);
+                const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+                if (!isNaN(gDate.getTime())) {
+                    document.getElementById('daySelect').value = days[gDate.getDay()];
+                }
+            }
+        }
+
+        window.onHijriWheelChange = function() {
+            const y = parseInt(document.getElementById('hijriYearSelect').value, 10);
+            const m = parseInt(document.getElementById('hijriMonthSelect').value, 10);
+            const d = parseInt(document.getElementById('hijriDaySelect').value, 10);
+            syncHijriState(y, m, d, true);
         };
+
+        window.setTodayHijri = function() {
+            const todayParts = gregorianToHijriParts(new Date());
+            syncHijriState(todayParts.year, todayParts.month, todayParts.day, true);
+        };
+
+        window.toggleHijriPopover = function(event) {
+            if (event) event.stopPropagation();
+            const pop = document.getElementById('hijriPopover');
+            pop.classList.toggle('open');
+        };
+
+        window.closeHijriPopover = function() {
+            const pop = document.getElementById('hijriPopover');
+            if (pop) pop.classList.remove('open');
+        };
+
+        document.addEventListener('click', function(event) {
+            const group = document.getElementById('hijriDateGroup');
+            if (group && !group.contains(event.target)) {
+                window.closeHijriPopover();
+            }
+        });
+
+        function formatArabicTime(timeStr) {
+            if (!timeStr) return '';
+            const [hStr, mStr] = timeStr.split(':');
+            let hour = parseInt(hStr, 10);
+            const minute = mStr || '00';
+            const period = hour >= 12 ? 'م' : 'ص';
+            hour = hour % 12;
+            if (hour === 0) hour = 12;
+            return `${String(hour).padStart(2, '0')}:${minute} ${period}`;
+        }
+
+        function syncPrintFields() {
+            const dayVal = document.getElementById('daySelect').value;
+            const hijriVal = document.getElementById('hijriDateDisplay').value.trim();
+            const timeVal = document.getElementById('timeInput').value;
+            const timeGroup = document.getElementById('timeGroup');
+
+            document.getElementById('printDayText').textContent = dayVal;
+            document.getElementById('printDateHijriText').textContent = hijriVal;
+
+            if (timeVal && timeVal.trim()) {
+                document.getElementById('printTimeText').textContent = formatArabicTime(timeVal);
+                timeGroup.classList.remove('empty-time');
+            } else {
+                document.getElementById('printTimeText').textContent = '';
+                timeGroup.classList.add('empty-time');
+            }
+
+            const locContainer = document.getElementById('locationsContainer');
+            const locationCards = document.querySelectorAll('.location-card');
+            const totalLocations = locationCards.length;
+
+            locContainer.classList.remove(
+                'density-1',
+                'density-2',
+                'density-3-4',
+                'density-5-6',
+                'density-7-10',
+                'odd-count'
+            );
+
+            if (totalLocations === 1) {
+                locContainer.classList.add('density-1');
+            } else if (totalLocations === 2) {
+                locContainer.classList.add('density-2');
+            } else if (totalLocations <= 4) {
+                locContainer.classList.add('density-3-4');
+            } else if (totalLocations <= 6) {
+                locContainer.classList.add('density-5-6');
+            } else {
+                locContainer.classList.add('density-7-10');
+            }
+
+            if (totalLocations > 2 && totalLocations % 2 === 1) {
+                locContainer.classList.add('odd-count');
+            }
+
+            locationCards.forEach(card => {
+                const locInput = card.querySelector('.loc-name-input');
+                const locBadge = card.querySelector('.loc-name-print-badge');
+                if (locInput && locBadge) {
+                    locBadge.textContent = locInput.value.trim() || 'موقع غير محدد';
+                }
+
+                const noteGroup = card.querySelector('.notes-group');
+                const noteInput = card.querySelector('.note-input');
+                const notePrint = card.querySelector('.note-print');
+                if (noteInput && noteGroup) {
+                    const val = noteInput.value.trim();
+                    if (!val) {
+                        noteGroup.classList.add('empty-note');
+                        if (notePrint) notePrint.textContent = '';
+                    } else {
+                        noteGroup.classList.remove('empty-note');
+                        if (notePrint) {
+                            notePrint.innerHTML = '';
+                            const prefixSpan = document.createElement('span');
+                            prefixSpan.className = 'note-prefix';
+                            prefixSpan.textContent = 'ملاحظة: ';
+                            notePrint.appendChild(prefixSpan);
+                            notePrint.appendChild(document.createTextNode(val));
+                        }
+                    }
+                }
+
+                let activePhotosCount = 0;
+                card.querySelectorAll('.photo-box').forEach(box => {
+                    const img = box.querySelector('.preview-img');
+                    const rawSrc = img ? img.getAttribute('src') : '';
+                    const hasImg = Boolean(img && rawSrc && rawSrc.trim() !== '');
+                    box.classList.toggle('empty-photo', !hasImg);
+                    if (hasImg) activePhotosCount++;
+                });
+
+                const photosGrid = card.querySelector('.photos-grid');
+                if (photosGrid) {
+                    photosGrid.classList.remove(
+                        'active-0', 'active-1', 'active-2', 'active-3', 'active-4', 'active-5', 'active-6'
+                    );
+                    photosGrid.classList.add(`active-${activePhotosCount}`);
+                }
+            });
+
+            let hasAnyGeneralNote = false;
+            document.querySelectorAll('.general-note-card').forEach(card => {
+                const noteInput = card.querySelector('.general-note-input');
+                const notePrint = card.querySelector('.general-note-print');
+                if (noteInput) {
+                    const val = noteInput.value.trim();
+                    if (!val) {
+                        card.classList.add('empty-note');
+                        if (notePrint) notePrint.textContent = '';
+                    } else {
+                        hasAnyGeneralNote = true;
+                        card.classList.remove('empty-note');
+                        if (notePrint) notePrint.textContent = val;
+                    }
+                }
+            });
+
+            const genContainer = document.getElementById('generalNotesContainer');
+            if (genContainer) {
+                genContainer.classList.toggle('all-empty', !hasAnyGeneralNote);
+            }
+        }
+
+        function cleanupPrintClasses() {
+            document.querySelectorAll('.empty-time, .empty-note, .empty-photo, .all-empty').forEach(el => {
+                el.classList.remove('empty-time', 'empty-note', 'empty-photo', 'all-empty');
+            });
+            const locContainer = document.getElementById('locationsContainer');
+            if (locContainer) {
+                locContainer.classList.remove(
+                    'density-1', 'density-2', 'density-3-4', 'density-5-6', 'density-7-10', 'odd-count'
+                );
+            }
+            document.querySelectorAll('.photos-grid').forEach(grid => {
+                grid.classList.remove(
+                    'active-0', 'active-1', 'active-2', 'active-3', 'active-4', 'active-5', 'active-6'
+                );
+            });
+        }
+
+        window.addLocation = function(defaultName = '') {
+            const currentLocations = document.querySelectorAll('.location-card').length;
+            if (currentLocations >= 10) {
+                alert('الحد الأقصى هو 10 مواقع في التقرير.');
+                return;
+            }
+
+            locationCount++;
+            const container = document.getElementById('locationsContainer');
+            const locId = `loc_${locationCount}`;
+
+            const card = document.createElement('div');
+            card.className = 'location-card';
+            card.id = locId;
+
+            card.innerHTML = `
+                <div>
+                    <div class="loc-header">
+                        <div class="loc-title-wrap">
+                            <span class="loc-title">الموقع ${currentLocations + 1}</span>
+                            <span class="loc-name-print-badge"></span>
+                        </div>
+                        <button type="button" class="btn-delete" onclick="removeLocation('${locId}')">حذف الموقع</button>
+                    </div>
+
+                    <div class="loc-controls">
+                        <div class="form-group centered-field">
+                            <label>الموقع</label>
+                            <input type="text" class="loc-name-input screen-only-field" placeholder="مثال: منتزه الديدحان">
+                        </div>
+                        <div class="form-group counter-wrapper centered-field">
+                            <label>عدد الصور</label>
+                            <div class="counter-box">
+                                <button type="button" class="doc-counter-btn" onclick="changePhotoCount('${locId}', -1)">-</button>
+                                <span class="counter-val" id="${locId}_count">1</span>
+                                <button type="button" class="doc-counter-btn" onclick="changePhotoCount('${locId}', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="photos-grid count-1" id="${locId}_photos"></div>
+                </div>
+
+                <div class="form-group notes-group" id="${locId}_noteGroup">
+                    <label>ملاحظة الموقع</label>
+                    <input type="text" class="note-input screen-only-field" placeholder="أضف ملاحظة حول الموقع إن وجدت...">
+                    <div class="note-print print-only-field"></div>
+                </div>
+            `;
+
+            const nameInput = card.querySelector('.loc-name-input');
+            if (nameInput && defaultName) {
+                nameInput.value = defaultName;
+            }
+
+            container.appendChild(card);
+            window.renderPhotos(locId, 1);
+            updateLocationNumbers();
+        };
+
+        window.removeLocation = function(locId) {
+            const el = document.getElementById(locId);
+            if (el) {
+                el.remove();
+                updateLocationNumbers();
+            }
+        };
+
+        function updateLocationNumbers() {
+            const cards = document.querySelectorAll('.location-card');
+            cards.forEach((card, index) => {
+                const title = card.querySelector('.loc-title');
+                if (title) title.textContent = `الموقع ${index + 1}`;
+            });
+        }
+
+        function updateGeneralNoteButtonVisibility() {
+            const existingNotes = document.querySelectorAll('.general-note-card').length;
+            const addBtn = document.getElementById('addGeneralNoteBtn');
+            const grid = document.getElementById('actionButtonsGrid');
+
+            if (existingNotes >= 1) {
+                if (addBtn) addBtn.classList.add('hidden-once');
+                if (grid) grid.classList.add('single-col');
+            } else {
+                if (addBtn) addBtn.classList.remove('hidden-once');
+                if (grid) grid.classList.remove('single-col');
+            }
+        }
+
+        window.addGeneralNote = function() {
+            if (document.querySelectorAll('.general-note-card').length >= 1) {
+                updateGeneralNoteButtonVisibility();
+                return;
+            }
+
+            const container = document.getElementById('generalNotesContainer');
+            const noteId = 'gen_note_single';
+
+            const card = document.createElement('div');
+            card.className = 'general-note-card';
+            card.id = noteId;
+
+            card.innerHTML = `
+                <div class="general-note-header">
+                    <span class="general-note-title">ملاحظات عامة</span>
+                    <button type="button" class="btn-delete" onclick="removeGeneralNote('${noteId}')">حذف</button>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="general-note-input screen-only-field" placeholder="أضف ملاحظة عامة للتقرير...">
+                    <div class="general-note-print print-only-field"></div>
+                </div>
+            `;
+
+            container.appendChild(card);
+            updateGeneralNoteButtonVisibility();
+        };
+
+        window.removeGeneralNote = function(noteId) {
+            const el = document.getElementById(noteId);
+            if (el) {
+                el.remove();
+                updateGeneralNoteButtonVisibility();
+            }
+        };
+
+        window.changePhotoCount = function(locId, delta) {
+            const countSpan = document.getElementById(`${locId}_count`);
+            let current = parseInt(countSpan.textContent, 10);
+            let next = current + delta;
+            if (next < 1) next = 1;
+            if (next > 6) next = 6;
+            countSpan.textContent = next;
+            window.renderPhotos(locId, next);
+        };
+
+        window.renderPhotos = function(locId, count) {
+            const grid = document.getElementById(`${locId}_photos`);
+
+            const existingImages = [];
+            grid.querySelectorAll('.preview-img').forEach(img => {
+                const src = img.getAttribute('src') || '';
+                existingImages.push(src);
+            });
+
+            grid.className = 'photos-grid';
+            grid.classList.add(`count-${count}`);
+
+            grid.innerHTML = '';
+            for (let i = 1; i <= count; i++) {
+                const box = document.createElement('div');
+                box.className = 'photo-box';
+                const imgId = `${locId}_img_${i}`;
+                const inputId = `${locId}_file_${i}`;
+                const labelId = `${locId}_lbl_${i}`;
+
+                const savedSrc = existingImages[i - 1] || '';
+
+                box.innerHTML = `
+                    <div class="photo-box-header">
+                        <span>صورة ${i}</span>
+                        <button type="button" class="btn-clear-img" onclick="clearImage('${imgId}', '${inputId}', '${labelId}')">تفريغ</button>
+                    </div>
+                    <label class="upload-label" id="${labelId}" for="${inputId}" style="display: ${savedSrc ? 'none' : 'flex'}">
+                        📷<br>اختر صورة ${i}
+                    </label>
+                    <input type="file" id="${inputId}" accept="image/*" style="display:none" onchange="previewFile(this, '${imgId}', '${labelId}')">
+                    <img id="${imgId}" class="preview-img" src="${savedSrc}" alt="صورة ${i}" style="display: ${savedSrc ? 'block' : 'none'}">
+                `;
+                grid.appendChild(box);
+            }
+        };
+
+        window.previewFile = function(input, imgId, labelId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById(imgId);
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    document.getElementById(labelId).style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        window.clearImage = function(imgId, inputId, labelId) {
+            const img = document.getElementById(imgId);
+            img.removeAttribute('src');
+            img.style.display = 'none';
+            document.getElementById(inputId).value = '';
+            document.getElementById(labelId).style.display = 'flex';
+        };
+
+        window.prepareAndPrint = function() {
+            window.closeHijriPopover();
+            syncPrintFields();
+            window.print();
+        };
+
+        window.addEventListener('beforeprint', function() {
+            const docView = document.getElementById('view-documentation');
+            if (docView && docView.classList.contains('active')) {
+                syncPrintFields();
+            }
+        });
+
+        window.addEventListener('afterprint', cleanupPrintClasses);
+
+        (function initDocumentationSection() {
+            const timeInp = document.getElementById('timeInput');
+            if (timeInp) timeInp.value = '';
+            const todayH = gregorianToHijriParts(new Date());
+            populateHijriWheels(todayH.year, todayH.month, todayH.day);
+            syncHijriState(todayH.year, todayH.month, todayH.day, true);
+            window.addLocation('منتزه الديدحان');
+            updateGeneralNoteButtonVisibility();
+        })();
     </script>
 </body>
 </html>
