@@ -212,6 +212,13 @@
             margin: 0;
         }
 
+        .hub-actions-row {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
         .form-row {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -342,8 +349,6 @@
             background: rgba(30, 41, 59, 0.65);
             border: 1px solid #444;
             border-right: 4px solid var(--gold-accent);
-            page-break-inside: avoid;
-            break-inside: avoid;
         }
 
         .print-note-title {
@@ -530,12 +535,6 @@
             border-radius: 20px 20px 0 0;
         }
 
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 15px;
-        }
-
         .grid-2-meta {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -547,15 +546,6 @@
             color: var(--gold-bright);
             margin-bottom: 8px;
             font-weight: 800;
-        }
-
-        .centered-field {
-            align-items: center;
-            text-align: center;
-        }
-
-        .centered-field input {
-            text-align: center;
         }
 
         .hijri-picker-input {
@@ -638,11 +628,26 @@
             display: none;
         }
 
+        /* =========================================================
+           قسم التوثيق (الشاشة والطباعة)
+           ========================================================= */
+        .doc-slots-hint {
+            background: rgba(251, 191, 36, 0.08);
+            border: 1px dashed rgba(251, 191, 36, 0.4);
+            color: var(--gold-light);
+            border-radius: 12px;
+            padding: 10px 16px;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
         #locationsContainer {
-            display: grid;
-            grid-template-columns: 1fr;
+            display: flex;
+            flex-direction: column;
             gap: 20px;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
         }
 
         .location-card {
@@ -655,7 +660,6 @@
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(212, 175, 55, 0.06);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
             position: relative;
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
@@ -677,10 +681,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             border-bottom: 1px dashed rgba(251, 191, 36, 0.3);
-            padding-bottom: 12px;
+            padding-bottom: 10px;
             gap: 10px;
+            flex-wrap: wrap;
         }
 
         .loc-title-wrap {
@@ -701,8 +706,46 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
         }
 
-        .loc-name-print-badge {
-            display: none;
+        .loc-photo-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(5, 5, 5, 0.65);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            padding: 4px 10px;
+            border-radius: 10px;
+        }
+
+        .loc-photo-controls-label {
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            font-weight: 800;
+        }
+
+        .btn-photo-slot {
+            background: var(--gold-accent);
+            color: #000000;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .btn-photo-slot:hover:not(:disabled) {
+            background: #ffffff;
+            transform: scale(1.06);
+        }
+
+        .btn-photo-slot:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
         }
 
         .btn-delete {
@@ -722,104 +765,39 @@
             color: #ffffff;
         }
 
-        .loc-controls {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            margin-bottom: 16px;
-            align-items: center;
-            background: rgba(15, 23, 42, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 12px 14px;
-            border-radius: 14px;
+        .loc-name-bar {
+            margin-bottom: 14px;
         }
 
-        .loc-controls .form-group {
-            flex: 1;
+        .loc-name-bar label {
+            color: var(--gold-bright);
+            font-size: 0.96rem;
+            margin-bottom: 6px;
         }
 
-        .counter-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: var(--midnight-black);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            border-radius: 10px;
-            padding: 6px 12px;
-            width: 100%;
+        .loc-print-inline-row {
+            display: block;
         }
 
-        .doc-counter-btn {
-            background: linear-gradient(135deg, var(--gold-accent), var(--gold-dark));
-            color: #000000;
-            border: none;
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            font-weight: 900;
-            font-size: 1.25rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
+        .loc-print-label-col {
+            display: none;
         }
 
-        .doc-counter-btn:hover {
-            background: #ffffff;
-            transform: scale(1.05);
-        }
-
-        .counter-val {
-            font-weight: 900;
-            font-size: 1.15rem;
-            color: var(--gold-light);
-        }
-
-        .photos-grid {
+        .photos-grid-4 {
             display: grid;
-            gap: 14px;
-            margin-top: 10px;
-        }
-
-        .photos-grid.count-1 {
-            grid-template-columns: minmax(200px, 240px);
-            justify-content: center;
-        }
-
-        .photos-grid.count-1 .upload-label,
-        .photos-grid.count-1 .preview-img {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            height: auto;
-        }
-
-        .photos-grid.count-2 {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .photos-grid.count-2 .upload-label,
-        .photos-grid.count-2 .preview-img {
-            aspect-ratio: 1 / 1;
-            height: auto;
-        }
-
-        .photos-grid.count-3,
-        .photos-grid.count-4,
-        .photos-grid.count-5,
-        .photos-grid.count-6 {
-            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
         }
 
         .photo-box {
             border: 1.5px solid rgba(251, 191, 36, 0.35);
             border-top: 3px solid var(--gold-bright);
             border-radius: 14px;
-            padding: 12px;
+            padding: 10px;
             text-align: center;
             background: var(--inner-glass);
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
-            transition: border-color 0.25s ease, transform 0.25s ease;
+            transition: border-color 0.25s ease;
         }
 
         .photo-box:hover {
@@ -830,8 +808,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
-            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
             font-weight: 800;
             color: var(--gold-light);
         }
@@ -840,9 +818,9 @@
             background: rgba(255, 255, 255, 0.08);
             color: #f4f4f5;
             border: 1px solid rgba(255, 255, 255, 0.18);
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-size: 0.8rem;
+            padding: 3px 8px;
+            border-radius: 7px;
+            font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
             transition: background 0.2s;
@@ -861,17 +839,24 @@
             height: auto;
             cursor: pointer;
             color: var(--gold-bright);
-            font-weight: 800;
-            font-size: 1.05rem;
-            border: 1.5px dashed rgba(251, 191, 36, 0.4);
+            font-weight: 900;
+            border: 1.5px dashed rgba(251, 191, 36, 0.45);
             background: rgba(5, 5, 5, 0.6);
             border-radius: 10px;
             transition: all 0.25s ease;
         }
 
+        .upload-plus-sign {
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--gold-bright);
+        }
+
         .upload-label:hover {
-            background: rgba(251, 191, 36, 0.08);
+            background: rgba(251, 191, 36, 0.12);
             border-color: var(--gold-bright);
+            transform: scale(1.02);
         }
 
         .preview-img {
@@ -885,7 +870,7 @@
         }
 
         .notes-group {
-            margin-top: 16px;
+            margin-top: 14px;
             padding-top: 12px;
             border-top: 1px dashed rgba(255, 255, 255, 0.12);
         }
@@ -938,8 +923,13 @@
             transition: all 0.25s;
         }
 
-        .btn-add-loc:hover {
+        .btn-add-loc:hover:not(:disabled) {
             background: rgba(251, 191, 36, 0.22);
+        }
+
+        .btn-add-loc:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
 
         .btn-add-note {
@@ -983,7 +973,8 @@
             background: linear-gradient(135deg, #fbbf24, #b45309);
         }
 
-        .print-footer-container {
+        .doc-closing-page .closing-center-box,
+        .doc-closing-page .footer-bottom {
             display: none;
         }
 
@@ -1014,7 +1005,7 @@
         .stadium-bg {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-image: url('https://images.unsplash.com/photo-1508098682722-e99c3a406b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
             background-size: cover;
             background-position: center;
             filter: brightness(0.15);
@@ -1248,29 +1239,8 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-right: 5px solid #fbbf24;
             border-radius: 10px;
-            padding: 10px 14px;
+            padding: 12px 14px;
             margin-bottom: 10px;
-            page-break-inside: avoid;
-            break-inside: avoid;
-        }
-
-        .match-header {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            margin-bottom: 6px;
-            padding-bottom: 5px;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-        }
-
-        .time-badge {
-            background: rgba(251, 191, 36, 0.2);
-            padding: 2px 10px;
-            border-radius: 12px;
-            color: #fbbf24;
-            border: 1px solid rgba(251, 191, 36, 0.4);
-            font-size: 0.85rem;
-            font-weight: 800;
         }
 
         .teams-display {
@@ -1280,7 +1250,7 @@
             gap: 10px;
             font-size: 1.05rem;
             font-weight: 800;
-            margin: 8px 0;
+            margin: 4px 0 8px 0;
             color: #ffffff;
         }
 
@@ -1311,7 +1281,7 @@
 
         .meta-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 6px;
             margin-top: 8px;
             background: rgba(15, 23, 42, 0.6);
@@ -1439,16 +1409,23 @@
             color: var(--gold-light);
         }
 
+        .print-watermark-overlay {
+            display: none;
+        }
+
         @media (max-width: 650px) {
-            .grid-3,
             .grid-2-meta,
-            .loc-controls,
             .action-buttons-grid {
                 grid-template-columns: 1fr;
             }
-            .grid-3 .hijri-popover,
             .grid-2-meta .hijri-popover {
                 min-width: 250px;
+            }
+            .meta-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .photos-grid-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
@@ -1464,12 +1441,12 @@
         }
 
         /* =========================================================
-           تنسيق الطباعة (A4) - بدون التدخل في الكتابة والمسافات
+           تنسيق الطباعة الاحترافي (A4)
            ========================================================= */
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 9mm 10mm;
+                margin: 7mm 9mm;
             }
 
             html, body {
@@ -1477,11 +1454,47 @@
                 color: #f8fafc !important;
                 padding: 0 !important;
                 margin: 0 !important;
-                font-size: 13.5pt !important;
-                line-height: 1.5 !important;
+                width: 100% !important;
+                font-size: 13pt !important;
+                line-height: 1.4 !important;
                 letter-spacing: 0 !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
+            }
+
+            body:not(.printing-doc),
+            body:not(.printing-doc) html {
+                height: 279mm !important;
+                max-height: 279mm !important;
+                overflow: hidden !important;
+            }
+
+            body.printing-doc {
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+            }
+
+            /* الشعار المائي في منتصف كل صفحة عند الطباعة */
+            .print-watermark-overlay {
+                display: flex !important;
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                justify-content: center !important;
+                align-items: center !important;
+                z-index: 9999 !important;
+                pointer-events: none !important;
+            }
+
+            .print-watermark-overlay img {
+                width: 82% !important;
+                max-width: 600px !important;
+                height: auto !important;
+                object-fit: contain !important;
+                opacity: 0.16 !important;
             }
 
             header.main-header,
@@ -1496,6 +1509,14 @@
                 max-width: 100% !important;
                 width: 100% !important;
                 margin: 0 !important;
+                position: relative !important;
+                z-index: 1 !important;
+            }
+
+            body:not(.printing-doc) .container {
+                height: 279mm !important;
+                max-height: 279mm !important;
+                overflow: hidden !important;
             }
 
             .view {
@@ -1504,6 +1525,14 @@
 
             .view.active {
                 display: block !important;
+            }
+
+            body:not(.printing-doc) .view.active {
+                height: 279mm !important;
+                max-height: 279mm !important;
+                overflow: hidden !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
             }
 
             #form-wrap,
@@ -1515,121 +1544,117 @@
                 display: none !important;
             }
 
+            /* الترويسة العلوية المكبّرة في جميع الأقسام */
             .doc-header,
             .header-section {
-                background: linear-gradient(180deg, #0f1218 0%, #06070a 100%) !important;
-                border: 2px solid #d4af37 !important;
-                border-radius: 14px !important;
-                padding: 12px 18px !important;
-                margin-bottom: 12px !important;
+                background: transparent !important;
+                border: none !important;
+                border-radius: 0 !important;
+                padding: 6px 10px 8px 10px !important;
+                margin-bottom: 8px !important;
                 text-align: center !important;
                 box-shadow: none !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
             }
 
             .doc-header .dept-white,
             .header-section .dept-white {
                 display: block !important;
-                font-size: 1.65rem !important;
+                font-size: 2.2rem !important;
                 color: #ffffff !important;
                 font-weight: 900 !important;
                 margin-bottom: 3px !important;
-                line-height: 1.25 !important;
+                line-height: 1.18 !important;
             }
 
             .doc-header .force-gold,
             .header-section .force-gold {
                 display: block !important;
-                font-size: 1.2rem !important;
+                font-size: 1.52rem !important;
                 color: #ffd700 !important;
-                font-weight: 800 !important;
-                margin-bottom: 8px !important;
-                line-height: 1.3 !important;
+                font-weight: 900 !important;
+                margin-bottom: 6px !important;
+                line-height: 1.22 !important;
             }
 
             .report-title-main,
             .section-frame-badge {
                 display: inline-block !important;
-                border: 1.5px solid #d4af37 !important;
-                background: rgba(212, 175, 55, 0.18) !important;
-                border-radius: 22px !important;
-                padding: 4px 24px !important;
-                font-size: 1.12rem !important;
+                border: none !important;
+                background: transparent !important;
+                border-radius: 0 !important;
+                padding: 2px 12px !important;
+                font-size: 1.18rem !important;
                 color: #ffffff !important;
                 font-weight: 900 !important;
+                box-shadow: none !important;
             }
 
             .global-date-banner {
-                background: rgba(251, 191, 36, 0.14) !important;
-                border: 1px solid rgba(251, 191, 36, 0.42) !important;
-                border-right: 5px solid #fbbf24 !important;
-                padding: 9px 16px !important;
-                margin-bottom: 12px !important;
-                border-radius: 10px !important;
+                background: transparent !important;
+                border: none !important;
+                border-radius: 0 !important;
+                padding: 4px 10px !important;
+                margin-bottom: 8px !important;
                 display: flex !important;
                 justify-content: center !important;
                 flex-wrap: wrap !important;
                 gap: 24px !important;
-                font-size: 1.15rem !important;
+                font-size: 1.1rem !important;
                 font-weight: 800 !important;
                 color: #fbbf24 !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
             }
 
             .print-note-box {
-                background: #141923 !important;
-                border: 1px solid rgba(251, 191, 36, 0.4) !important;
-                border-right: 4px solid #fbbf24 !important;
-                border-radius: 10px !important;
-                padding: 10px 14px !important;
-                margin-top: 10px !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
+                background: transparent !important;
+                border: none !important;
+                border-top: 1px solid rgba(251, 191, 36, 0.4) !important;
+                border-radius: 0 !important;
+                padding: 8px 6px !important;
+                margin-top: 8px !important;
             }
 
             .print-note-title {
                 color: #fbbf24 !important;
-                font-size: 1.12rem !important;
+                font-size: 1.05rem !important;
                 font-weight: 900 !important;
-                margin-bottom: 4px !important;
+                margin-bottom: 3px !important;
             }
 
             .print-note-content {
                 color: #ffffff !important;
-                font-size: 1.12rem !important;
+                font-size: 1.05rem !important;
                 font-weight: 700 !important;
-                line-height: 1.5 !important;
+                line-height: 1.4 !important;
             }
 
-            /* =========================================================
-               1. سجل المباريات: كل 10 مباريات في صفحة واحدة
-               ========================================================= */
+            /* 1. سجل المباريات */
             #view-matches.active #display-wrap {
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: flex-start !important;
                 width: 100% !important;
                 max-width: 100% !important;
-                background: #080a0f !important;
+                height: 277mm !important;
+                max-height: 277mm !important;
+                overflow: hidden !important;
+                background: #050505 !important;
                 box-shadow: none !important;
-                border: 2px solid rgba(212, 175, 55, 0.55) !important;
-                border-radius: 14px !important;
-                padding: 12px 14px !important;
+                border: none !important;
+                border-radius: 0 !important;
+                padding: 8px 10px !important;
                 margin: 0 !important;
             }
 
             #view-matches.active #cards-area {
                 display: grid !important;
                 grid-template-columns: 1fr !important;
-                gap: 10px !important;
+                gap: 8px !important;
                 width: 100% !important;
             }
 
             #view-matches.active #cards-area.matches-two-col {
                 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                gap: 10px !important;
+                gap: 8px !important;
             }
 
             #view-matches.active #cards-area.odd-matches .match-card:last-child {
@@ -1641,74 +1666,54 @@
                 flex-direction: column !important;
                 justify-content: space-between !important;
                 margin-bottom: 0 !important;
-                background: #141923 !important;
-                border: 1px solid rgba(251, 191, 36, 0.38) !important;
-                border-right: 5px solid #fbbf24 !important;
-                border-radius: 11px !important;
-                padding: 10px 13px !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-
-            #view-matches.active .match-card.page-break-after-10 {
-                page-break-after: always !important;
-                break-after: page !important;
-            }
-
-            #view-matches.active .match-header {
-                margin-bottom: 5px !important;
-                padding-bottom: 4px !important;
-                border-bottom: 1px dashed rgba(251, 191, 36, 0.25) !important;
-            }
-
-            #view-matches.active .time-badge {
-                font-size: 1rem !important;
-                padding: 2px 11px !important;
-                border-radius: 11px !important;
+                background: rgba(20, 25, 35, 0.55) !important;
+                border: 1px solid #475569 !important;
+                border-radius: 6px !important;
+                padding: 8px 10px !important;
             }
 
             #view-matches.active .teams-display {
-                font-size: 1.24rem !important;
-                margin: 6px 0 !important;
-                gap: 10px !important;
-                line-height: 1.3 !important;
+                font-size: 1.15rem !important;
+                margin: 3px 0 6px 0 !important;
+                gap: 8px !important;
+                line-height: 1.25 !important;
             }
 
             #view-matches.active .team-name {
                 white-space: normal !important;
                 overflow: visible !important;
                 text-overflow: clip !important;
-                line-height: 1.3 !important;
+                line-height: 1.25 !important;
             }
 
             #view-matches.active .team-vs {
-                font-size: 1.18rem !important;
+                font-size: 1.1rem !important;
             }
 
             #view-matches.active .meta-grid {
-                padding: 7px 9px !important;
-                margin-top: 6px !important;
-                gap: 8px !important;
-                border-radius: 8px !important;
-                background: rgba(9, 13, 22, 0.9) !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                padding: 5px 8px !important;
+                margin-top: 4px !important;
+                gap: 6px !important;
+                border-radius: 4px !important;
+                background: rgba(9, 13, 22, 0.55) !important;
+                border: 1px solid #334155 !important;
             }
 
             #view-matches.active .meta-label {
-                font-size: 0.88rem !important;
-                margin-bottom: 2px !important;
+                font-size: 0.8rem !important;
+                margin-bottom: 1px !important;
                 color: #cbd5e1 !important;
                 font-weight: 700 !important;
             }
 
             #view-matches.active .meta-value {
-                font-size: 1.08rem !important;
+                font-size: 0.96rem !important;
                 font-weight: 800 !important;
                 color: #ffffff !important;
             }
 
-            /* =========================================================
-               2. النشاط اليومي والتكميل: صفحة واحدة مريحة للعين
-               ========================================================= */
+            /* 2. النشاط اليومي والتكميل */
             #view-dailypower.active #power-display-wrap,
             #view-completion.active #comp-display-wrap {
                 display: flex !important;
@@ -1716,16 +1721,15 @@
                 justify-content: flex-start !important;
                 width: 100% !important;
                 max-width: 100% !important;
-                max-height: 275mm !important;
+                height: 277mm !important;
+                max-height: 277mm !important;
                 overflow: hidden !important;
-                background: #080a0f !important;
+                background: #050505 !important;
                 box-shadow: none !important;
-                border: 2px solid rgba(212, 175, 55, 0.55) !important;
-                border-radius: 14px !important;
-                padding: 14px 16px !important;
+                border: none !important;
+                border-radius: 0 !important;
+                padding: 8px 10px !important;
                 margin: 0 !important;
-                page-break-after: avoid !important;
-                break-after: page !important;
             }
 
             #view-dailypower.active .print-footer,
@@ -1740,34 +1744,42 @@
             }
 
             #view-completion.active .support-print-badge {
-                font-size: 1.12rem !important;
-                padding: 4px 16px !important;
-                border-radius: 18px !important;
+                background: transparent !important;
+                border: none !important;
+                border-radius: 0 !important;
+                font-size: 1.08rem !important;
+                padding: 2px 8px !important;
+                color: #fbbf24 !important;
             }
 
             #view-completion.active .strength-cards-grid {
                 display: grid !important;
                 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                margin-bottom: 12px !important;
-                gap: 14px !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
+                margin-bottom: 10px !important;
+                gap: 10px !important;
             }
 
             #view-completion.active .strength-card-primary,
             #view-completion.active .strength-card-actual {
-                padding: 10px 14px !important;
-                border-radius: 12px !important;
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 4px 8px !important;
+                border-radius: 0 !important;
             }
 
-            #view-completion.active .strength-card-title {
-                font-size: 1.12rem !important;
-                margin-bottom: 3px !important;
+            #view-completion.active .strength-card-primary .strength-card-title,
+            #view-completion.active .strength-card-actual .strength-card-title {
+                color: #fbbf24 !important;
+                font-size: 1.05rem !important;
+                margin-bottom: 2px !important;
             }
 
-            #view-completion.active .strength-card-value {
-                font-size: 1.75rem !important;
-                line-height: 1.2 !important;
+            #view-completion.active .strength-card-primary .strength-card-value,
+            #view-completion.active .strength-card-actual .strength-card-value {
+                color: #ffffff !important;
+                font-size: 1.55rem !important;
+                line-height: 1.15 !important;
             }
 
             #view-dailypower.active .print-table,
@@ -1775,76 +1787,142 @@
                 width: 100% !important;
                 margin-top: 4px !important;
                 border-collapse: collapse !important;
+                background: rgba(10, 12, 18, 0.55) !important;
+            }
+
+            #view-dailypower.active .print-table th,
+            #view-completion.active .print-table th {
+                background-color: rgba(26, 26, 26, 0.75) !important;
             }
 
             #view-dailypower.active .print-table th,
             #view-dailypower.active .print-table td {
-                padding: 12px 16px !important;
-                font-size: 1.32rem !important;
-                line-height: 1.45 !important;
+                padding: 11px 14px !important;
+                font-size: 1.25rem !important;
+                line-height: 1.4 !important;
                 font-weight: 800 !important;
                 border: 1px solid #475569 !important;
             }
 
             #view-completion.active .print-table th,
             #view-completion.active .print-table td {
-                padding: 8px 12px !important;
-                font-size: 1.18rem !important;
-                line-height: 1.35 !important;
+                padding: 7px 10px !important;
+                font-size: 1.12rem !important;
+                line-height: 1.3 !important;
                 font-weight: 800 !important;
                 border: 1px solid #475569 !important;
             }
 
-            #view-dailypower.active .print-table tr,
-            #view-completion.active .print-table tr {
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
+            /* =========================================================
+               3. قسم التوثيق:
+               - الصفحة الأولى: الترويسة المكبّرة + المواقع (حتى 6 مواقع) + الملاحظة في أسفل الصفحة الأولى
+               - الصفحة الثانية: ختامية ثابتة (والله ولي التوفيق + الخط والتذييل بالأسفل)
+               ========================================================= */
+            #view-documentation.active {
+                display: block !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
             }
 
-            /* =========================================================
-               3. التوثيق: كل 5 مواقع في صفحة + صور مربعة + صفحة 3 للختام
-               ========================================================= */
+            #view-documentation.active .doc-slots-hint,
+            #view-documentation.active .loc-header,
+            #view-documentation.active .loc-name-bar,
             #view-documentation.active .btn-delete,
             #view-documentation.active .btn-clear-img,
             #view-documentation.active .btn-add-loc,
             #view-documentation.active .btn-add-note,
             #view-documentation.active .action-buttons-grid,
             #view-documentation.active .btn-doc-print,
-            #view-documentation.active .counter-wrapper,
             #view-documentation.active .photo-box-header,
             #view-documentation.active .screen-only-field,
             #view-documentation.active .upload-label,
-            #view-documentation.active .loc-controls,
             #view-documentation.active .hijri-popover,
             #view-documentation.active .doc-meta-card::before,
-            #view-documentation.active .location-card::before {
+            #view-documentation.active .location-card::before,
+            #view-documentation.active .general-note-header {
                 display: none !important;
             }
 
+            #view-documentation.active .doc-page-one {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: flex-start !important;
+                height: 280mm !important;
+                max-height: 280mm !important;
+                overflow: hidden !important;
+                box-sizing: border-box !important;
+            }
+
+            #view-documentation.active .doc-page-one .doc-header {
+                padding: 4px 10px 6px 10px !important;
+                margin-bottom: 4px !important;
+            }
+
+            #view-documentation.active .doc-page-one .doc-header .dept-white {
+                font-size: 2.05rem !important;
+                margin-bottom: 2px !important;
+                line-height: 1.15 !important;
+            }
+
+            #view-documentation.active .doc-page-one .doc-header .force-gold {
+                font-size: 1.42rem !important;
+                margin-bottom: 3px !important;
+                line-height: 1.2 !important;
+            }
+
+            #view-documentation.active .doc-page-one .report-title-main {
+                padding: 1px 10px !important;
+                font-size: 1.08rem !important;
+            }
+
+            #view-documentation.active .doc-meta-card {
+                background: transparent !important;
+                border: none !important;
+                border-radius: 0 !important;
+                padding: 2px 10px 5px 10px !important;
+                margin-bottom: 5px !important;
+                box-shadow: none !important;
+            }
+
+            #view-documentation.active .grid-2-meta {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                gap: 28px !important;
+            }
+
+            #view-documentation.active .doc-meta-card .form-group {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 6px !important;
+                margin-bottom: 0 !important;
+            }
+
+            #view-documentation.active .doc-meta-card .form-group label {
+                color: #fbbf24 !important;
+                font-size: 0.98rem !important;
+                font-weight: 800 !important;
+                margin-bottom: 0 !important;
+            }
+
+            #view-documentation.active .doc-meta-card .form-group label::after {
+                content: ':' !important;
+            }
+
             #view-documentation.active .print-only-field {
-                display: block !important;
-                background: rgba(15, 23, 42, 0.9) !important;
+                display: inline-block !important;
+                background: transparent !important;
                 color: #ffffff !important;
-                border: 1px solid rgba(251, 191, 36, 0.45) !important;
-                padding: 5px 12px !important;
-                border-radius: 8px !important;
-                font-size: 1.12rem !important;
+                border: none !important;
+                padding: 0 !important;
+                border-radius: 0 !important;
+                font-size: 0.98rem !important;
                 font-weight: 800 !important;
                 text-align: center !important;
             }
 
-            #view-documentation.active .loc-name-print-badge {
-                display: inline-block !important;
-                background: rgba(251, 191, 36, 0.2) !important;
-                color: #fbbf24 !important;
-                border: 1.5px solid #fbbf24 !important;
-                padding: 2px 12px !important;
-                border-radius: 12px !important;
-                font-size: 1.05rem !important;
-                font-weight: 900 !important;
-            }
-
-            #view-documentation.active .time-group.empty-time,
             #view-documentation.active .notes-group.empty-note,
             #view-documentation.active .general-note-card.empty-note,
             #view-documentation.active .photo-box.empty-photo,
@@ -1852,118 +1930,90 @@
                 display: none !important;
             }
 
-            #view-documentation.active .doc-meta-card {
-                background: rgba(251, 191, 36, 0.13) !important;
-                border: 1px solid rgba(251, 191, 36, 0.45) !important;
-                border-right: 5px solid #fbbf24 !important;
-                border-radius: 12px !important;
-                padding: 9px 14px !important;
-                margin-bottom: 9px !important;
-                box-shadow: none !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-
-            #view-documentation.active .grid-3 {
-                display: grid !important;
-                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
-                gap: 10px !important;
-            }
-
-            #view-documentation.active .form-group {
-                margin-bottom: 0 !important;
-            }
-
-            #view-documentation.active .form-group label {
-                color: #fbbf24 !important;
-                font-size: 0.96rem !important;
-                margin-bottom: 3px !important;
-            }
-
             #view-documentation.active #locationsContainer {
-                display: grid !important;
-                grid-template-columns: 1fr !important;
-                gap: 9px !important;
-                margin-bottom: 9px !important;
-            }
-
-            #view-documentation.active #locationsContainer.doc-two-col {
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                gap: 8px !important;
-            }
-
-            #view-documentation.active #locationsContainer.odd-count .location-card:last-child {
-                grid-column: 1 / -1 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 5px !important;
+                margin-bottom: 0 !important;
+                flex: 0 1 auto !important;
+                justify-content: flex-start !important;
             }
 
             #view-documentation.active .location-card {
-                background: #141923 !important;
-                border: 1.5px solid rgba(251, 191, 36, 0.45) !important;
+                background: rgba(15, 20, 30, 0.78) !important;
+                border: 1.5px solid rgba(251, 191, 36, 0.52) !important;
                 border-right: 5px solid #fbbf24 !important;
                 border-radius: 11px !important;
-                padding: 8px 11px !important;
+                padding: 4px 10px !important;
                 box-shadow: none !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
                 margin: 0 !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
             }
 
-            #view-documentation.active .location-card.page-break-after-5 {
-                page-break-after: always !important;
-                break-after: page !important;
+            #view-documentation.active .loc-print-inline-row {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 12px !important;
+                width: 100% !important;
             }
 
-            #view-documentation.active .loc-header {
-                margin-bottom: 6px !important;
-                padding-bottom: 4px !important;
-                border-bottom: 1px dashed rgba(251, 191, 36, 0.3) !important;
+            #view-documentation.active .loc-print-label-col {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                flex: 0 0 185px !important;
+                max-width: 185px !important;
+                padding-left: 6px !important;
             }
 
-            #view-documentation.active .loc-title {
-                background: rgba(251, 191, 36, 0.2) !important;
-                border: 1px solid rgba(251, 191, 36, 0.45) !important;
-                color: #fbbf24 !important;
-                padding: 2px 12px !important;
-                border-radius: 11px !important;
-                font-size: 1rem !important;
+            #view-documentation.active .loc-name-underlined {
+                display: inline-block !important;
+                font-size: 0.98rem !important;
                 font-weight: 900 !important;
+                color: #ffd700 !important;
+                border-bottom: 2px solid #fbbf24 !important;
+                padding-bottom: 3px !important;
+                line-height: 1.3 !important;
+                word-break: break-word !important;
             }
 
-            #view-documentation.active .photos-grid {
+            #view-documentation.active .photos-grid-4 {
                 display: grid !important;
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                gap: 7px !important;
-                margin-top: 5px !important;
-            }
-
-            #view-documentation.active .photos-grid.active-1 {
-                grid-template-columns: minmax(110px, 145px) !important;
-                justify-content: center !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 6px !important;
+                flex: 1 !important;
+                min-width: 0 !important;
             }
 
             #view-documentation.active .photo-box {
-                border: 1px solid rgba(251, 191, 36, 0.5) !important;
-                padding: 3px !important;
-                border-radius: 8px !important;
-                background: #0a0c10 !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
+                border: 1px solid rgba(251, 191, 36, 0.55) !important;
+                padding: 2px !important;
+                border-radius: 7px !important;
+                background: #080a0e !important;
+                box-shadow: none !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
             }
 
             #view-documentation.active .preview-img {
                 width: 100% !important;
-                aspect-ratio: 1 / 1 !important;
-                height: auto !important;
+                height: 23mm !important;
+                max-height: 23mm !important;
+                aspect-ratio: auto !important;
                 object-fit: cover !important;
-                border-radius: 6px !important;
+                border-radius: 5px !important;
                 border: none !important;
                 display: block !important;
             }
 
             #view-documentation.active .notes-group {
-                margin-top: 6px !important;
-                padding-top: 5px !important;
-                border-top: 1px dashed rgba(255, 255, 255, 0.16) !important;
+                margin-top: 3px !important;
+                padding-top: 3px !important;
+                border-top: 1px dashed rgba(251, 191, 36, 0.28) !important;
             }
 
             #view-documentation.active .notes-group label {
@@ -1971,13 +2021,15 @@
             }
 
             #view-documentation.active .note-print {
-                font-size: 0.98rem !important;
-                padding: 5px 10px !important;
-                line-height: 1.35 !important;
+                display: block !important;
+                font-size: 0.84rem !important;
+                padding: 2px 8px !important;
+                line-height: 1.25 !important;
                 text-align: right !important;
-                background: rgba(15, 23, 42, 0.9) !important;
+                background: rgba(15, 23, 42, 0.72) !important;
                 border: 1px solid rgba(251, 191, 36, 0.4) !important;
                 border-right: 3px solid #fbbf24 !important;
+                border-radius: 6px !important;
             }
 
             #view-documentation.active .note-print .note-prefix {
@@ -1985,93 +2037,99 @@
                 font-weight: 900 !important;
             }
 
+            /* الملاحظة العامة في الصفحة الأولى تحت مسمى "ملاحظة" */
             #view-documentation.active #generalNotesContainer {
                 display: flex !important;
                 flex-direction: column !important;
-                gap: 7px !important;
-                margin-top: 7px !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
+                gap: 6px !important;
+                margin-top: 8px !important;
+                width: 100% !important;
             }
 
             #view-documentation.active .general-note-card {
-                background: #141923 !important;
-                border: 1.5px solid rgba(251, 191, 36, 0.45) !important;
+                background: rgba(15, 20, 30, 0.8) !important;
+                border: 1.5px solid rgba(251, 191, 36, 0.5) !important;
                 border-right: 5px solid #fbbf24 !important;
-                border-radius: 11px !important;
-                padding: 8px 13px !important;
+                border-radius: 10px !important;
+                padding: 6px 12px !important;
                 margin-bottom: 0 !important;
                 box-shadow: none !important;
-                page-break-inside: avoid !important;
                 break-inside: avoid !important;
-            }
-
-            #view-documentation.active .general-note-header {
-                margin-bottom: 4px !important;
-            }
-
-            #view-documentation.active .general-note-title {
-                color: #fbbf24 !important;
-                font-size: 1.02rem !important;
+                page-break-inside: avoid !important;
             }
 
             #view-documentation.active .general-note-print {
-                font-size: 1.02rem !important;
-                padding: 3px 8px !important;
+                display: block !important;
+                font-size: 0.94rem !important;
+                padding: 2px 4px !important;
                 text-align: right !important;
                 border: none !important;
                 background: transparent !important;
                 color: #ffffff !important;
+                line-height: 1.4 !important;
             }
 
-            /* الصفحة الثالثة: الختام */
-            #view-documentation.active .print-footer-container {
+            #view-documentation.active .general-note-print .note-prefix {
+                color: #fbbf24 !important;
+                font-weight: 900 !important;
+            }
+
+            /* الصفحة الثانية: ختامية ثابتة */
+            #view-documentation.active .doc-closing-page {
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: space-between !important;
-                align-items: center !important;
-                width: 100% !important;
-                min-height: 255mm !important;
-                padding: 24px 14px !important;
-                background: #050505 !important;
-                page-break-before: always !important;
+                height: 280mm !important;
+                max-height: 280mm !important;
                 break-before: page !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
+                page-break-before: always !important;
+                padding: 10px 4px 4px 4px !important;
+                box-sizing: border-box !important;
             }
 
-            #view-documentation.active .footer-spacer { flex: 1; }
+            #view-documentation.active .closing-center-box {
+                display: block !important;
+                text-align: center !important;
+                margin: auto 0 !important;
+                padding: 20px !important;
+                border: none !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+            }
+
             #view-documentation.active .footer-main {
                 text-align: center !important;
-                font-size: 3.5rem !important;
+                font-size: 2.15rem !important;
                 font-weight: 900 !important;
                 color: #ffffff !important;
-                line-height: 1.3 !important;
+                line-height: 1.35 !important;
+                margin-bottom: 0 !important;
                 width: 100% !important;
             }
-            #view-documentation.active .footer-bottom-wrap {
-                flex: 1;
-                display: flex !important;
-                align-items: flex-end !important;
-                width: 100% !important;
-            }
+
             #view-documentation.active .footer-bottom {
                 display: flex !important;
                 justify-content: space-between !important;
-                align-items: flex-end !important;
+                align-items: center !important;
                 width: 100% !important;
-                font-size: 1.25rem !important;
+                font-size: 1.12rem !important;
                 font-weight: 800 !important;
                 color: #fbbf24 !important;
-                border-bottom: 2px solid #d4af37 !important;
-                padding-bottom: 10px !important;
+                border-top: 2px solid #d4af37 !important;
+                padding-top: 8px !important;
             }
+
             #view-documentation.active .footer-right { text-align: right !important; color: #fbbf24 !important; }
             #view-documentation.active .footer-left { text-align: left !important; color: #fbbf24 !important; }
         }
     </style>
 </head>
 <body>
+
+    <!-- الشعار المائي الحقيقي (يظهر في منتصف الصفحات عند الطباعة) -->
+    <div class="print-watermark-overlay" id="watermarkOverlay" aria-hidden="true">
+        <img id="watermarkImg" alt="شعار الأمن العام">
+    </div>
 
     <header class="main-header">
         <h1 class="main-dept-title">شرطة منطقة الجوف</h1>
@@ -2103,7 +2161,9 @@
         <div id="view-hub" class="view">
             <div class="section-header-bar">
                 <h2>لوحة التحكم الرئيسية</h2>
-                <button class="btn nav-back" onclick="switchView('view-welcome')">تسجيل الخروج</button>
+                <div class="hub-actions-row">
+                    <button class="btn nav-back" onclick="switchView('view-welcome')">تسجيل الخروج</button>
+                </div>
             </div>
             <div class="nav-grid">
                 <div class="card nav-card" onclick="switchView('view-matches')">
@@ -2128,90 +2188,95 @@
                 <button class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
             </div>
 
-            <header class="doc-header">
-                <div class="dept-white">شرطة منطقة الجوف</div>
-                <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
-                <div class="report-title-main">تقرير مصور</div>
-            </header>
+            <!-- الصفحة الأولى: الترويسة + التاريخ + المواقع (حتى 6 مواقع) + الملاحظة في أسفل الصفحة الأولى -->
+            <div class="doc-page-one">
+                <header class="doc-header">
+                    <div class="dept-white">شرطة منطقة الجوف</div>
+                    <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
+                    <div class="report-title-main">تقرير مصور</div>
+                </header>
 
-            <section class="doc-meta-card">
-                <div class="grid-3">
-                    <div class="form-group">
-                        <label>اليوم</label>
-                        <select id="daySelect" class="screen-only-field shared-day-select">
-                            <option value="الأحد">الأحد</option>
-                            <option value="الإثنين">الإثنين</option>
-                            <option value="الثلاثاء">الثلاثاء</option>
-                            <option value="الأربعاء">الأربعاء</option>
-                            <option value="الخميس">الخميس</option>
-                            <option value="الجمعة">الجمعة</option>
-                            <option value="السبت">السبت</option>
-                        </select>
-                        <div id="printDayText" class="print-only-field"></div>
-                    </div>
-
-                    <div class="form-group" id="hijriDateGroup">
-                        <label>التاريخ</label>
-                        <input
-                            type="text"
-                            id="hijriDateDisplay"
-                            class="hijri-picker-input screen-only-field"
-                            readonly
-                            onclick="toggleHijriPopover(event, 'doc')"
-                            aria-label="التاريخ الهجري"
-                        >
-                        <div id="hijriPopover" class="hijri-popover" onclick="event.stopPropagation()">
-                            <div class="hijri-wheels">
-                                <div>
-                                    <div class="hijri-col-label">اليوم</div>
-                                    <select id="hijriDaySelect" class="hijri-select" onchange="onHijriWheelChange('doc')"></select>
-                                </div>
-                                <div>
-                                    <div class="hijri-col-label">الشهر</div>
-                                    <select id="hijriMonthSelect" class="hijri-select" onchange="onHijriWheelChange('doc')"></select>
-                                </div>
-                                <div>
-                                    <div class="hijri-col-label">السنة</div>
-                                    <select id="hijriYearSelect" class="hijri-select" onchange="onHijriWheelChange('doc')"></select>
-                                </div>
-                            </div>
-                            <div class="hijri-popover-actions">
-                                <button type="button" class="btn-hijri-today" onclick="setTodayHijri('doc')">اليوم</button>
-                                <button type="button" class="btn-hijri-done" onclick="closeHijriPopover()">تم</button>
-                            </div>
+                <section class="doc-meta-card">
+                    <div class="grid-2-meta">
+                        <div class="form-group">
+                            <label>اليوم</label>
+                            <select id="daySelect" class="screen-only-field shared-day-select">
+                                <option value="الأحد">الأحد</option>
+                                <option value="الإثنين">الإثنين</option>
+                                <option value="الثلاثاء">الثلاثاء</option>
+                                <option value="الأربعاء">الأربعاء</option>
+                                <option value="الخميس">الخميس</option>
+                                <option value="الجمعة">الجمعة</option>
+                                <option value="السبت">السبت</option>
+                            </select>
+                            <div id="printDayText" class="print-only-field"></div>
                         </div>
-                        <div id="printDateHijriText" class="print-only-field"></div>
-                    </div>
 
-                    <div class="form-group time-group" id="timeGroup">
-                        <label>الوقت</label>
-                        <input type="time" id="timeInput" class="screen-only-field shared-time-input">
-                        <div id="printTimeText" class="print-only-field"></div>
+                        <div class="form-group" id="hijriDateGroup">
+                            <label>التاريخ</label>
+                            <input
+                                type="text"
+                                id="hijriDateDisplay"
+                                class="hijri-picker-input screen-only-field"
+                                readonly
+                                onclick="toggleHijriPopover(event, 'doc')"
+                                aria-label="التاريخ الهجري"
+                            >
+                            <div id="hijriPopover" class="hijri-popover" onclick="event.stopPropagation()">
+                                <div class="hijri-wheels">
+                                    <div>
+                                        <div class="hijri-col-label">اليوم</div>
+                                        <select id="hijriDaySelect" class="hijri-select" onchange="onHijriWheelChange('doc')"></select>
+                                    </div>
+                                    <div>
+                                        <div class="hijri-col-label">الشهر</div>
+                                        <select id="hijriMonthSelect" class="hijri-select" onchange="onHijriWheelChange('doc')"></select>
+                                    </div>
+                                    <div>
+                                        <div class="hijri-col-label">السنة</div>
+                                        <select id="hijriYearSelect" class="hijri-select" onchange="onHijriWheelChange('doc')"></select>
+                                    </div>
+                                </div>
+                                <div class="hijri-popover-actions">
+                                    <button type="button" class="btn-hijri-today" onclick="setTodayHijri('doc')">اليوم</button>
+                                    <button type="button" class="btn-hijri-done" onclick="closeHijriPopover()">تم</button>
+                                </div>
+                            </div>
+                            <div id="printDateHijriText" class="print-only-field"></div>
+                        </div>
                     </div>
+                </section>
+
+                <div class="doc-slots-hint no-print">
+                    يمكنك إضافة حتى ٦ مواقع اختيارية — استخدم زر (+) داخل كل موقع لإضافة حتى ٤ صور كحد أقصى
                 </div>
-            </section>
 
-            <div id="locationsContainer"></div>
+                <div id="locationsContainer"></div>
 
-            <div id="generalNotesContainer"></div>
-
-            <div class="action-buttons-grid" id="actionButtonsGrid">
-                <button type="button" class="btn-add-loc" onclick="addLocation()">+ إضافة موقع آخر</button>
-                <button type="button" class="btn-add-note" id="addGeneralNoteBtn" onclick="addGeneralNote()">+ إضافة ملاحظة عامة</button>
+                <!-- الملاحظة العامة تظهر في الصفحة الأولى تحت مسمى "ملاحظة" -->
+                <div id="generalNotesContainer"></div>
             </div>
 
-            <button type="button" class="btn-doc-print" onclick="prepareAndPrint()">طباعة التقرير / حفظ PDF</button>
+            <div class="action-buttons-grid no-print" id="actionButtonsGrid">
+                <button type="button" class="btn-add-loc" id="addLocationBtn" onclick="addLocation()">+ إضافة موقع (متبقي 5)</button>
+                <button type="button" class="btn-add-note" id="addGeneralNoteBtn" onclick="addGeneralNote()">+ إضافة ملاحظة</button>
+            </div>
 
-            <div class="print-footer-container">
-                <div class="footer-spacer"></div>
-                <div class="footer-main">والله ولي التوفيق</div>
-                <div class="footer-bottom-wrap">
-                    <div class="footer-bottom">
-                        <div class="footer-right">قوة المهمات والواجبات الخاصة</div>
-                        <div class="footer-left">جهود التوثيق</div>
-                    </div>
+            <!-- الصفحة الثانية: صفحة ختامية ثابتة -->
+            <div class="doc-closing-page" id="docClosingPage">
+                <div></div>
+
+                <div class="closing-center-box">
+                    <div class="footer-main">والله ولي التوفيق</div>
+                </div>
+
+                <div class="footer-bottom">
+                    <div class="footer-right">قوة المهمات والواجبات الخاصة</div>
+                    <div class="footer-left">جهود التوثيق</div>
                 </div>
             </div>
+
+            <button type="button" class="btn-doc-print no-print" onclick="prepareAndPrint()">طباعة التقرير / حفظ PDF</button>
         </div>
 
         <!-- قسم أ: سجل المباريات -->
@@ -2280,15 +2345,15 @@
                     <div class="match-entry" id="entry-1">
                         <h3 style="color: #fbbf24; border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 10px; margin-bottom: 15px;">المباراة 1</h3>
                         <div class="form-row">
-                            <div class="form-group"><label>الوقت</label><input type="time" class="inp-time"></div>
-                            <div class="form-group"><label>اللعبة</label><input type="text" class="inp-game" placeholder="قدم، يد، سلة..."></div>
-                        </div>
-                        <div class="form-row">
                             <div class="form-group"><label>الفريق الأول (المستضيف)</label><input type="text" class="inp-t1" placeholder="اسم الفريق الأول"></div>
                             <div class="form-group"><label>الفريق الثاني (الضيف)</label><input type="text" class="inp-t2" placeholder="اسم الفريق الثاني"></div>
                         </div>
                         <div class="form-row">
+                            <div class="form-group"><label>اللعبة</label><input type="text" class="inp-game" placeholder="قدم، يد، سلة..."></div>
                             <div class="form-group"><label>الدرجة</label><input type="text" class="inp-grade" placeholder="الفريق الأول، شباب..."></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>الوقت</label><input type="time" class="inp-time"></div>
                             <div class="form-group"><label>المكان</label><input type="text" class="inp-location" placeholder="اسم الملعب"></div>
                         </div>
                     </div>
@@ -2339,7 +2404,7 @@
                     <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
                     <div class="section-frame-badge">النشاط اليومي</div>
                 </div>
-                <div class="grid-3" style="margin-bottom: 1.2rem;">
+                <div class="grid-2-meta" style="margin-bottom: 1.2rem;">
                     <div class="form-group">
                         <label>اليوم</label>
                         <select id="power-day" class="shared-day-select">
@@ -2382,10 +2447,6 @@
                                 <button type="button" class="btn-hijri-done" onclick="closeHijriPopover()">تم</button>
                             </div>
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <label>الوقت</label>
-                        <input type="time" id="power-time" class="shared-time-input">
                     </div>
                 </div>
                 <div class="form-row">
@@ -2483,7 +2544,7 @@
                     </div>
                 </div>
 
-                <div class="grid-3" style="margin-bottom: 1.2rem;">
+                <div class="grid-2-meta" style="margin-bottom: 1.2rem;">
                     <div class="form-group">
                         <label>اليوم</label>
                         <select id="comp-day-editable" class="shared-day-select">
@@ -2526,10 +2587,6 @@
                                 <button type="button" class="btn-hijri-done" onclick="closeHijriPopover()">تم</button>
                             </div>
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <label>الوقت</label>
-                        <input type="time" id="comp-time" class="shared-time-input">
                     </div>
                 </div>
 
@@ -2680,6 +2737,24 @@
     </div>
 
     <script>
+        const LOGO_STORAGE_KEY = 'aljawf_public_security_logo_v1';
+        const DEFAULT_LOGO_FALLBACK_URL = 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Emblem_of_Public_Security_%28Saudi_Arabia%29.svg/600px-Emblem_of_Public_Security_%28Saudi_Arabia%29.svg.png';
+
+        function applySavedOfficialLogo() {
+            const img = document.getElementById('watermarkImg');
+            if (!img) return;
+            try {
+                const savedDataUrl = localStorage.getItem(LOGO_STORAGE_KEY);
+                if (savedDataUrl) {
+                    img.src = savedDataUrl;
+                    return;
+                }
+            } catch (e) {
+                console.warn('Storage access issue:', e);
+            }
+            img.src = DEFAULT_LOGO_FALLBACK_URL;
+        }
+
         function escapeHtml(text) {
             return String(text)
                 .replace(/&/g, '&amp;')
@@ -2785,15 +2860,15 @@
             div.innerHTML = `
                 <h3 style="color: #fbbf24; border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 10px; margin-top: 25px; margin-bottom: 15px;">المباراة ${entryCount}</h3>
                 <div class="form-row">
-                    <div class="form-group"><label>الوقت</label><input type="time" class="inp-time"></div>
-                    <div class="form-group"><label>اللعبة</label><input type="text" class="inp-game" placeholder="قدم، يد، سلة..."></div>
-                </div>
-                <div class="form-row">
                     <div class="form-group"><label>الفريق الأول (المستضيف)</label><input type="text" class="inp-t1" placeholder="اسم الفريق الأول"></div>
                     <div class="form-group"><label>الفريق الثاني (الضيف)</label><input type="text" class="inp-t2" placeholder="اسم الفريق الثاني"></div>
                 </div>
                 <div class="form-row">
+                    <div class="form-group"><label>اللعبة</label><input type="text" class="inp-game" placeholder="قدم، يد، سلة..."></div>
                     <div class="form-group"><label>الدرجة</label><input type="text" class="inp-grade" placeholder="الفريق الأول، شباب..."></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>الوقت</label><input type="time" class="inp-time"></div>
                     <div class="form-group"><label>المكان</label><input type="text" class="inp-location" placeholder="اسم الملعب"></div>
                 </div>
             `;
@@ -2809,8 +2884,6 @@
             const totalMatches = cards.length;
 
             cardsArea.classList.remove('matches-two-col', 'odd-matches');
-            matchesView.classList.remove('matches-compact-mode');
-            cards.forEach(c => c.classList.remove('page-break-after-10'));
 
             if (totalMatches >= 3) {
                 cardsArea.classList.add('matches-two-col');
@@ -2818,25 +2891,12 @@
                     cardsArea.classList.add('odd-matches');
                 }
             }
-
-            cards.forEach((card, index) => {
-                if ((index + 1) % 10 === 0 && (index + 1) < totalMatches) {
-                    card.classList.add('page-break-after-10');
-                }
-            });
         }
 
         function cleanupMatchesPrintClasses() {
-            const matchesView = document.getElementById('view-matches');
             const cardsArea = document.getElementById('cards-area');
             if (cardsArea) {
                 cardsArea.classList.remove('matches-two-col', 'odd-matches');
-                cardsArea.querySelectorAll('.page-break-after-10').forEach(el => {
-                    el.classList.remove('page-break-after-10');
-                });
-            }
-            if (matchesView) {
-                matchesView.classList.remove('matches-compact-mode');
             }
         }
 
@@ -2873,9 +2933,6 @@
                 const card = document.createElement('div');
                 card.className = 'match-card';
                 card.innerHTML = `
-                    <div class="match-header">
-                        <span class="time-badge">⏰ ${escapeHtml(time)}</span>
-                    </div>
                     <div class="teams-display">
                         <div class="team-name">${escapeHtml(t1)}</div>
                         <div class="team-vs">VS</div>
@@ -2884,7 +2941,8 @@
                     <div class="meta-grid">
                         <div class="meta-item"><span class="meta-label">اللعبة</span><span class="meta-value">${escapeHtml(game)}</span></div>
                         <div class="meta-item"><span class="meta-label">الدرجة</span><span class="meta-value">${escapeHtml(grade)}</span></div>
-                        <div class="meta-item"><span class="meta-label">الموقع</span><span class="meta-value">${escapeHtml(loc)}</span></div>
+                        <div class="meta-item"><span class="meta-label">الوقت</span><span class="meta-value">${escapeHtml(time)}</span></div>
+                        <div class="meta-item"><span class="meta-label">المكان</span><span class="meta-value">${escapeHtml(loc)}</span></div>
                     </div>
                 `;
                 cardsArea.appendChild(card);
@@ -2976,8 +3034,6 @@
 
             const day = document.getElementById('comp-day-editable').value || '---';
             const date = document.getElementById('compHijriDateDisplay').value || '---';
-            const timeRaw = document.getElementById('comp-time').value;
-            const time = timeRaw ? formatArabicTime(timeRaw) : '';
 
             const supportDisplay = document.getElementById('comp-support-display');
             if (supportDisplay) supportDisplay.innerText = support;
@@ -2987,7 +3043,6 @@
                 <div class="global-date-banner">
                     <span>اليوم: ${escapeHtml(day)}</span>
                     <span>التاريخ: ${escapeHtml(date)}</span>
-                    ${time ? `<span>الوقت: ${escapeHtml(time)}</span>` : ''}
                 </div>
             `;
 
@@ -3045,8 +3100,6 @@
         window.generatePowerDisplay = function() {
             const day = document.getElementById('power-day').value || '---';
             const date = document.getElementById('powerHijriDateDisplay').value || '---';
-            const timeRaw = document.getElementById('power-time').value;
-            const time = timeRaw ? formatArabicTime(timeRaw) : '';
 
             const violators = parseInt(document.getElementById('power-violators').value, 10) || 0;
             const traffic = parseInt(document.getElementById('power-traffic').value, 10) || 0;
@@ -3062,7 +3115,6 @@
                 <div class="global-date-banner">
                     <span>اليوم: ${escapeHtml(day)}</span>
                     <span>التاريخ: ${escapeHtml(date)}</span>
-                    ${time ? `<span>الوقت: ${escapeHtml(time)}</span>` : ''}
                 </div>
             `;
 
@@ -3118,6 +3170,11 @@
             document.getElementById('power-display-wrap').style.display = 'block';
         };
 
+        /* =========================================================
+           قسم التوثيق (حتى 6 مواقع × زر التحكم بعدد الصور بحد أقصى 4)
+           ========================================================= */
+        const MAX_DOC_LOCATIONS = 6;
+        const PHOTOS_PER_LOCATION = 4;
         let locationCount = 0;
 
         const HIJRI_MONTHS = [
@@ -3296,23 +3353,6 @@
             });
         }
 
-        function initSharedTimeInputs() {
-            const now = new Date();
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            const defaultTime = `${hh}:${mm}`;
-
-            document.querySelectorAll('.shared-time-input').forEach(inp => {
-                if (!inp.value) inp.value = defaultTime;
-                inp.addEventListener('change', function() {
-                    const val = this.value;
-                    document.querySelectorAll('.shared-time-input').forEach(other => {
-                        if (other !== this) other.value = val;
-                    });
-                });
-            });
-        }
-
         function initSharedDaySelects() {
             document.querySelectorAll('.shared-day-select').forEach(sel => {
                 sel.addEventListener('change', function() {
@@ -3379,47 +3419,21 @@
         }
 
         function syncPrintFields() {
+            document.body.classList.add('printing-doc');
+
             const dayVal = document.getElementById('daySelect').value;
             const hijriVal = document.getElementById('hijriDateDisplay').value.trim();
-            const timeVal = document.getElementById('timeInput').value;
-            const timeGroup = document.getElementById('timeGroup');
 
             document.getElementById('printDayText').textContent = dayVal;
             document.getElementById('printDateHijriText').textContent = hijriVal;
 
-            if (timeVal && timeVal.trim()) {
-                document.getElementById('printTimeText').textContent = formatArabicTime(timeVal);
-                timeGroup.classList.remove('empty-time');
-            } else {
-                document.getElementById('printTimeText').textContent = '';
-                timeGroup.classList.add('empty-time');
-            }
-
-            const docView = document.getElementById('view-documentation');
-            const locContainer = document.getElementById('locationsContainer');
             const locationCards = Array.from(document.querySelectorAll('.location-card'));
-            const totalLocations = locationCards.length;
-
-            locContainer.classList.remove('doc-two-col', 'odd-count');
-            if (docView) docView.classList.remove('doc-high-density');
-
-            if (totalLocations >= 3) {
-                locContainer.classList.add('doc-two-col');
-                if (totalLocations % 2 === 1) {
-                    locContainer.classList.add('odd-count');
-                }
-            }
 
             locationCards.forEach((card, index) => {
-                card.classList.remove('page-break-after-5');
-                if ((index + 1) % 5 === 0 && (index + 1) < totalLocations) {
-                    card.classList.add('page-break-after-5');
-                }
-
                 const locInput = card.querySelector('.loc-name-input');
-                const locBadge = card.querySelector('.loc-name-print-badge');
-                if (locInput && locBadge) {
-                    locBadge.textContent = locInput.value.trim() || 'موقع غير محدد';
+                const locUnderlined = card.querySelector('.loc-name-underlined');
+                if (locInput && locUnderlined) {
+                    locUnderlined.textContent = locInput.value.trim() || `الموقع ${toArabicDigits(index + 1)}`;
                 }
 
                 const noteGroup = card.querySelector('.notes-group');
@@ -3443,22 +3457,12 @@
                     }
                 }
 
-                let activePhotosCount = 0;
                 card.querySelectorAll('.photo-box').forEach(box => {
                     const img = box.querySelector('.preview-img');
                     const rawSrc = img ? img.getAttribute('src') : '';
                     const hasImg = Boolean(img && rawSrc && rawSrc.trim() !== '');
                     box.classList.toggle('empty-photo', !hasImg);
-                    if (hasImg) activePhotosCount++;
                 });
-
-                const photosGrid = card.querySelector('.photos-grid');
-                if (photosGrid) {
-                    photosGrid.classList.remove(
-                        'active-0', 'active-1', 'active-2', 'active-3', 'active-4', 'active-5', 'active-6'
-                    );
-                    photosGrid.classList.add(`active-${activePhotosCount}`);
-                }
             });
 
             let hasAnyGeneralNote = false;
@@ -3473,7 +3477,14 @@
                     } else {
                         hasAnyGeneralNote = true;
                         card.classList.remove('empty-note');
-                        if (notePrint) notePrint.textContent = val;
+                        if (notePrint) {
+                            notePrint.innerHTML = '';
+                            const prefixSpan = document.createElement('span');
+                            prefixSpan.className = 'note-prefix';
+                            prefixSpan.textContent = 'ملاحظة: ';
+                            notePrint.appendChild(prefixSpan);
+                            notePrint.appendChild(document.createTextNode(val));
+                        }
                     }
                 }
             });
@@ -3485,29 +3496,63 @@
         }
 
         function cleanupPrintClasses() {
-            document.querySelectorAll('.empty-time, .empty-note, .empty-photo, .all-empty, .page-break-after-5').forEach(el => {
-                el.classList.remove('empty-time', 'empty-note', 'empty-photo', 'all-empty', 'page-break-after-5');
-            });
-            const docView = document.getElementById('view-documentation');
-            if (docView) {
-                docView.classList.remove('doc-high-density');
-            }
-            const locContainer = document.getElementById('locationsContainer');
-            if (locContainer) {
-                locContainer.classList.remove('doc-two-col', 'odd-count');
-            }
-            document.querySelectorAll('.photos-grid').forEach(grid => {
-                grid.classList.remove(
-                    'active-0', 'active-1', 'active-2', 'active-3', 'active-4', 'active-5', 'active-6'
-                );
+            document.body.classList.remove('printing-doc');
+            document.querySelectorAll('.empty-note, .empty-photo, .all-empty').forEach(el => {
+                el.classList.remove('empty-note', 'empty-photo', 'all-empty');
             });
             cleanupMatchesPrintClasses();
         }
 
+        /* التحكم بعدد مربعات الصور المفعّلة داخل الموقع (من 1 إلى 4 كحد أقصى) */
+        function renderLocationPhotoSlots(locId) {
+            const card = document.getElementById(locId);
+            if (!card) return;
+
+            const activeSlots = parseInt(card.dataset.activeSlots || '1', 10);
+            const boxes = Array.from(card.querySelectorAll('.photo-box'));
+
+            boxes.forEach((box, idx) => {
+                box.style.display = idx < activeSlots ? 'block' : 'none';
+            });
+
+            const addSlotBtn = card.querySelector('.btn-add-photo-slot');
+            const removeSlotBtn = card.querySelector('.btn-remove-photo-slot');
+            const countLabel = card.querySelector('.loc-slot-count-text');
+
+            if (countLabel) {
+                countLabel.textContent = `عدد الصور: ${toArabicDigits(activeSlots)} / ٤`;
+            }
+            if (addSlotBtn) {
+                addSlotBtn.disabled = activeSlots >= PHOTOS_PER_LOCATION;
+            }
+            if (removeSlotBtn) {
+                removeSlotBtn.disabled = activeSlots <= 1;
+            }
+        }
+
+        window.changeLocationPhotoSlots = function(locId, delta) {
+            const card = document.getElementById(locId);
+            if (!card) return;
+
+            let current = parseInt(card.dataset.activeSlots || '1', 10);
+            const next = current + delta;
+            if (next < 1 || next > PHOTOS_PER_LOCATION) return;
+
+            if (delta < 0) {
+                const imgId = `${locId}_img_${current}`;
+                const inputId = `${locId}_file_${current}`;
+                const labelId = `${locId}_lbl_${current}`;
+                window.clearImage(imgId, inputId, labelId);
+            }
+
+            card.dataset.activeSlots = String(next);
+            renderLocationPhotoSlots(locId);
+        };
+
         window.addLocation = function(defaultName = '') {
             const currentLocations = document.querySelectorAll('.location-card').length;
-            if (currentLocations >= 10) {
-                alert('الحد الأقصى هو 10 مواقع في التقرير.');
+            if (currentLocations >= MAX_DOC_LOCATIONS) {
+                alert(`الحد الأقصى هو ${toArabicDigits(MAX_DOC_LOCATIONS)} مواقع اختيارية في التقرير.`);
                 return;
             }
 
@@ -3518,37 +3563,58 @@
             const card = document.createElement('div');
             card.className = 'location-card';
             card.id = locId;
+            card.dataset.activeSlots = '1';
+
+            let photosHtml = '';
+            for (let i = 1; i <= PHOTOS_PER_LOCATION; i++) {
+                const imgId = `${locId}_img_${i}`;
+                const inputId = `${locId}_file_${i}`;
+                const labelId = `${locId}_lbl_${i}`;
+
+                photosHtml += `
+                    <div class="photo-box" style="${i === 1 ? 'display:block;' : 'display:none;'}">
+                        <div class="photo-box-header">
+                            <span>صورة ${toArabicDigits(i)}</span>
+                            <button type="button" class="btn-clear-img" onclick="clearImage('${imgId}', '${inputId}', '${labelId}')">تفريغ</button>
+                        </div>
+                        <label class="upload-label" id="${labelId}" for="${inputId}" aria-label="إضافة صورة ${i}">
+                            <span class="upload-plus-sign">+</span>
+                        </label>
+                        <input type="file" id="${inputId}" accept="image/*" style="display:none" onchange="previewFile(this, '${imgId}', '${labelId}')">
+                        <img id="${imgId}" class="preview-img" alt="صورة ${i}">
+                    </div>
+                `;
+            }
 
             card.innerHTML = `
-                <div>
-                    <div class="loc-header">
-                        <div class="loc-title-wrap">
-                            <span class="loc-title">الموقع ${currentLocations + 1}</span>
-                            <span class="loc-name-print-badge"></span>
-                        </div>
-                        <button type="button" class="btn-delete" onclick="removeLocation('${locId}')">حذف الموقع</button>
-                    </div>
-
-                    <div class="loc-controls">
-                        <div class="form-group centered-field">
-                            <label>الموقع</label>
-                            <input type="text" class="loc-name-input screen-only-field" placeholder="مثال: منتزه الديدحان">
-                        </div>
-                        <div class="form-group counter-wrapper centered-field">
-                            <label>عدد الصور</label>
-                            <div class="counter-box">
-                                <button type="button" class="doc-counter-btn" onclick="changePhotoCount('${locId}', -1)">-</button>
-                                <span class="counter-val" id="${locId}_count">1</span>
-                                <button type="button" class="doc-counter-btn" onclick="changePhotoCount('${locId}', 1)">+</button>
-                            </div>
+                <div class="loc-header">
+                    <div class="loc-title-wrap">
+                        <span class="loc-title">الموقع ${toArabicDigits(currentLocations + 1)}</span>
+                        <div class="loc-photo-controls">
+                            <span class="loc-photo-controls-label loc-slot-count-text">عدد الصور: ١ / ٤</span>
+                            <button type="button" class="btn-photo-slot btn-add-photo-slot" onclick="changeLocationPhotoSlots('${locId}', 1)" title="إضافة خانة صورة (الحد الأقصى ٤)">+</button>
+                            <button type="button" class="btn-photo-slot btn-remove-photo-slot" onclick="changeLocationPhotoSlots('${locId}', -1)" title="إنقاص خانة صورة" disabled>-</button>
                         </div>
                     </div>
+                    <button type="button" class="btn-delete" onclick="removeLocation('${locId}')">حذف الموقع</button>
+                </div>
 
-                    <div class="photos-grid count-1" id="${locId}_photos"></div>
+                <div class="loc-name-bar">
+                    <label>اسم الموقع</label>
+                    <input type="text" class="loc-name-input screen-only-field" placeholder="اكتب اسم الموقع (مثال: منتزه الديدحان)">
+                </div>
+
+                <div class="loc-print-inline-row">
+                    <div class="loc-print-label-col">
+                        <span class="loc-name-underlined"></span>
+                    </div>
+                    <div class="photos-grid-4" id="${locId}_photos">
+                        ${photosHtml}
+                    </div>
                 </div>
 
                 <div class="form-group notes-group" id="${locId}_noteGroup">
-                    <label>ملاحظة الموقع</label>
+                    <label>ملاحظة الموقع (اختياري)</label>
                     <input type="text" class="note-input screen-only-field" placeholder="أضف ملاحظة حول الموقع إن وجدت...">
                     <div class="note-print print-only-field"></div>
                 </div>
@@ -3560,7 +3626,7 @@
             }
 
             container.appendChild(card);
-            window.renderPhotos(locId, 1);
+            renderLocationPhotoSlots(locId);
             updateLocationNumbers();
         };
 
@@ -3576,8 +3642,20 @@
             const cards = document.querySelectorAll('.location-card');
             cards.forEach((card, index) => {
                 const title = card.querySelector('.loc-title');
-                if (title) title.textContent = `الموقع ${index + 1}`;
+                if (title) title.textContent = `الموقع ${toArabicDigits(index + 1)}`;
             });
+
+            const addLocBtn = document.getElementById('addLocationBtn');
+            if (addLocBtn) {
+                const remaining = MAX_DOC_LOCATIONS - cards.length;
+                if (remaining <= 0) {
+                    addLocBtn.disabled = true;
+                    addLocBtn.textContent = 'اكتمل الحد الأقصى (٦ مواقع)';
+                } else {
+                    addLocBtn.disabled = false;
+                    addLocBtn.textContent = `+ إضافة موقع (متبقي ${toArabicDigits(remaining)})`;
+                }
+            }
         }
 
         function updateGeneralNoteButtonVisibility() {
@@ -3609,11 +3687,11 @@
 
             card.innerHTML = `
                 <div class="general-note-header">
-                    <span class="general-note-title">ملاحظات عامة</span>
+                    <span class="general-note-title">ملاحظة</span>
                     <button type="button" class="btn-delete" onclick="removeGeneralNote('${noteId}')">حذف</button>
                 </div>
                 <div class="form-group">
-                    <input type="text" class="general-note-input screen-only-field" placeholder="أضف ملاحظة عامة للتقرير...">
+                    <input type="text" class="general-note-input screen-only-field" placeholder="اكتب الملاحظة هنا (تظهر في الصفحة الأولى)...">
                     <div class="general-note-print print-only-field"></div>
                 </div>
             `;
@@ -3627,53 +3705,6 @@
             if (el) {
                 el.remove();
                 updateGeneralNoteButtonVisibility();
-            }
-        };
-
-        window.changePhotoCount = function(locId, delta) {
-            const countSpan = document.getElementById(`${locId}_count`);
-            let current = parseInt(countSpan.textContent, 10);
-            let next = current + delta;
-            if (next < 1) next = 1;
-            if (next > 6) next = 6;
-            countSpan.textContent = next;
-            window.renderPhotos(locId, next);
-        };
-
-        window.renderPhotos = function(locId, count) {
-            const grid = document.getElementById(`${locId}_photos`);
-
-            const existingImages = [];
-            grid.querySelectorAll('.preview-img').forEach(img => {
-                const src = img.getAttribute('src') || '';
-                existingImages.push(src);
-            });
-
-            grid.className = 'photos-grid';
-            grid.classList.add(`count-${count}`);
-
-            grid.innerHTML = '';
-            for (let i = 1; i <= count; i++) {
-                const box = document.createElement('div');
-                box.className = 'photo-box';
-                const imgId = `${locId}_img_${i}`;
-                const inputId = `${locId}_file_${i}`;
-                const labelId = `${locId}_lbl_${i}`;
-
-                const savedSrc = existingImages[i - 1] || '';
-
-                box.innerHTML = `
-                    <div class="photo-box-header">
-                        <span>صورة ${i}</span>
-                        <button type="button" class="btn-clear-img" onclick="clearImage('${imgId}', '${inputId}', '${labelId}')">تفريغ</button>
-                    </div>
-                    <label class="upload-label" id="${labelId}" for="${inputId}" style="display: ${savedSrc ? 'none' : 'flex'}">
-                        📷<br>اختر صورة ${i}
-                    </label>
-                    <input type="file" id="${inputId}" accept="image/*" style="display:none" onchange="previewFile(this, '${imgId}', '${labelId}')">
-                    <img id="${imgId}" class="preview-img" src="${savedSrc}" alt="صورة ${i}" style="display: ${savedSrc ? 'block' : 'none'}">
-                `;
-                grid.appendChild(box);
             }
         };
 
@@ -3719,9 +3750,9 @@
         window.addEventListener('afterprint', cleanupPrintClasses);
 
         (function initApp() {
+            applySavedOfficialLogo();
             const todayH = gregorianToHijriParts(new Date());
             initAllHijriScopes(todayH);
-            initSharedTimeInputs();
             initSharedDaySelects();
             window.addLocation('منتزه الديدحان');
             updateGeneralNoteButtonVisibility();
