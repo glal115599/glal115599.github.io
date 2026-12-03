@@ -1515,7 +1515,7 @@
                 overflow: visible !important;
             }
 
-            /* الشعار المائي في منتصف كل صفحة عند الطباعة (يظهر فقط عند إضافة شعار مخصص) */
+            /* الشعار المائي في كل صفحة عند الطباعة (مرفوع قليلاً فوق المنتصف) */
             .print-watermark-overlay.has-custom-logo {
                 display: flex !important;
                 position: fixed !important;
@@ -1525,6 +1525,8 @@
                 height: 100vh !important;
                 justify-content: center !important;
                 align-items: center !important;
+                padding-bottom: 14vh !important;
+                box-sizing: border-box !important;
                 z-index: 9999 !important;
                 pointer-events: none !important;
             }
