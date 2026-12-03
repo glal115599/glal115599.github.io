@@ -219,6 +219,46 @@
             flex-wrap: wrap;
         }
 
+        .btn-logo-add {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(170, 140, 44, 0.14));
+            border: 1px solid var(--gold-accent);
+            color: var(--gold-light);
+            padding: 0.55rem 1.2rem;
+            font-size: 0.95rem;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-logo-add:hover {
+            background: var(--gold-accent);
+            color: var(--midnight-black);
+        }
+
+        .btn-logo-remove {
+            background: rgba(127, 29, 29, 0.45);
+            border: 1px solid #ef4444;
+            color: #fecaca;
+            padding: 0.55rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 0.35rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-logo-remove:hover {
+            background: #991b1b;
+            color: #ffffff;
+        }
+
         .form-row {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1475,8 +1515,8 @@
                 overflow: visible !important;
             }
 
-            /* الشعار المائي في منتصف كل صفحة عند الطباعة */
-            .print-watermark-overlay {
+            /* الشعار المائي في منتصف كل صفحة عند الطباعة (يظهر فقط عند إضافة شعار مخصص) */
+            .print-watermark-overlay.has-custom-logo {
                 display: flex !important;
                 position: fixed !important;
                 top: 0 !important;
@@ -1489,7 +1529,7 @@
                 pointer-events: none !important;
             }
 
-            .print-watermark-overlay img {
+            .print-watermark-overlay.has-custom-logo img {
                 width: 82% !important;
                 max-width: 600px !important;
                 height: auto !important;
@@ -2126,9 +2166,9 @@
 </head>
 <body>
 
-    <!-- الشعار المائي الحقيقي (يظهر في منتصف الصفحات عند الطباعة) -->
+    <!-- الشعار المائي المخصص (لا يظهر إلا عند إضافة شعار من الواجهة الرئيسية) -->
     <div class="print-watermark-overlay" id="watermarkOverlay" aria-hidden="true">
-        <img id="watermarkImg" alt="شعار الأمن العام">
+        <img id="watermarkImg" alt="شعار الخلفية">
     </div>
 
     <header class="main-header">
@@ -2162,6 +2202,9 @@
             <div class="section-header-bar">
                 <h2>لوحة التحكم الرئيسية</h2>
                 <div class="hub-actions-row">
+                    <input type="file" id="hubLogoInput" accept="image/*" style="display: none;" onchange="handleHubLogoUpload(this)">
+                    <button type="button" id="hubAddLogoBtn" class="btn-logo-add" onclick="triggerHubLogoPicker()">+ إضافة شعار</button>
+                    <button type="button" id="hubRemoveLogoBtn" class="btn-logo-remove" onclick="removeHubLogo()">حذف الشعار</button>
                     <button class="btn nav-back" onclick="switchView('view-welcome')">تسجيل الخروج</button>
                 </div>
             </div>
@@ -2737,23 +2780,75 @@
     </div>
 
     <script>
-        const LOGO_STORAGE_KEY = 'aljawf_public_security_logo_v1';
-        const DEFAULT_LOGO_FALLBACK_URL = 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Emblem_of_Public_Security_%28Saudi_Arabia%29.svg/600px-Emblem_of_Public_Security_%28Saudi_Arabia%29.svg.png';
+        const CUSTOM_LOGO_STORAGE_KEY = 'aljawf_custom_bg_logo_v2';
 
-        function applySavedOfficialLogo() {
+        function applyCustomWatermarkLogo() {
+            const overlay = document.getElementById('watermarkOverlay');
             const img = document.getElementById('watermarkImg');
-            if (!img) return;
+            const addBtn = document.getElementById('hubAddLogoBtn');
+            const removeBtn = document.getElementById('hubRemoveLogoBtn');
+            if (!overlay || !img) return;
+
+            let savedDataUrl = '';
             try {
-                const savedDataUrl = localStorage.getItem(LOGO_STORAGE_KEY);
-                if (savedDataUrl) {
-                    img.src = savedDataUrl;
-                    return;
-                }
+                savedDataUrl = localStorage.getItem(CUSTOM_LOGO_STORAGE_KEY) || '';
             } catch (e) {
                 console.warn('Storage access issue:', e);
             }
-            img.src = DEFAULT_LOGO_FALLBACK_URL;
+
+            if (savedDataUrl) {
+                img.src = savedDataUrl;
+                overlay.classList.add('has-custom-logo');
+                if (addBtn) addBtn.textContent = 'تغيير الشعار';
+                if (removeBtn) removeBtn.style.display = 'inline-flex';
+            } else {
+                img.removeAttribute('src');
+                overlay.classList.remove('has-custom-logo');
+                if (addBtn) addBtn.textContent = '+ إضافة شعار';
+                if (removeBtn) removeBtn.style.display = 'none';
+            }
         }
+
+        window.triggerHubLogoPicker = function() {
+            const input = document.getElementById('hubLogoInput');
+            if (input) input.click();
+        };
+
+        window.handleHubLogoUpload = function(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                try {
+                    localStorage.setItem(CUSTOM_LOGO_STORAGE_KEY, dataUrl);
+                } catch (err) {
+                    console.warn('Could not persist logo in storage:', err);
+                }
+                const overlay = document.getElementById('watermarkOverlay');
+                const img = document.getElementById('watermarkImg');
+                const addBtn = document.getElementById('hubAddLogoBtn');
+                const removeBtn = document.getElementById('hubRemoveLogoBtn');
+
+                if (img) img.src = dataUrl;
+                if (overlay) overlay.classList.add('has-custom-logo');
+                if (addBtn) addBtn.textContent = 'تغيير الشعار';
+                if (removeBtn) removeBtn.style.display = 'inline-flex';
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.removeHubLogo = function() {
+            try {
+                localStorage.removeItem(CUSTOM_LOGO_STORAGE_KEY);
+            } catch (e) {
+                console.warn('Storage clear issue:', e);
+            }
+            const input = document.getElementById('hubLogoInput');
+            if (input) input.value = '';
+            applyCustomWatermarkLogo();
+        };
 
         function escapeHtml(text) {
             return String(text)
@@ -3750,7 +3845,7 @@
         window.addEventListener('afterprint', cleanupPrintClasses);
 
         (function initApp() {
-            applySavedOfficialLogo();
+            applyCustomWatermarkLogo();
             const todayH = gregorianToHijriParts(new Date());
             initAllHijriScopes(todayH);
             initSharedDaySelects();
