@@ -1566,6 +1566,7 @@
             border-radius: 10px;
             padding: 12px 14px;
             margin-bottom: 10px;
+            width: 100%;
         }
 
         .teams-display {
@@ -1771,7 +1772,7 @@
         }
 
         /* =========================================================
-           تنسيق الطباعة الاحترافي (A4)
+           تنسيق الطباعة الاحترافي (A4) - محسن بدون تداخل أو قص
            ========================================================= */
         @media print {
             @page {
@@ -1790,25 +1791,14 @@
                 padding: 0 !important;
                 margin: 0 !important;
                 width: 100% !important;
-                font-size: 13pt !important;
-                line-height: 1.4 !important;
-                letter-spacing: 0 !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-
-            body:not(.printing-doc):not(.printing-official-match),
-            body:not(.printing-doc):not(.printing-official-match) html {
-                height: 279mm !important;
-                max-height: 279mm !important;
-                overflow: hidden !important;
-            }
-
-            body.printing-doc,
-            body.printing-official-match {
                 height: auto !important;
                 max-height: none !important;
                 overflow: visible !important;
+                font-size: 12pt !important;
+                line-height: 1.38 !important;
+                letter-spacing: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
 
             /* إخفاء العلامة المائية العامة عند طباعة توثيق المباراة */
@@ -1816,31 +1806,35 @@
                 display: none !important;
             }
 
-            /* العلامة المائية الخاصة بكل قسم في منتصف الصفحة تماماً */
+            /* العلامة المائية الخاصة بكل قسم في منتصف الصفحة تماماً وبحجم كامل خلف المحتوى */
             .print-watermark-overlay.has-custom-logo {
                 display: flex !important;
                 position: fixed !important;
-                inset: 0 !important;
-                width: 100% !important;
-                height: 100% !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
+                width: 100vw !important;
+                height: 100vh !important;
                 margin: 0 !important;
-                padding: 0 !important;
+                padding: 12mm !important;
                 justify-content: center !important;
                 align-items: center !important;
                 box-sizing: border-box !important;
-                z-index: 9999 !important;
+                z-index: 0 !important;
                 pointer-events: none !important;
             }
 
             .print-watermark-overlay.has-custom-logo img {
                 display: block !important;
                 margin: auto !important;
-                width: 72% !important;
-                max-width: 520px !important;
-                max-height: 55% !important;
-                height: auto !important;
+                width: 82% !important;
+                height: 82% !important;
+                max-width: 185mm !important;
+                max-height: 245mm !important;
                 object-fit: contain !important;
-                opacity: 0.16 !important;
+                opacity: 0.14 !important;
+                filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.4)) !important;
             }
 
             header.main-header,
@@ -1856,15 +1850,12 @@
                 padding: 0 !important;
                 max-width: 100% !important;
                 width: 100% !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
                 margin: 0 !important;
                 position: relative !important;
-                z-index: 1 !important;
-            }
-
-            body:not(.printing-doc):not(.printing-official-match) .container {
-                height: 279mm !important;
-                max-height: 279mm !important;
-                overflow: hidden !important;
+                z-index: 5 !important;
             }
 
             .view {
@@ -1873,14 +1864,12 @@
 
             .view.active {
                 display: block !important;
-            }
-
-            body:not(.printing-doc):not(.printing-official-match) .view.active {
-                height: 279mm !important;
-                max-height: 279mm !important;
-                overflow: hidden !important;
-                page-break-after: avoid !important;
-                break-after: avoid !important;
+                width: 100% !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                position: relative !important;
+                z-index: 5 !important;
             }
 
             /* =========================================================
@@ -1889,9 +1878,6 @@
             body.printing-official-match #view-official-match.active {
                 page: official_landscape;
                 width: 297mm !important;
-                height: auto !important;
-                max-height: none !important;
-                overflow: visible !important;
             }
 
             body.printing-official-match #officialMatchFormWrap {
@@ -2192,8 +2178,8 @@
                 background: transparent !important;
                 border: none !important;
                 border-radius: 0 !important;
-                padding: 6px 10px 8px 10px !important;
-                margin-bottom: 8px !important;
+                padding: 4px 10px 6px 10px !important;
+                margin-bottom: 6px !important;
                 text-align: center !important;
                 box-shadow: none !important;
             }
@@ -2201,21 +2187,21 @@
             .doc-header .dept-white,
             .header-section .dept-white {
                 display: block !important;
-                font-size: 2.2rem !important;
+                font-size: 2.15rem !important;
                 color: #ffffff !important;
                 font-weight: 900 !important;
-                margin-bottom: 3px !important;
-                line-height: 1.18 !important;
+                margin-bottom: 2px !important;
+                line-height: 1.15 !important;
             }
 
             .doc-header .force-gold,
             .header-section .force-gold {
                 display: block !important;
-                font-size: 1.52rem !important;
+                font-size: 1.48rem !important;
                 color: #ffd700 !important;
                 font-weight: 900 !important;
-                margin-bottom: 6px !important;
-                line-height: 1.22 !important;
+                margin-bottom: 4px !important;
+                line-height: 1.2 !important;
             }
 
             .report-title-main,
@@ -2225,7 +2211,7 @@
                 background: transparent !important;
                 border-radius: 0 !important;
                 padding: 2px 12px !important;
-                font-size: 1.18rem !important;
+                font-size: 1.15rem !important;
                 color: #ffffff !important;
                 font-weight: 900 !important;
                 box-shadow: none !important;
@@ -2235,62 +2221,62 @@
                 background: transparent !important;
                 border: none !important;
                 border-radius: 0 !important;
-                padding: 4px 10px !important;
+                padding: 3px 10px !important;
                 margin-bottom: 8px !important;
                 display: flex !important;
                 justify-content: center !important;
                 flex-wrap: wrap !important;
                 gap: 24px !important;
-                font-size: 1.1rem !important;
+                font-size: 1.08rem !important;
                 font-weight: 800 !important;
                 color: #fbbf24 !important;
             }
 
             .print-note-box {
-                background: transparent !important;
-                border: none !important;
-                border-top: 1px solid rgba(251, 191, 36, 0.4) !important;
-                border-radius: 0 !important;
-                padding: 8px 6px !important;
+                background: rgba(15, 23, 42, 0.72) !important;
+                border: 1px solid rgba(251, 191, 36, 0.45) !important;
+                border-right: 4px solid #fbbf24 !important;
+                border-radius: 8px !important;
+                padding: 6px 10px !important;
                 margin-top: 8px !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
             }
 
             .print-note-title {
                 color: #fbbf24 !important;
-                font-size: 1.05rem !important;
+                font-size: 1rem !important;
                 font-weight: 900 !important;
-                margin-bottom: 3px !important;
+                margin-bottom: 2px !important;
             }
 
             .print-note-content {
                 color: #ffffff !important;
-                font-size: 1.05rem !important;
+                font-size: 1rem !important;
                 font-weight: 700 !important;
-                line-height: 1.4 !important;
+                line-height: 1.35 !important;
             }
 
-            /* 1. سجل المباريات (جميع البطاقات مستطيلة بعرض كامل وبنفس التصميم) */
+            /* 1. سجل المباريات (جميع البطاقات مستطيلة بعرض كامل وبنفس التصميم دون قص) */
             #view-matches.active #display-wrap {
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: flex-start !important;
+                display: block !important;
                 width: 100% !important;
                 max-width: 100% !important;
-                height: 277mm !important;
-                max-height: 277mm !important;
-                overflow: hidden !important;
-                background: #050505 !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                background: transparent !important;
                 box-shadow: none !important;
                 border: none !important;
                 border-radius: 0 !important;
-                padding: 8px 10px !important;
+                padding: 4px 6px !important;
                 margin: 0 !important;
             }
 
             #view-matches.active #cards-area {
                 display: flex !important;
                 flex-direction: column !important;
-                gap: 8px !important;
+                gap: 7px !important;
                 width: 100% !important;
             }
 
@@ -2300,18 +2286,21 @@
                 justify-content: space-between !important;
                 width: 100% !important;
                 margin-bottom: 0 !important;
-                background: rgba(20, 25, 35, 0.55) !important;
-                border: 1px solid #475569 !important;
+                background: rgba(15, 20, 30, 0.72) !important;
+                border: 1.5px solid #64748b !important;
                 border-right: 5px solid #fbbf24 !important;
-                border-radius: 8px !important;
-                padding: 8px 12px !important;
+                border-radius: 9px !important;
+                padding: 7px 12px !important;
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
             }
 
             #view-matches.active .teams-display {
-                font-size: 1.15rem !important;
-                margin: 2px 0 6px 0 !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                font-size: 1.12rem !important;
+                margin: 1px 0 5px 0 !important;
                 gap: 8px !important;
                 line-height: 1.25 !important;
             }
@@ -2324,28 +2313,29 @@
             }
 
             #view-matches.active .team-vs {
-                font-size: 1.1rem !important;
+                font-size: 1.08rem !important;
             }
 
             #view-matches.active .meta-grid {
+                display: grid !important;
                 grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-                padding: 5px 8px !important;
-                margin-top: 4px !important;
+                padding: 4px 8px !important;
+                margin-top: 3px !important;
                 gap: 6px !important;
-                border-radius: 5px !important;
-                background: rgba(9, 13, 22, 0.55) !important;
-                border: 1px solid #334155 !important;
+                border-radius: 6px !important;
+                background: rgba(9, 13, 22, 0.68) !important;
+                border: 1px solid #475569 !important;
             }
 
             #view-matches.active .meta-label {
-                font-size: 0.8rem !important;
+                font-size: 0.78rem !important;
                 margin-bottom: 1px !important;
                 color: #cbd5e1 !important;
                 font-weight: 700 !important;
             }
 
             #view-matches.active .meta-value {
-                font-size: 0.96rem !important;
+                font-size: 0.94rem !important;
                 font-weight: 800 !important;
                 color: #ffffff !important;
             }
@@ -2358,36 +2348,34 @@
                 padding: 5px 10px !important;
             }
             #view-matches.active #cards-area.compact-rows .teams-display {
-                font-size: 1.05rem !important;
-                margin: 1px 0 4px 0 !important;
+                font-size: 1.02rem !important;
+                margin: 0 0 3px 0 !important;
             }
             #view-matches.active #cards-area.compact-rows .meta-grid {
                 padding: 3px 6px !important;
                 margin-top: 2px !important;
             }
             #view-matches.active #cards-area.compact-rows .meta-label {
-                font-size: 0.72rem !important;
+                font-size: 0.7rem !important;
             }
             #view-matches.active #cards-area.compact-rows .meta-value {
-                font-size: 0.88rem !important;
+                font-size: 0.86rem !important;
             }
 
             /* 2. النشاط اليومي والتكميل */
             #view-dailypower.active #power-display-wrap,
             #view-completion.active #comp-display-wrap {
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: flex-start !important;
+                display: block !important;
                 width: 100% !important;
                 max-width: 100% !important;
-                height: 277mm !important;
-                max-height: 277mm !important;
-                overflow: hidden !important;
-                background: #050505 !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                background: transparent !important;
                 box-shadow: none !important;
                 border: none !important;
                 border-radius: 0 !important;
-                padding: 8px 10px !important;
+                padding: 4px 6px !important;
                 margin: 0 !important;
             }
 
@@ -2398,10 +2386,8 @@
                 display: none !important;
             }
 
-            /* تثبيت أبعاد جدول التكميل اليومي وبطاقات القوة عند الطباعة */
             #view-completion.active .comp-title-support-row {
                 gap: 12px !important;
-                flex-shrink: 0 !important;
             }
 
             #view-completion.active .support-print-badge {
@@ -2416,26 +2402,23 @@
             #view-completion.active .strength-cards-grid {
                 display: grid !important;
                 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                margin-bottom: 10px !important;
+                margin-bottom: 8px !important;
                 gap: 10px !important;
-                flex-shrink: 0 !important;
-                height: auto !important;
             }
 
             #view-completion.active .strength-card-primary,
             #view-completion.active .strength-card-actual {
-                background: transparent !important;
-                border: none !important;
+                background: rgba(15, 20, 30, 0.72) !important;
+                border: 1px solid rgba(251, 191, 36, 0.45) !important;
                 box-shadow: none !important;
-                padding: 4px 8px !important;
-                border-radius: 0 !important;
-                flex-shrink: 0 !important;
+                padding: 5px 8px !important;
+                border-radius: 8px !important;
             }
 
             #view-completion.active .strength-card-primary .strength-card-title,
             #view-completion.active .strength-card-actual .strength-card-title {
                 color: #fbbf24 !important;
-                font-size: 1.05rem !important;
+                font-size: 1rem !important;
                 margin-bottom: 2px !important;
                 white-space: nowrap !important;
             }
@@ -2443,7 +2426,7 @@
             #view-completion.active .strength-card-primary .strength-card-value,
             #view-completion.active .strength-card-actual .strength-card-value {
                 color: #ffffff !important;
-                font-size: 1.55rem !important;
+                font-size: 1.48rem !important;
                 line-height: 1.15 !important;
                 white-space: nowrap !important;
             }
@@ -2453,7 +2436,7 @@
                 table-layout: fixed !important;
                 margin-top: 4px !important;
                 border-collapse: collapse !important;
-                background: rgba(10, 12, 18, 0.55) !important;
+                background: rgba(10, 12, 18, 0.68) !important;
             }
 
             #view-completion.active .print-table col.col-label {
@@ -2470,12 +2453,17 @@
 
             #view-completion.active .print-table th,
             #view-completion.active .print-table td {
-                padding: 7px 10px !important;
-                font-size: 1.08rem !important;
-                line-height: 1.32 !important;
+                padding: 6px 9px !important;
+                font-size: 1.04rem !important;
+                line-height: 1.3 !important;
                 font-weight: 800 !important;
-                border: 1px solid #475569 !important;
+                border: 1px solid #64748b !important;
                 vertical-align: middle !important;
+            }
+
+            #view-completion.active .print-table tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
             }
 
             #view-completion.active .print-table td:nth-child(1),
@@ -2488,28 +2476,28 @@
                 word-wrap: break-word !important;
                 overflow-wrap: break-word !important;
                 white-space: normal !important;
-                line-height: 1.38 !important;
+                line-height: 1.35 !important;
             }
 
             #view-dailypower.active .print-table {
                 width: 100% !important;
                 margin-top: 4px !important;
                 border-collapse: collapse !important;
-                background: rgba(10, 12, 18, 0.55) !important;
+                background: rgba(10, 12, 18, 0.68) !important;
             }
 
             #view-dailypower.active .print-table th,
             #view-completion.active .print-table th {
-                background-color: rgba(26, 26, 26, 0.75) !important;
+                background-color: rgba(26, 26, 26, 0.85) !important;
             }
 
             #view-dailypower.active .print-table th,
             #view-dailypower.active .print-table td {
-                padding: 11px 14px !important;
-                font-size: 1.25rem !important;
-                line-height: 1.4 !important;
+                padding: 10px 14px !important;
+                font-size: 1.2rem !important;
+                line-height: 1.38 !important;
                 font-weight: 800 !important;
-                border: 1px solid #475569 !important;
+                border: 1px solid #64748b !important;
             }
 
             /* 3. قسم التوثيق */
@@ -2836,7 +2824,7 @@
 </head>
 <body>
 
-    <!-- الشعار المائي المخصص لكل قسم (يظهر في منتصف الصفحة عند الطباعة) -->
+    <!-- الشعار المائي المخصص لكل قسم (يظهر في منتصف الصفحة بالكامل عند الطباعة) -->
     <div class="print-watermark-overlay" id="watermarkOverlay" aria-hidden="true">
         <img id="watermarkImg" alt="شعار الخلفية">
     </div>
@@ -3359,7 +3347,7 @@
                 </div>
 
                 <div class="no-print-actions">
-                    <button type="button" class="match-btn-primary" onclick="window.print()">طباعة التقرير</button>
+                    <button type="button" class="match-btn-primary" onclick="printStandardReport()">طباعة التقرير</button>
                     <button type="button" class="match-btn-secondary" onclick="resetView('power-form-wrap', 'power-display-wrap')">تعديل البيانات</button>
                 </div>
             </div>
@@ -3583,7 +3571,7 @@
                 </div>
 
                 <div class="no-print-actions">
-                    <button type="button" class="match-btn-primary" onclick="window.print()">طباعة التقرير</button>
+                    <button type="button" class="match-btn-primary" onclick="printStandardReport()">طباعة التقرير</button>
                     <button type="button" class="match-btn-secondary" onclick="resetView('comp-form-wrap', 'comp-display-wrap')">تعديل البيانات</button>
                 </div>
             </div>
@@ -3592,7 +3580,7 @@
 
     <script>
         /* =========================================================
-           إدارة الشعارات المستقلة لكل قسم (تظهر في منتصف الصفحة عند الطباعة)
+           إدارة الشعارات المستقلة لكل قسم (تظهر في منتصف الصفحة بالكامل عند الطباعة)
            ========================================================= */
         const SECTION_LOGO_KEYS = {
             matches: 'aljawf_section_logo_matches_v1',
@@ -4062,6 +4050,11 @@
         window.printOfficialMatchReport = function() {
             document.body.classList.add('printing-official-match');
             buildOfficialMatchPrintDeck();
+            window.print();
+        };
+
+        window.printStandardReport = function() {
+            applyActiveSectionWatermark();
             window.print();
         };
 
