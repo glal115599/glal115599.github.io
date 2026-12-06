@@ -221,91 +221,6 @@
             flex-wrap: wrap;
         }
 
-        /* شريط إضافة الشعار داخل كل قسم */
-        .section-logo-toolbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            background: rgba(212, 175, 55, 0.07);
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            border-radius: 12px;
-            padding: 10px 14px;
-            margin-bottom: 18px;
-        }
-
-        .section-logo-status-wrap {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-
-        .section-logo-preview-thumb {
-            width: 34px;
-            height: 34px;
-            object-fit: contain;
-            border-radius: 6px;
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            padding: 2px;
-            display: none;
-        }
-
-        .section-logo-label {
-            font-size: 0.92rem;
-            font-weight: 800;
-            color: var(--gold-light);
-        }
-
-        .section-logo-btns {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .btn-logo-add {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(170, 140, 44, 0.14));
-            border: 1px solid var(--gold-accent);
-            color: var(--gold-light);
-            padding: 0.5rem 1.1rem;
-            font-size: 0.92rem;
-            font-weight: 800;
-            border-radius: 8px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            transition: all 0.25s ease;
-        }
-
-        .btn-logo-add:hover {
-            background: var(--gold-accent);
-            color: var(--midnight-black);
-        }
-
-        .btn-logo-remove {
-            background: rgba(127, 29, 29, 0.45);
-            border: 1px solid #ef4444;
-            color: #fecaca;
-            padding: 0.5rem 0.95rem;
-            font-size: 0.88rem;
-            font-weight: 800;
-            border-radius: 8px;
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            gap: 0.35rem;
-            transition: all 0.25s ease;
-        }
-
-        .btn-logo-remove:hover {
-            background: #991b1b;
-            color: #ffffff;
-        }
-
         /* ملاحظة تنبيه الطباعة الأفقية في توثيق المباراة */
         .landscape-print-notice {
             background: linear-gradient(90deg, rgba(251, 191, 36, 0.18), rgba(212, 175, 55, 0.08));
@@ -1737,10 +1652,6 @@
             color: var(--gold-light);
         }
 
-        .print-watermark-overlay {
-            display: none;
-        }
-
         @media (max-width: 650px) {
             .grid-2-meta,
             .action-buttons-grid,
@@ -1819,62 +1730,10 @@
                 margin: 0 !important;
             }
 
-            /* إخفاء العلامة المائية العامة عند طباعة توثيق المباراة */
-            body.printing-official-match .print-watermark-overlay {
-                display: none !important;
-            }
-
-            /* موضع العلامة المائية في منتصف الجهة اليمنى لجميع الأقسام (باستثناء توثيق المباريات) */
-            .print-watermark-overlay.has-custom-logo {
-                display: block !important;
-                position: fixed !important;
-                top: 50% !important;
-                right: 8mm !important;
-                left: auto !important;
-                bottom: auto !important;
-                width: 85mm !important;
-                height: 120mm !important;
-                transform: translateY(-50%) !important;
-                -webkit-transform: translateY(-50%) !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                z-index: 0 !important;
-                pointer-events: none !important;
-            }
-
-            .print-watermark-overlay.has-custom-logo img {
-                display: block !important;
-                width: 100% !important;
-                height: 100% !important;
-                max-width: 85mm !important;
-                max-height: 120mm !important;
-                margin: 0 !important;
-                object-fit: contain !important;
-                object-position: right center !important;
-                opacity: 0.16 !important;
-                filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.4)) !important;
-            }
-
-            /* ضبط أبعاد العلامة المائية بدقة للآيفون (iOS Safari) في منتصف الجهة اليمنى */
-            body.os-ios .print-watermark-overlay.has-custom-logo {
-                right: 6mm !important;
-                left: auto !important;
-                width: 78mm !important;
-                height: 110mm !important;
-                transform: translateY(-50%) !important;
-                -webkit-transform: translateY(-50%) !important;
-            }
-
-            body.os-ios .print-watermark-overlay.has-custom-logo img {
-                max-width: 78mm !important;
-                max-height: 110mm !important;
-            }
-
             header.main-header,
             .no-print,
             .no-print-actions,
             .stadium-bg,
-            .section-logo-toolbar,
             .landscape-print-notice {
                 display: none !important;
             }
@@ -2137,7 +1996,7 @@
                 display: block !important;
             }
 
-            /* العلامة المائية في منتصف صفحات الصور (متمركزة بدقة في كافة الأجهزة) */
+            /* العلامة المائية في منتصف صفحات الصور (خاصة بقسم توثيق المباراة فقط) */
             .om-center-watermark-wrap {
                 position: absolute !important;
                 top: 50% !important;
@@ -2901,11 +2760,6 @@
 </head>
 <body>
 
-    <!-- الشعار المائي المخصص لكل قسم (يظهر في منتصف الجهة اليمنى عند الطباعة باستثناء توثيق المباراة) -->
-    <div class="print-watermark-overlay" id="watermarkOverlay" aria-hidden="true">
-        <img id="watermarkImg" alt="شعار الخلفية">
-    </div>
-
     <header class="main-header">
         <h1 class="main-dept-title">شرطة منطقة الجوف</h1>
         <div class="top-sub-title">قوة المهمات والواجبات الخاصة</div>
@@ -3045,19 +2899,6 @@
                 <button class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
             </div>
 
-            <!-- شريط إضافة الشعار الخاص بقسم التوثيق -->
-            <div class="section-logo-toolbar no-print">
-                <div class="section-logo-status-wrap">
-                    <img id="doc-logo-thumb" class="section-logo-preview-thumb" alt="شعار القسم">
-                    <span id="doc-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الجهة اليمنى): غير مضاف</span>
-                </div>
-                <div class="section-logo-btns">
-                    <input type="file" id="docLogoInput" accept="image/*" style="display: none;" onchange="handleSectionLogoUpload('doc', this)">
-                    <button type="button" id="docAddLogoBtn" class="btn-logo-add" onclick="triggerSectionLogoPicker('doc')">+ إضافة شعار</button>
-                    <button type="button" id="docRemoveLogoBtn" class="btn-logo-remove" onclick="removeSectionLogo('doc')">حذف الشعار</button>
-                </div>
-            </div>
-
             <div class="doc-page-one" id="docPageOne">
                 <header class="doc-header">
                     <div class="dept-white">شرطة منطقة الجوف</div>
@@ -3163,19 +3004,6 @@
                 <div class="hub-actions-row">
                     <button class="btn nav-back" onclick="switchView('view-matches-menu')">➔ سجل المباريات</button>
                     <button class="btn nav-back" onclick="switchView('view-hub')">الرئيسية</button>
-                </div>
-            </div>
-
-            <!-- شريط إضافة الشعار الخاص بجدول المباريات -->
-            <div class="section-logo-toolbar no-print">
-                <div class="section-logo-status-wrap">
-                    <img id="matches-logo-thumb" class="section-logo-preview-thumb" alt="شعار القسم">
-                    <span id="matches-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الجهة اليمنى): غير مضاف</span>
-                </div>
-                <div class="section-logo-btns">
-                    <input type="file" id="matchesLogoInput" accept="image/*" style="display: none;" onchange="handleSectionLogoUpload('matches', this)">
-                    <button type="button" id="matchesAddLogoBtn" class="btn-logo-add" onclick="triggerSectionLogoPicker('matches')">+ إضافة شعار</button>
-                    <button type="button" id="matchesRemoveLogoBtn" class="btn-logo-remove" onclick="removeSectionLogo('matches')">حذف الشعار</button>
                 </div>
             </div>
 
@@ -3289,19 +3117,6 @@
             <div class="section-header-bar no-print">
                 <h2>النشاط اليومي</h2>
                 <button class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
-            </div>
-
-            <!-- شريط إضافة الشعار الخاص بالنشاط اليومي -->
-            <div class="section-logo-toolbar no-print">
-                <div class="section-logo-status-wrap">
-                    <img id="power-logo-thumb" class="section-logo-preview-thumb" alt="شعار القسم">
-                    <span id="power-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الجهة اليمنى): غير مضاف</span>
-                </div>
-                <div class="section-logo-btns">
-                    <input type="file" id="powerLogoInput" accept="image/*" style="display: none;" onchange="handleSectionLogoUpload('power', this)">
-                    <button type="button" id="powerAddLogoBtn" class="btn-logo-add" onclick="triggerSectionLogoPicker('power')">+ إضافة شعار</button>
-                    <button type="button" id="powerRemoveLogoBtn" class="btn-logo-remove" onclick="removeSectionLogo('power')">حذف الشعار</button>
-                </div>
             </div>
             
             <div class="luxury-container" id="power-form-wrap">
@@ -3435,19 +3250,6 @@
             <div class="section-header-bar no-print">
                 <h2>التكميل</h2>
                 <button class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
-            </div>
-
-            <!-- شريط إضافة الشعار الخاص بالتكميل اليومي -->
-            <div class="section-logo-toolbar no-print">
-                <div class="section-logo-status-wrap">
-                    <img id="comp-logo-thumb" class="section-logo-preview-thumb" alt="شعار القسم">
-                    <span id="comp-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الجهة اليمنى): غير مضاف</span>
-                </div>
-                <div class="section-logo-btns">
-                    <input type="file" id="compLogoInput" accept="image/*" style="display: none;" onchange="handleSectionLogoUpload('comp', this)">
-                    <button type="button" id="compAddLogoBtn" class="btn-logo-add" onclick="triggerSectionLogoPicker('comp')">+ إضافة شعار</button>
-                    <button type="button" id="compRemoveLogoBtn" class="btn-logo-remove" onclick="removeSectionLogo('comp')">حذف الشعار</button>
-                </div>
             </div>
 
             <div class="luxury-container" id="comp-form-wrap">
@@ -3686,136 +3488,7 @@
 
         detectDeviceOS();
 
-        /* =========================================================
-           إدارة الشعارات المستقلة لكل قسم (تظهر في منتصف الجهة اليمنى عند الطباعة)
-           ========================================================= */
-        const SECTION_LOGO_KEYS = {
-            matches: 'aljawf_section_logo_matches_v1',
-            power: 'aljawf_section_logo_power_v1',
-            comp: 'aljawf_section_logo_comp_v1',
-            doc: 'aljawf_section_logo_doc_v1'
-        };
-
-        const VIEW_TO_SECTION_KEY = {
-            'view-matches': 'matches',
-            'view-dailypower': 'power',
-            'view-completion': 'comp',
-            'view-documentation': 'doc'
-        };
-
         const OFFICIAL_MATCH_LOGO1_KEY = 'aljawf_official_match_logo1_v1';
-
-        function syncSectionLogoUI(sectionKey) {
-            const storageKey = SECTION_LOGO_KEYS[sectionKey];
-            if (!storageKey) return;
-
-            let savedDataUrl = '';
-            try {
-                savedDataUrl = localStorage.getItem(storageKey) || '';
-            } catch (e) {
-                console.warn('Storage access issue:', e);
-            }
-
-            const thumb = document.getElementById(`${sectionKey}-logo-thumb`);
-            const status = document.getElementById(`${sectionKey}-logo-status`);
-            const addBtn = document.getElementById(`${sectionKey}AddLogoBtn`);
-            const removeBtn = document.getElementById(`${sectionKey}RemoveLogoBtn`);
-
-            if (savedDataUrl) {
-                if (thumb) {
-                    thumb.src = savedDataUrl;
-                    thumb.style.display = 'block';
-                }
-                if (status) status.textContent = 'شعار الخلفية عند الطباعة (منتصف الجهة اليمنى): مضاف ✓';
-                if (addBtn) addBtn.textContent = 'تغيير الشعار';
-                if (removeBtn) removeBtn.style.display = 'inline-flex';
-            } else {
-                if (thumb) {
-                    thumb.removeAttribute('src');
-                    thumb.style.display = 'none';
-                }
-                if (status) status.textContent = 'شعار الخلفية عند الطباعة (منتصف الجهة اليمنى): غير مضاف';
-                if (addBtn) addBtn.textContent = '+ إضافة شعار';
-                if (removeBtn) removeBtn.style.display = 'none';
-            }
-        }
-
-        function applyActiveSectionWatermark() {
-            const overlay = document.getElementById('watermarkOverlay');
-            const img = document.getElementById('watermarkImg');
-            if (!overlay || !img) return;
-
-            const activeView = document.querySelector('.view.active');
-            const viewId = activeView ? activeView.id : '';
-            const sectionKey = VIEW_TO_SECTION_KEY[viewId];
-
-            if (!sectionKey) {
-                img.removeAttribute('src');
-                overlay.classList.remove('has-custom-logo');
-                return;
-            }
-
-            let savedDataUrl = '';
-            try {
-                savedDataUrl = localStorage.getItem(SECTION_LOGO_KEYS[sectionKey]) || '';
-            } catch (e) {
-                console.warn('Storage read issue:', e);
-            }
-
-            if (savedDataUrl) {
-                img.src = savedDataUrl;
-                overlay.classList.add('has-custom-logo');
-            } else {
-                img.removeAttribute('src');
-                overlay.classList.remove('has-custom-logo');
-            }
-        }
-
-        window.triggerSectionLogoPicker = function(sectionKey) {
-            const input = document.getElementById(`${sectionKey}LogoInput`);
-            if (input) input.click();
-        };
-
-        window.handleSectionLogoUpload = function(sectionKey, input) {
-            const file = input.files && input.files[0];
-            if (!file) return;
-
-            const storageKey = SECTION_LOGO_KEYS[sectionKey];
-            if (!storageKey) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const dataUrl = e.target.result;
-                try {
-                    localStorage.setItem(storageKey, dataUrl);
-                } catch (err) {
-                    console.warn('Could not persist logo in storage:', err);
-                }
-                syncSectionLogoUI(sectionKey);
-                applyActiveSectionWatermark();
-            };
-            reader.readAsDataURL(file);
-        };
-
-        window.removeSectionLogo = function(sectionKey) {
-            const storageKey = SECTION_LOGO_KEYS[sectionKey];
-            if (!storageKey) return;
-
-            try {
-                localStorage.removeItem(storageKey);
-            } catch (e) {
-                console.warn('Storage clear issue:', e);
-            }
-            const input = document.getElementById(`${sectionKey}LogoInput`);
-            if (input) input.value = '';
-            syncSectionLogoUI(sectionKey);
-            applyActiveSectionWatermark();
-        };
-
-        function initAllSectionLogos() {
-            Object.keys(SECTION_LOGO_KEYS).forEach(key => syncSectionLogoUI(key));
-            applyActiveSectionWatermark();
-        }
 
         function escapeHtml(text) {
             return String(text)
@@ -3868,7 +3541,6 @@
             const targetView = document.getElementById(viewId);
             if(targetView) {
                 targetView.classList.add('active');
-                applyActiveSectionWatermark();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         };
@@ -4164,7 +3836,6 @@
 
         window.printStandardReport = function() {
             detectDeviceOS();
-            applyActiveSectionWatermark();
             window.print();
         };
 
@@ -4249,7 +3920,6 @@
 
         window.printMatchesReport = function() {
             detectDeviceOS();
-            applyActiveSectionWatermark();
             updateMatchesPrintDensity();
             window.print();
         };
@@ -5130,7 +4800,6 @@
         window.prepareAndPrint = function() {
             detectDeviceOS();
             window.closeHijriPopover();
-            applyActiveSectionWatermark();
             redistributeLocationsAcrossPages();
             syncPrintFields();
             window.print();
@@ -5138,7 +4807,6 @@
 
         window.addEventListener('beforeprint', function() {
             detectDeviceOS();
-            applyActiveSectionWatermark();
 
             const docView = document.getElementById('view-documentation');
             if (docView && docView.classList.contains('active')) {
@@ -5161,7 +4829,6 @@
 
         (function initApp() {
             detectDeviceOS();
-            initAllSectionLogos();
             initOfficialMatchLogos();
             const todayH = gregorianToHijriParts(new Date());
             initAllHijriScopes(todayH);
