@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>قوة المهمات والواجبات الخاصة</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@700&display=swap');
@@ -28,6 +28,8 @@
             padding: 0;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
         body {
@@ -1772,7 +1774,7 @@
         }
 
         /* =========================================================
-           تنسيق الطباعة الاحترافي (A4) - محسن بدون تداخل أو قص
+           تنسيق الطباعة الاحترافي الموحد لجميع الأنظمة (iOS / Android / PC)
            ========================================================= */
         @media print {
             @page {
@@ -1799,6 +1801,22 @@
                 letter-spacing: 0 !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
+                -webkit-text-size-adjust: 100% !important;
+                text-size-adjust: 100% !important;
+            }
+
+            /* ضبط حجم أساس الطباعة لمتصفح iOS Safari لمنع الإزاحة أو التكبير */
+            html.os-ios, body.os-ios {
+                width: 192mm !important;
+                max-width: 192mm !important;
+                margin: 0 auto !important;
+            }
+
+            html.os-ios.printing-official-match,
+            body.os-ios.printing-official-match {
+                width: 297mm !important;
+                max-width: 297mm !important;
+                margin: 0 !important;
             }
 
             /* إخفاء العلامة المائية العامة عند طباعة توثيق المباراة */
@@ -1806,35 +1824,45 @@
                 display: none !important;
             }
 
-            /* العلامة المائية الخاصة بكل قسم في منتصف الصفحة تماماً وبحجم كامل خلف المحتوى */
+            /* توسيط العلامة المائية هندسياً في منتصف الورقة تماماً في جميع الأجهزة (آيفون / أندرويد / كمبيوتر) */
             .print-watermark-overlay.has-custom-logo {
-                display: flex !important;
+                display: block !important;
                 position: fixed !important;
-                top: 0 !important;
-                left: 0 !important;
-                right: 0 !important;
-                bottom: 0 !important;
-                width: 100vw !important;
-                height: 100vh !important;
+                top: 50% !important;
+                left: 50% !important;
+                right: auto !important;
+                bottom: auto !important;
+                width: 160mm !important;
+                height: 220mm !important;
+                transform: translate(-50%, -50%) !important;
+                -webkit-transform: translate(-50%, -50%) !important;
                 margin: 0 !important;
-                padding: 12mm !important;
-                justify-content: center !important;
-                align-items: center !important;
-                box-sizing: border-box !important;
+                padding: 0 !important;
                 z-index: 0 !important;
                 pointer-events: none !important;
             }
 
             .print-watermark-overlay.has-custom-logo img {
                 display: block !important;
-                margin: auto !important;
-                width: 82% !important;
-                height: 82% !important;
-                max-width: 185mm !important;
-                max-height: 245mm !important;
+                width: 100% !important;
+                height: 100% !important;
+                max-width: 160mm !important;
+                max-height: 220mm !important;
+                margin: 0 auto !important;
                 object-fit: contain !important;
                 opacity: 0.14 !important;
                 filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.4)) !important;
+            }
+
+            /* ضبط أبعاد العلامة المائية بدقة للآيفون (iOS Safari) */
+            body.os-ios .print-watermark-overlay.has-custom-logo {
+                width: 145mm !important;
+                height: 200mm !important;
+            }
+
+            body.os-ios .print-watermark-overlay.has-custom-logo img {
+                max-width: 145mm !important;
+                max-height: 200mm !important;
             }
 
             header.main-header,
@@ -1853,7 +1881,7 @@
                 height: auto !important;
                 max-height: none !important;
                 overflow: visible !important;
-                margin: 0 !important;
+                margin: 0 auto !important;
                 position: relative !important;
                 z-index: 5 !important;
             }
@@ -1870,6 +1898,7 @@
                 overflow: visible !important;
                 position: relative !important;
                 z-index: 5 !important;
+                margin: 0 auto !important;
             }
 
             /* =========================================================
@@ -1878,6 +1907,8 @@
             body.printing-official-match #view-official-match.active {
                 page: official_landscape;
                 width: 297mm !important;
+                max-width: 297mm !important;
+                margin: 0 !important;
             }
 
             body.printing-official-match #officialMatchFormWrap {
@@ -1887,11 +1918,15 @@
             body.printing-official-match #officialMatchPrintDeck {
                 display: block !important;
                 width: 297mm !important;
+                max-width: 297mm !important;
+                margin: 0 !important;
             }
 
             .om-slide {
                 width: 297mm !important;
-                height: 209.5mm !important;
+                max-width: 297mm !important;
+                height: 209mm !important;
+                max-height: 209mm !important;
                 background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important;
                 position: relative !important;
                 overflow: hidden !important;
@@ -1901,7 +1936,15 @@
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: space-between !important;
-                padding: 12mm 16mm !important;
+                padding: 11mm 15mm !important;
+                margin: 0 !important;
+            }
+
+            /* ضبط ارتفاع الشريحة العرضية في iOS Safari لمنع انقسام الشريحة إلى صفحتين */
+            body.os-ios .om-slide {
+                height: 205mm !important;
+                max-height: 205mm !important;
+                padding: 10mm 14mm !important;
             }
 
             .om-slide:last-child {
@@ -2089,22 +2132,27 @@
                 display: block !important;
             }
 
-            /* العلامة المائية في منتصف صفحات الصور */
+            /* العلامة المائية في منتصف صفحات الصور (متمركزة بدقة في كافة الأجهزة) */
             .om-center-watermark-wrap {
                 position: absolute !important;
-                inset: 0 !important;
-                width: 100% !important;
-                height: 100% !important;
+                top: 50% !important;
+                left: 50% !important;
+                right: auto !important;
+                bottom: auto !important;
+                width: 52mm !important;
+                height: 52mm !important;
+                transform: translate(-50%, -44%) !important;
+                -webkit-transform: translate(-50%, -44%) !important;
                 display: flex !important;
                 align-items: center !important;
                 justify-content: center !important;
                 pointer-events: none !important;
                 z-index: 2 !important;
-                padding-top: 8mm !important;
             }
 
             .om-center-watermark-wrap.no-header-wm {
-                padding-top: 0 !important;
+                transform: translate(-50%, -50%) !important;
+                -webkit-transform: translate(-50%, -50%) !important;
             }
 
             .om-center-watermark-img {
@@ -2182,6 +2230,7 @@
                 margin-bottom: 6px !important;
                 text-align: center !important;
                 box-shadow: none !important;
+                width: 100% !important;
             }
 
             .doc-header .dept-white,
@@ -2230,6 +2279,7 @@
                 font-size: 1.08rem !important;
                 font-weight: 800 !important;
                 color: #fbbf24 !important;
+                width: 100% !important;
             }
 
             .print-note-box {
@@ -2257,7 +2307,7 @@
                 line-height: 1.35 !important;
             }
 
-            /* 1. سجل المباريات (جميع البطاقات مستطيلة بعرض كامل وبنفس التصميم دون قص) */
+            /* 1. سجل المباريات */
             #view-matches.active #display-wrap {
                 display: block !important;
                 width: 100% !important;
@@ -2270,7 +2320,7 @@
                 border: none !important;
                 border-radius: 0 !important;
                 padding: 4px 6px !important;
-                margin: 0 !important;
+                margin: 0 auto !important;
             }
 
             #view-matches.active #cards-area {
@@ -2340,7 +2390,6 @@
                 color: #ffffff !important;
             }
 
-            /* ضبط التباعد عند كثرة المباريات مع بقاء الشكل مستطيلاً موحداً */
             #view-matches.active #cards-area.compact-rows {
                 gap: 5px !important;
             }
@@ -2376,7 +2425,7 @@
                 border: none !important;
                 border-radius: 0 !important;
                 padding: 4px 6px !important;
-                margin: 0 !important;
+                margin: 0 auto !important;
             }
 
             #view-dailypower.active .print-footer,
@@ -2404,6 +2453,7 @@
                 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
                 margin-bottom: 8px !important;
                 gap: 10px !important;
+                width: 100% !important;
             }
 
             #view-completion.active .strength-card-primary,
@@ -2506,6 +2556,8 @@
                 height: auto !important;
                 max-height: none !important;
                 overflow: visible !important;
+                width: 100% !important;
+                margin: 0 auto !important;
             }
 
             #view-documentation.active .doc-slots-hint,
@@ -2534,10 +2586,18 @@
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: flex-start !important;
-                height: 280mm !important;
-                max-height: 280mm !important;
+                width: 100% !important;
+                height: 278mm !important;
+                max-height: 278mm !important;
                 overflow: hidden !important;
                 box-sizing: border-box !important;
+                margin: 0 auto !important;
+            }
+
+            body.os-ios #view-documentation.active .doc-page-one,
+            body.os-ios #view-documentation.active .doc-page-two {
+                height: 272mm !important;
+                max-height: 272mm !important;
             }
 
             #view-documentation.active .doc-page-two {
@@ -2579,6 +2639,7 @@
                 padding: 2px 10px 5px 10px !important;
                 margin-bottom: 5px !important;
                 box-shadow: none !important;
+                width: 100% !important;
             }
 
             #view-documentation.active .grid-2-meta {
@@ -2586,6 +2647,7 @@
                 justify-content: center !important;
                 align-items: center !important;
                 gap: 28px !important;
+                width: 100% !important;
             }
 
             #view-documentation.active .doc-meta-card .form-group {
@@ -2633,6 +2695,7 @@
                 margin-bottom: 0 !important;
                 flex: 0 1 auto !important;
                 justify-content: flex-start !important;
+                width: 100% !important;
             }
 
             #view-documentation.active .doc-locations-list:empty {
@@ -2649,6 +2712,7 @@
                 margin: 0 !important;
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
+                width: 100% !important;
             }
 
             #view-documentation.active .loc-print-inline-row {
@@ -2777,12 +2841,19 @@
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: space-between !important;
-                height: 280mm !important;
-                max-height: 280mm !important;
+                width: 100% !important;
+                height: 278mm !important;
+                max-height: 278mm !important;
                 break-before: page !important;
                 page-break-before: always !important;
                 padding: 10px 4px 4px 4px !important;
                 box-sizing: border-box !important;
+                margin: 0 auto !important;
+            }
+
+            body.os-ios #view-documentation.active .doc-closing-page {
+                height: 272mm !important;
+                max-height: 272mm !important;
             }
 
             #view-documentation.active .closing-center-box {
@@ -2793,6 +2864,7 @@
                 border: none !important;
                 border-radius: 0 !important;
                 background: transparent !important;
+                width: 100% !important;
             }
 
             #view-documentation.active .footer-main {
@@ -3580,6 +3652,36 @@
 
     <script>
         /* =========================================================
+           1. الكشف التلقائي عن نظام الجهاز (iOS / Android / Desktop)
+              لضبط مقاسات الطباعة والتوسيط بدقة على جميع الأجهزة
+           ========================================================= */
+        function detectDeviceOS() {
+            const ua = navigator.userAgent || navigator.vendor || window.opera || '';
+            const isIOS = /iPad|iPhone|iPod/.test(ua) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const isAndroid = /Android/i.test(ua);
+
+            const htmlEl = document.documentElement;
+            const bodyEl = document.body;
+
+            htmlEl.classList.remove('os-ios', 'os-android', 'os-desktop');
+            bodyEl.classList.remove('os-ios', 'os-android', 'os-desktop');
+
+            if (isIOS) {
+                htmlEl.classList.add('os-ios');
+                bodyEl.classList.add('os-ios');
+            } else if (isAndroid) {
+                htmlEl.classList.add('os-android');
+                bodyEl.classList.add('os-android');
+            } else {
+                htmlEl.classList.add('os-desktop');
+                bodyEl.classList.add('os-desktop');
+            }
+        }
+
+        detectDeviceOS();
+
+        /* =========================================================
            إدارة الشعارات المستقلة لكل قسم (تظهر في منتصف الصفحة بالكامل عند الطباعة)
            ========================================================= */
         const SECTION_LOGO_KEYS = {
@@ -4048,12 +4150,15 @@
         }
 
         window.printOfficialMatchReport = function() {
+            detectDeviceOS();
+            document.documentElement.classList.add('printing-official-match');
             document.body.classList.add('printing-official-match');
             buildOfficialMatchPrintDeck();
             window.print();
         };
 
         window.printStandardReport = function() {
+            detectDeviceOS();
             applyActiveSectionWatermark();
             window.print();
         };
@@ -4138,6 +4243,7 @@
         }
 
         window.printMatchesReport = function() {
+            detectDeviceOS();
             applyActiveSectionWatermark();
             updateMatchesPrintDensity();
             window.print();
@@ -4663,6 +4769,7 @@
         }
 
         function syncPrintFields() {
+            document.documentElement.classList.add('printing-doc');
             document.body.classList.add('printing-doc');
 
             const dayVal = document.getElementById('daySelect').value;
@@ -4740,6 +4847,7 @@
         }
 
         function cleanupPrintClasses() {
+            document.documentElement.classList.remove('printing-doc', 'printing-official-match');
             document.body.classList.remove('printing-doc', 'printing-official-match');
             document.querySelectorAll('.empty-note, .empty-photo, .all-empty').forEach(el => {
                 el.classList.remove('empty-note', 'empty-photo', 'all-empty');
@@ -5015,6 +5123,7 @@
         };
 
         window.prepareAndPrint = function() {
+            detectDeviceOS();
             window.closeHijriPopover();
             applyActiveSectionWatermark();
             redistributeLocationsAcrossPages();
@@ -5023,6 +5132,7 @@
         };
 
         window.addEventListener('beforeprint', function() {
+            detectDeviceOS();
             applyActiveSectionWatermark();
 
             const docView = document.getElementById('view-documentation');
@@ -5036,6 +5146,7 @@
             }
             const officialMatchView = document.getElementById('view-official-match');
             if (officialMatchView && officialMatchView.classList.contains('active')) {
+                document.documentElement.classList.add('printing-official-match');
                 document.body.classList.add('printing-official-match');
                 buildOfficialMatchPrintDeck();
             }
@@ -5044,6 +5155,7 @@
         window.addEventListener('afterprint', cleanupPrintClasses);
 
         (function initApp() {
+            detectDeviceOS();
             initAllSectionLogos();
             initOfficialMatchLogos();
             const todayH = gregorianToHijriParts(new Date());
