@@ -1824,20 +1824,18 @@
                 display: none !important;
             }
 
-            /* توسيط العلامة المائية في منتصف الصفحة تماماً على الآيفون والأندرويد والكمبيوتر بدون إزاحة */
+            /* موضع العلامة المائية في منتصف الجهة اليمنى لجميع الأقسام (باستثناء توثيق المباريات) */
             .print-watermark-overlay.has-custom-logo {
-                display: flex !important;
-                align-items: center !important;
-                justify-content: center !important;
+                display: block !important;
                 position: fixed !important;
-                top: 0 !important;
-                left: 0 !important;
-                right: 0 !important;
-                bottom: 0 !important;
-                width: 100% !important;
-                height: 100% !important;
-                transform: none !important;
-                -webkit-transform: none !important;
+                top: 50% !important;
+                right: 8mm !important;
+                left: auto !important;
+                bottom: auto !important;
+                width: 85mm !important;
+                height: 120mm !important;
+                transform: translateY(-50%) !important;
+                -webkit-transform: translateY(-50%) !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 z-index: 0 !important;
@@ -1846,14 +1844,30 @@
 
             .print-watermark-overlay.has-custom-logo img {
                 display: block !important;
-                width: 145mm !important;
-                height: auto !important;
-                max-width: 75% !important;
-                max-height: 75% !important;
-                margin: auto !important;
+                width: 100% !important;
+                height: 100% !important;
+                max-width: 85mm !important;
+                max-height: 120mm !important;
+                margin: 0 !important;
                 object-fit: contain !important;
-                opacity: 0.14 !important;
+                object-position: right center !important;
+                opacity: 0.16 !important;
                 filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.4)) !important;
+            }
+
+            /* ضبط أبعاد العلامة المائية بدقة للآيفون (iOS Safari) في منتصف الجهة اليمنى */
+            body.os-ios .print-watermark-overlay.has-custom-logo {
+                right: 6mm !important;
+                left: auto !important;
+                width: 78mm !important;
+                height: 110mm !important;
+                transform: translateY(-50%) !important;
+                -webkit-transform: translateY(-50%) !important;
+            }
+
+            body.os-ios .print-watermark-overlay.has-custom-logo img {
+                max-width: 78mm !important;
+                max-height: 110mm !important;
             }
 
             header.main-header,
@@ -2126,21 +2140,24 @@
             /* العلامة المائية في منتصف صفحات الصور (متمركزة بدقة في كافة الأجهزة) */
             .om-center-watermark-wrap {
                 position: absolute !important;
-                inset: 0 !important;
-                width: 100% !important;
-                height: 100% !important;
-                transform: none !important;
-                -webkit-transform: none !important;
+                top: 50% !important;
+                left: 50% !important;
+                right: auto !important;
+                bottom: auto !important;
+                width: 52mm !important;
+                height: 52mm !important;
+                transform: translate(-50%, -44%) !important;
+                -webkit-transform: translate(-50%, -44%) !important;
                 display: flex !important;
                 align-items: center !important;
                 justify-content: center !important;
-                padding-top: 12mm !important;
                 pointer-events: none !important;
                 z-index: 2 !important;
             }
 
             .om-center-watermark-wrap.no-header-wm {
-                padding-top: 0 !important;
+                transform: translate(-50%, -50%) !important;
+                -webkit-transform: translate(-50%, -50%) !important;
             }
 
             .om-center-watermark-img {
@@ -2151,7 +2168,6 @@
                 object-fit: contain !important;
                 opacity: 0.22 !important;
                 display: block !important;
-                margin: auto !important;
             }
 
             /* الشريحة الأخيرة: الختامية */
@@ -2885,7 +2901,7 @@
 </head>
 <body>
 
-    <!-- الشعار المائي المخصص لكل قسم (يظهر في منتصف الصفحة بالكامل عند الطباعة) -->
+    <!-- الشعار المائي المخصص لكل قسم (يظهر في منتصف الجهة اليمنى عند الطباعة باستثناء توثيق المباراة) -->
     <div class="print-watermark-overlay" id="watermarkOverlay" aria-hidden="true">
         <img id="watermarkImg" alt="شعار الخلفية">
     </div>
@@ -3033,7 +3049,7 @@
             <div class="section-logo-toolbar no-print">
                 <div class="section-logo-status-wrap">
                     <img id="doc-logo-thumb" class="section-logo-preview-thumb" alt="شعار القسم">
-                    <span id="doc-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الصفحة): غير مضاف</span>
+                    <span id="doc-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الجهة اليمنى): غير مضاف</span>
                 </div>
                 <div class="section-logo-btns">
                     <input type="file" id="docLogoInput" accept="image/*" style="display: none;" onchange="handleSectionLogoUpload('doc', this)">
@@ -3154,7 +3170,7 @@
             <div class="section-logo-toolbar no-print">
                 <div class="section-logo-status-wrap">
                     <img id="matches-logo-thumb" class="section-logo-preview-thumb" alt="شعار القسم">
-                    <span id="matches-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الصفحة): غير مضاف</span>
+                    <span id="matches-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الجهة اليمنى): غير مضاف</span>
                 </div>
                 <div class="section-logo-btns">
                     <input type="file" id="matchesLogoInput" accept="image/*" style="display: none;" onchange="handleSectionLogoUpload('matches', this)">
@@ -3279,7 +3295,7 @@
             <div class="section-logo-toolbar no-print">
                 <div class="section-logo-status-wrap">
                     <img id="power-logo-thumb" class="section-logo-preview-thumb" alt="شعار القسم">
-                    <span id="power-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الصفحة): غير مضاف</span>
+                    <span id="power-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الجهة اليمنى): غير مضاف</span>
                 </div>
                 <div class="section-logo-btns">
                     <input type="file" id="powerLogoInput" accept="image/*" style="display: none;" onchange="handleSectionLogoUpload('power', this)">
@@ -3425,7 +3441,7 @@
             <div class="section-logo-toolbar no-print">
                 <div class="section-logo-status-wrap">
                     <img id="comp-logo-thumb" class="section-logo-preview-thumb" alt="شعار القسم">
-                    <span id="comp-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الصفحة): غير مضاف</span>
+                    <span id="comp-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الجهة اليمنى): غير مضاف</span>
                 </div>
                 <div class="section-logo-btns">
                     <input type="file" id="compLogoInput" accept="image/*" style="display: none;" onchange="handleSectionLogoUpload('comp', this)">
@@ -3671,7 +3687,7 @@
         detectDeviceOS();
 
         /* =========================================================
-           إدارة الشعارات المستقلة لكل قسم (تظهر في منتصف الصفحة بالكامل عند الطباعة)
+           إدارة الشعارات المستقلة لكل قسم (تظهر في منتصف الجهة اليمنى عند الطباعة)
            ========================================================= */
         const SECTION_LOGO_KEYS = {
             matches: 'aljawf_section_logo_matches_v1',
@@ -3710,7 +3726,7 @@
                     thumb.src = savedDataUrl;
                     thumb.style.display = 'block';
                 }
-                if (status) status.textContent = 'شعار الخلفية عند الطباعة (منتصف الصفحة): مضاف ✓';
+                if (status) status.textContent = 'شعار الخلفية عند الطباعة (منتصف الجهة اليمنى): مضاف ✓';
                 if (addBtn) addBtn.textContent = 'تغيير الشعار';
                 if (removeBtn) removeBtn.style.display = 'inline-flex';
             } else {
@@ -3718,7 +3734,7 @@
                     thumb.removeAttribute('src');
                     thumb.style.display = 'none';
                 }
-                if (status) status.textContent = 'شعار الخلفية عند الطباعة (منتصف الصفحة): غير مضاف';
+                if (status) status.textContent = 'شعار الخلفية عند الطباعة (منتصف الجهة اليمنى): غير مضاف';
                 if (addBtn) addBtn.textContent = '+ إضافة شعار';
                 if (removeBtn) removeBtn.style.display = 'none';
             }
