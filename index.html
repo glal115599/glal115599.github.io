@@ -718,11 +718,6 @@
             display: none;
         }
 
-        .doc-page-two-header,
-        .doc-page-two-meta {
-            display: none;
-        }
-
         .location-card {
             background: var(--card-glass);
             backdrop-filter: blur(15px);
@@ -1524,7 +1519,7 @@
         }
 
         /* =========================================================
-           تنسيق الطباعة الاحترافي (A4) - نفس المقاسات والخطوط تماماً في الصفحتين
+           تنسيق الطباعة الاحترافي (A4)
            ========================================================= */
         @media print {
             @page {
@@ -1905,10 +1900,10 @@
             }
 
             /* =========================================================
-               3. قسم التوثيق (صفحتان متطابقتان تماماً لكل منها 6 مواقع + صفحة ختامية):
-               - الصفحة الأولى: الترويسة + التاريخ + المواقع 1 إلى 6
-               - الصفحة الثانية (عند إضافة 7-12): نفس الترويسة + التاريخ + المواقع 7 إلى 12 + الملاحظة
-               - الصفحة الختامية: والله ولي التوفيق + الخط والتذييل بالأسفل
+               3. قسم التوثيق:
+               - الصفحة الأولى: الترويسة + اليوم والتاريخ + المواقع 1 إلى 6 (كما هي)
+               - الصفحة الثانية (عند إضافة 7-12): بدون ترويسة وبدون يوم وتاريخ + المواقع 7 إلى 12 + الملاحظة
+               - الصفحة الثالثة (الختامية): والله ولي التوفيق + الخط والتذييل بالأسفل (كما هي)
                ========================================================= */
             #view-documentation.active {
                 display: block !important;
@@ -1938,7 +1933,6 @@
                 display: none !important;
             }
 
-            /* تنسيق موحد ومتطابق 100% للصفحة الأولى والصفحة الثانية للمواقع */
             #view-documentation.active .doc-page-one,
             #view-documentation.active .doc-page-two {
                 display: flex !important;
@@ -1953,42 +1947,31 @@
             #view-documentation.active .doc-page-two {
                 break-before: page !important;
                 page-break-before: always !important;
+                padding-top: 4px !important;
             }
 
             #view-documentation.active .doc-page-two.empty-second-page {
                 display: none !important;
             }
 
-            #view-documentation.active .doc-page-two-header {
-                display: block !important;
-            }
-
-            #view-documentation.active .doc-page-two-meta {
-                display: block !important;
-            }
-
-            #view-documentation.active .doc-page-one .doc-header,
-            #view-documentation.active .doc-page-two .doc-header {
+            #view-documentation.active .doc-page-one .doc-header {
                 padding: 4px 10px 6px 10px !important;
                 margin-bottom: 4px !important;
             }
 
-            #view-documentation.active .doc-page-one .doc-header .dept-white,
-            #view-documentation.active .doc-page-two .doc-header .dept-white {
+            #view-documentation.active .doc-page-one .doc-header .dept-white {
                 font-size: 2.05rem !important;
                 margin-bottom: 2px !important;
                 line-height: 1.15 !important;
             }
 
-            #view-documentation.active .doc-page-one .doc-header .force-gold,
-            #view-documentation.active .doc-page-two .doc-header .force-gold {
+            #view-documentation.active .doc-page-one .doc-header .force-gold {
                 font-size: 1.42rem !important;
                 margin-bottom: 3px !important;
                 line-height: 1.2 !important;
             }
 
-            #view-documentation.active .doc-page-one .report-title-main,
-            #view-documentation.active .doc-page-two .report-title-main {
+            #view-documentation.active .doc-page-one .report-title-main {
                 padding: 1px 10px !important;
                 font-size: 1.08rem !important;
             }
@@ -2195,7 +2178,7 @@
                 font-weight: 900 !important;
             }
 
-            /* الصفحة الختامية الثابتة */
+            /* الصفحة الثالثة (الختامية الثابتة) */
             #view-documentation.active .doc-closing-page {
                 display: flex !important;
                 flex-direction: column !important;
@@ -2381,31 +2364,11 @@
 
             <!-- فاصل توضيحي على الشاشة فقط عند فتح الصفحة الثانية -->
             <div id="docPageTwoBanner" class="doc-page-divider-banner no-print">
-                <span>— الصفحة الثانية (المواقع ٧ إلى ١٢ — بنفس ترويسة ومقاسات الصفحة الأولى) —</span>
+                <span>— الصفحة الثانية (المواقع ٧ إلى ١٢ — بدون ترويسة أو تاريخ عند الطباعة) —</span>
             </div>
 
-            <!-- الصفحة الثانية: مطابقة تماماً للصفحة الأولى (نفس الترويسة والمقاسات للمواقع 7 إلى 12 + الملاحظة) -->
+            <!-- الصفحة الثانية: المواقع (7 إلى 12) + الملاحظة بدون ترويسة وبدون يوم وتاريخ -->
             <div class="doc-page-two empty-second-page" id="docPageTwo">
-                <header class="doc-header doc-page-two-header">
-                    <div class="dept-white">شرطة منطقة الجوف</div>
-                    <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
-                    <div class="report-title-main">تقرير مصور</div>
-                </header>
-
-                <section class="doc-meta-card doc-page-two-meta">
-                    <div class="grid-2-meta">
-                        <div class="form-group">
-                            <label>اليوم</label>
-                            <div id="printDayTextPage2" class="print-only-field"></div>
-                        </div>
-
-                        <div class="form-group">
-                            <label>التاريخ</label>
-                            <div id="printDateHijriTextPage2" class="print-only-field"></div>
-                        </div>
-                    </div>
-                </section>
-
                 <!-- مواقع الصفحة الثانية (7 إلى 12) -->
                 <div id="locationsContainerPage2" class="doc-locations-list"></div>
             </div>
@@ -2418,7 +2381,7 @@
                 <button type="button" class="btn-add-note" id="addGeneralNoteBtn" onclick="addGeneralNote()">+ إضافة ملاحظة</button>
             </div>
 
-            <!-- الصفحة الختامية: صفحة ختامية ثابتة -->
+            <!-- الصفحة الثالثة (الختامية): صفحة ختامية ثابتة كما هي -->
             <div class="doc-closing-page" id="docClosingPage">
                 <div></div>
 
@@ -3379,7 +3342,7 @@
         };
 
         /* =========================================================
-           قسم التوثيق (حتى 12 موقعاً: 6 في الصفحة الأولى + 6 في الصفحة الثانية بنفس المقاسات)
+           قسم التوثيق (حتى 12 موقعاً: 6 في الصفحة الأولى + 6 في الصفحة الثانية)
            ========================================================= */
         const LOCATIONS_PER_PAGE = 6;
         const MAX_DOC_LOCATIONS = 12;
@@ -3541,8 +3504,6 @@
             if (cfg.printId) {
                 const printEl = document.getElementById(cfg.printId);
                 if (printEl) printEl.textContent = formatted;
-                const printEl2 = document.getElementById('printDateHijriTextPage2');
-                if (printEl2) printEl2.textContent = formatted;
             }
 
             if (syncWeekday) {
@@ -3637,11 +3598,6 @@
 
             document.getElementById('printDayText').textContent = dayVal;
             document.getElementById('printDateHijriText').textContent = hijriVal;
-
-            const printDay2 = document.getElementById('printDayTextPage2');
-            const printHijri2 = document.getElementById('printDateHijriTextPage2');
-            if (printDay2) printDay2.textContent = dayVal;
-            if (printHijri2) printHijri2.textContent = hijriVal;
 
             const locationCards = Array.from(document.querySelectorAll('.location-card'));
 
