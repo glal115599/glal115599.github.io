@@ -1824,18 +1824,20 @@
                 display: none !important;
             }
 
-            /* توسيط العلامة المائية هندسياً في منتصف الورقة تماماً في جميع الأجهزة (آيفون / أندرويد / كمبيوتر) */
+            /* توسيط العلامة المائية في منتصف الصفحة تماماً على الآيفون والأندرويد والكمبيوتر بدون إزاحة */
             .print-watermark-overlay.has-custom-logo {
-                display: block !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
                 position: fixed !important;
-                top: 50% !important;
-                left: 50% !important;
-                right: auto !important;
-                bottom: auto !important;
-                width: 160mm !important;
-                height: 220mm !important;
-                transform: translate(-50%, -50%) !important;
-                -webkit-transform: translate(-50%, -50%) !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                transform: none !important;
+                -webkit-transform: none !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 z-index: 0 !important;
@@ -1844,25 +1846,14 @@
 
             .print-watermark-overlay.has-custom-logo img {
                 display: block !important;
-                width: 100% !important;
-                height: 100% !important;
-                max-width: 160mm !important;
-                max-height: 220mm !important;
-                margin: 0 auto !important;
+                width: 145mm !important;
+                height: auto !important;
+                max-width: 75% !important;
+                max-height: 75% !important;
+                margin: auto !important;
                 object-fit: contain !important;
                 opacity: 0.14 !important;
                 filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.4)) !important;
-            }
-
-            /* ضبط أبعاد العلامة المائية بدقة للآيفون (iOS Safari) */
-            body.os-ios .print-watermark-overlay.has-custom-logo {
-                width: 145mm !important;
-                height: 200mm !important;
-            }
-
-            body.os-ios .print-watermark-overlay.has-custom-logo img {
-                max-width: 145mm !important;
-                max-height: 200mm !important;
             }
 
             header.main-header,
@@ -2135,24 +2126,21 @@
             /* العلامة المائية في منتصف صفحات الصور (متمركزة بدقة في كافة الأجهزة) */
             .om-center-watermark-wrap {
                 position: absolute !important;
-                top: 50% !important;
-                left: 50% !important;
-                right: auto !important;
-                bottom: auto !important;
-                width: 52mm !important;
-                height: 52mm !important;
-                transform: translate(-50%, -44%) !important;
-                -webkit-transform: translate(-50%, -44%) !important;
+                inset: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                transform: none !important;
+                -webkit-transform: none !important;
                 display: flex !important;
                 align-items: center !important;
                 justify-content: center !important;
+                padding-top: 12mm !important;
                 pointer-events: none !important;
                 z-index: 2 !important;
             }
 
             .om-center-watermark-wrap.no-header-wm {
-                transform: translate(-50%, -50%) !important;
-                -webkit-transform: translate(-50%, -50%) !important;
+                padding-top: 0 !important;
             }
 
             .om-center-watermark-img {
@@ -2163,6 +2151,7 @@
                 object-fit: contain !important;
                 opacity: 0.22 !important;
                 display: block !important;
+                margin: auto !important;
             }
 
             /* الشريحة الأخيرة: الختامية */
