@@ -6,7 +6,7 @@
     <title>قوة المهمات والواجبات الخاصة</title>
     <style id="dynamic-print-orientation"></style>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Aref+Ruqaa:wght@700&display=swap');
 
         :root {
             --midnight-black: #050505;
@@ -227,19 +227,20 @@
         }
 
         .landscape-print-notice {
-            background: rgba(251, 191, 36, 0.14);
-            border: 1px solid var(--gold-bright);
-            border-right: 5px solid var(--gold-bright);
-            color: var(--gold-light);
-            border-radius: 10px;
-            padding: 10px 14px;
+            background: rgba(251, 191, 36, 0.16);
+            border: 1.5px solid var(--gold-bright);
+            border-right: 6px solid var(--gold-bright);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 13px 16px;
             margin-bottom: 16px;
-            font-size: 0.94rem;
+            font-size: 1.02rem;
             font-weight: 800;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             width: 100%;
+            box-shadow: 0 4px 14px rgba(251, 191, 36, 0.14);
         }
 
         .landscape-print-notice strong {
@@ -259,7 +260,6 @@
             width: 100%;
         }
 
-        /* تقسيم صف الوقت والمكان بحيث تكون خانة الوقت مصغّرة وملمومة */
         .form-row.time-location-row {
             grid-template-columns: 155px minmax(0, 1fr);
         }
@@ -311,7 +311,6 @@
             transition: border-color 0.2s ease;
         }
 
-        /* تصغير خانة إدخال الوقت لتكون ملمومة ومتناسقة */
         input[type="time"].inp-time {
             width: 100%;
             max-width: 155px;
@@ -1449,7 +1448,7 @@
         }
 
         /* =========================================================
-           جدول المباريات (ضبط وتصغير خانة الوقت ومنع خروجها)
+           جدول المباريات
            ========================================================= */
         .match-entry-header {
             display: flex;
@@ -1532,7 +1531,6 @@
             flex-shrink: 0;
         }
 
-        /* توزيع الأعمدة الأربعة بحيث تكون خانة الوقت (العمود 3) ملمومة ومضبوطة */
         .meta-grid {
             display: grid;
             grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr;
@@ -1776,7 +1774,7 @@
             }
 
             /* ---------------------------------------------------------
-               أولاً: طباعة توثيق المباراة (A4 Landscape متناسقة 100% بلا قص أو فراغ)
+               أولاً: طباعة توثيق المباراة (A4 Landscape متناسقة 100%)
                --------------------------------------------------------- */
             html.printing-official-match,
             body.printing-official-match {
@@ -2032,11 +2030,11 @@
             }
 
             .om-closing-phrase {
-                font-family: 'Amiri', 'Cairo', serif !important;
-                font-size: 72pt !important;
+                font-family: 'Aref Ruqaa', 'Cairo', serif !important;
+                font-size: 62pt !important;
                 font-weight: 700 !important;
                 color: #ffffff !important;
-                line-height: 1.3 !important;
+                line-height: 1.5 !important;
             }
 
             .om-closing-footer {
@@ -2163,7 +2161,7 @@
             }
 
             /* ---------------------------------------------------------
-               1. طباعة سجل المباريات (خانة الوقت منضبطة بالكامل داخل الجدول)
+               1. طباعة سجل المباريات
                --------------------------------------------------------- */
             #view-matches.active #display-wrap {
                 display: block !important;
@@ -2615,11 +2613,12 @@
             }
 
             #view-documentation.active .footer-main {
+                font-family: 'Aref Ruqaa', 'Cairo', serif !important;
                 text-align: center !important;
-                font-size: 24pt !important;
-                font-weight: 900 !important;
+                font-size: 36pt !important;
+                font-weight: 700 !important;
                 color: #ffffff !important;
-                line-height: 1.35 !important;
+                line-height: 1.5 !important;
                 width: 100% !important;
             }
 
@@ -2720,7 +2719,7 @@
 
             <div id="officialMatchFormWrap">
                 <div class="landscape-print-notice no-print">
-                    <span>✓ <strong>تلقائي:</strong> تم ضبط الطباعة في هذا القسم على الوضع الأفقي (A4 Landscape) تلقائياً.</span>
+                    <span>⚠️ <strong>ملاحظة:</strong> عند الطباعة يرجى الطباعة أفقي لكي يتوافق الصفحة.</span>
                 </div>
 
                 <header class="doc-header">
@@ -2863,7 +2862,7 @@
             <div class="doc-closing-page" id="docClosingPage">
                 <div></div>
                 <div class="closing-center-box">
-                    <div class="footer-main">والله ولي التوفيق</div>
+                    <div class="footer-main" style="color: #ffffff;">والله ولي التوفيق</div>
                 </div>
                 <div class="footer-bottom">
                     <div class="footer-right">قوة المهمات والواجبات الخاصة</div>
@@ -3462,6 +3461,9 @@
             }
             if (viewId === 'view-official-match') {
                 setForcedPrintOrientation('landscape');
+                setTimeout(function() {
+                    alert('ملاحظة: عند الطباعة يرجى الطباعة أفقي لكي يتوافق الصفحة.');
+                }, 80);
             } else {
                 setForcedPrintOrientation('portrait');
             }
@@ -3728,7 +3730,7 @@
             html += `
                 <div class="om-slide">
                     <div class="om-closing-center">
-                        <div class="om-closing-phrase">والله ولي التوفيق</div>
+                        <div class="om-closing-phrase" style="color: #ffffff;">والله ولي التوفيق</div>
                     </div>
                     <div class="om-closing-footer">
                         <div class="om-closing-right-txt">قوة المهمات والواجبات الخاصة</div>
@@ -4645,7 +4647,6 @@
             }
         };
 
-        /* معاينة الصور بعد ضغطها لسرعة فائقة وعدم التعليق */
         window.previewFile = function(input, imgId, labelId) {
             const file = input.files && input.files[0];
             if (!file) return;
