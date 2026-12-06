@@ -683,11 +683,44 @@
             text-align: center;
         }
 
-        #locationsContainer {
+        .doc-page-divider-banner {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 22px 0 18px 0;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: var(--gold-bright);
+            font-size: 1rem;
+            font-weight: 900;
+        }
+
+        .doc-page-divider-banner.visible-on-screen {
+            display: flex;
+        }
+
+        .doc-locations-list {
             display: flex;
             flex-direction: column;
             gap: 20px;
             margin-bottom: 18px;
+        }
+
+        .doc-locations-list:empty {
+            display: none;
+            margin-bottom: 0;
+        }
+
+        .doc-page-two.empty-second-page {
+            display: none;
+        }
+
+        .doc-page-two-header,
+        .doc-page-two-meta {
+            display: none;
         }
 
         .location-card {
@@ -744,6 +777,16 @@
             font-size: 1.05rem;
             font-weight: 900;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .loc-page-badge {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--text-dim);
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
         }
 
         .loc-photo-controls {
@@ -1481,7 +1524,7 @@
         }
 
         /* =========================================================
-           تنسيق الطباعة الاحترافي (A4) - متوافق مع الآيفون والأندرويد
+           تنسيق الطباعة الاحترافي (A4) - نفس المقاسات والخطوط تماماً في الصفحتين
            ========================================================= */
         @media print {
             @page {
@@ -1515,7 +1558,7 @@
                 overflow: visible !important;
             }
 
-            /* توسيط الشعار المائي بدقة في جميع المتصفحات بما فيها iOS Safari */
+            /* توسيط الشعار المائي بدقة في جميع المتصفحات */
             .print-watermark-overlay.has-custom-logo {
                 display: flex !important;
                 position: fixed !important;
@@ -1862,9 +1905,10 @@
             }
 
             /* =========================================================
-               3. قسم التوثيق:
-               - الصفحة الأولى: الترويسة المكبّرة + المواقع (حتى 6 مواقع) + الملاحظة في أسفل الصفحة الأولى
-               - الصفحة الثانية: ختامية ثابتة (والله ولي التوفيق + الخط والتذييل بالأسفل)
+               3. قسم التوثيق (صفحتان متطابقتان تماماً لكل منها 6 مواقع + صفحة ختامية):
+               - الصفحة الأولى: الترويسة + التاريخ + المواقع 1 إلى 6
+               - الصفحة الثانية (عند إضافة 7-12): نفس الترويسة + التاريخ + المواقع 7 إلى 12 + الملاحظة
+               - الصفحة الختامية: والله ولي التوفيق + الخط والتذييل بالأسفل
                ========================================================= */
             #view-documentation.active {
                 display: block !important;
@@ -1874,8 +1918,10 @@
             }
 
             #view-documentation.active .doc-slots-hint,
+            #view-documentation.active .doc-page-divider-banner,
             #view-documentation.active .loc-header,
             #view-documentation.active .loc-name-bar,
+            #view-documentation.active .loc-page-badge,
             #view-documentation.active .btn-delete,
             #view-documentation.active .btn-clear-img,
             #view-documentation.active .btn-add-loc,
@@ -1892,7 +1938,9 @@
                 display: none !important;
             }
 
-            #view-documentation.active .doc-page-one {
+            /* تنسيق موحد ومتطابق 100% للصفحة الأولى والصفحة الثانية للمواقع */
+            #view-documentation.active .doc-page-one,
+            #view-documentation.active .doc-page-two {
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: flex-start !important;
@@ -1902,24 +1950,45 @@
                 box-sizing: border-box !important;
             }
 
-            #view-documentation.active .doc-page-one .doc-header {
+            #view-documentation.active .doc-page-two {
+                break-before: page !important;
+                page-break-before: always !important;
+            }
+
+            #view-documentation.active .doc-page-two.empty-second-page {
+                display: none !important;
+            }
+
+            #view-documentation.active .doc-page-two-header {
+                display: block !important;
+            }
+
+            #view-documentation.active .doc-page-two-meta {
+                display: block !important;
+            }
+
+            #view-documentation.active .doc-page-one .doc-header,
+            #view-documentation.active .doc-page-two .doc-header {
                 padding: 4px 10px 6px 10px !important;
                 margin-bottom: 4px !important;
             }
 
-            #view-documentation.active .doc-page-one .doc-header .dept-white {
+            #view-documentation.active .doc-page-one .doc-header .dept-white,
+            #view-documentation.active .doc-page-two .doc-header .dept-white {
                 font-size: 2.05rem !important;
                 margin-bottom: 2px !important;
                 line-height: 1.15 !important;
             }
 
-            #view-documentation.active .doc-page-one .doc-header .force-gold {
+            #view-documentation.active .doc-page-one .doc-header .force-gold,
+            #view-documentation.active .doc-page-two .doc-header .force-gold {
                 font-size: 1.42rem !important;
                 margin-bottom: 3px !important;
                 line-height: 1.2 !important;
             }
 
-            #view-documentation.active .doc-page-one .report-title-main {
+            #view-documentation.active .doc-page-one .report-title-main,
+            #view-documentation.active .doc-page-two .report-title-main {
                 padding: 1px 10px !important;
                 font-size: 1.08rem !important;
             }
@@ -1978,13 +2047,17 @@
                 display: none !important;
             }
 
-            #view-documentation.active #locationsContainer {
+            #view-documentation.active .doc-locations-list {
                 display: flex !important;
                 flex-direction: column !important;
                 gap: 5px !important;
                 margin-bottom: 0 !important;
                 flex: 0 1 auto !important;
                 justify-content: flex-start !important;
+            }
+
+            #view-documentation.active .doc-locations-list:empty {
+                display: none !important;
             }
 
             #view-documentation.active .location-card {
@@ -2085,7 +2158,7 @@
                 font-weight: 900 !important;
             }
 
-            /* الملاحظة العامة في الصفحة الأولى تحت مسمى "ملاحظة" */
+            /* الملاحظة العامة تحت مسمى "ملاحظة" */
             #view-documentation.active #generalNotesContainer {
                 display: flex !important;
                 flex-direction: column !important;
@@ -2122,7 +2195,7 @@
                 font-weight: 900 !important;
             }
 
-            /* الصفحة الثانية: ختامية ثابتة */
+            /* الصفحة الختامية الثابتة */
             #view-documentation.active .doc-closing-page {
                 display: flex !important;
                 flex-direction: column !important;
@@ -2239,8 +2312,8 @@
                 <button class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
             </div>
 
-            <!-- الصفحة الأولى: الترويسة + التاريخ + المواقع (حتى 6 مواقع) + الملاحظة في أسفل الصفحة الأولى -->
-            <div class="doc-page-one">
+            <!-- الصفحة الأولى: الترويسة + التاريخ + المواقع (1 إلى 6) -->
+            <div class="doc-page-one" id="docPageOne">
                 <header class="doc-header">
                     <div class="dept-white">شرطة منطقة الجوف</div>
                     <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
@@ -2299,21 +2372,53 @@
                 </section>
 
                 <div class="doc-slots-hint no-print">
-                    يمكنك إضافة حتى ٦ مواقع اختيارية — استخدم زر (+) داخل كل موقع لإضافة حتى ٤ صور كحد أقصى
+                    يمكنك إضافة حتى ١٢ موقعاً (٦ مواقع في الصفحة الأولى + ٦ مواقع في الصفحة الثانية بنفس المقاسات) — حتى ٤ صور لكل موقع
                 </div>
 
-                <div id="locationsContainer"></div>
-
-                <!-- الملاحظة العامة تظهر في الصفحة الأولى تحت مسمى "ملاحظة" -->
-                <div id="generalNotesContainer"></div>
+                <!-- مواقع الصفحة الأولى (1 إلى 6) -->
+                <div id="locationsContainerPage1" class="doc-locations-list"></div>
             </div>
 
+            <!-- فاصل توضيحي على الشاشة فقط عند فتح الصفحة الثانية -->
+            <div id="docPageTwoBanner" class="doc-page-divider-banner no-print">
+                <span>— الصفحة الثانية (المواقع ٧ إلى ١٢ — بنفس ترويسة ومقاسات الصفحة الأولى) —</span>
+            </div>
+
+            <!-- الصفحة الثانية: مطابقة تماماً للصفحة الأولى (نفس الترويسة والمقاسات للمواقع 7 إلى 12 + الملاحظة) -->
+            <div class="doc-page-two empty-second-page" id="docPageTwo">
+                <header class="doc-header doc-page-two-header">
+                    <div class="dept-white">شرطة منطقة الجوف</div>
+                    <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
+                    <div class="report-title-main">تقرير مصور</div>
+                </header>
+
+                <section class="doc-meta-card doc-page-two-meta">
+                    <div class="grid-2-meta">
+                        <div class="form-group">
+                            <label>اليوم</label>
+                            <div id="printDayTextPage2" class="print-only-field"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>التاريخ</label>
+                            <div id="printDateHijriTextPage2" class="print-only-field"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- مواقع الصفحة الثانية (7 إلى 12) -->
+                <div id="locationsContainerPage2" class="doc-locations-list"></div>
+            </div>
+
+            <!-- الملاحظة العامة تظهر في أسفل آخر صفحة تحتوي على مواقع -->
+            <div id="generalNotesContainer"></div>
+
             <div class="action-buttons-grid no-print" id="actionButtonsGrid">
-                <button type="button" class="btn-add-loc" id="addLocationBtn" onclick="addLocation()">+ إضافة موقع (متبقي 5)</button>
+                <button type="button" class="btn-add-loc" id="addLocationBtn" onclick="addLocation()">+ إضافة موقع (متبقي 11)</button>
                 <button type="button" class="btn-add-note" id="addGeneralNoteBtn" onclick="addGeneralNote()">+ إضافة ملاحظة</button>
             </div>
 
-            <!-- الصفحة الثانية: صفحة ختامية ثابتة -->
+            <!-- الصفحة الختامية: صفحة ختامية ثابتة -->
             <div class="doc-closing-page" id="docClosingPage">
                 <div></div>
 
@@ -3274,9 +3379,10 @@
         };
 
         /* =========================================================
-           قسم التوثيق (حتى 6 مواقع × زر التحكم بعدد الصور بحد أقصى 4)
+           قسم التوثيق (حتى 12 موقعاً: 6 في الصفحة الأولى + 6 في الصفحة الثانية بنفس المقاسات)
            ========================================================= */
-        const MAX_DOC_LOCATIONS = 6;
+        const LOCATIONS_PER_PAGE = 6;
+        const MAX_DOC_LOCATIONS = 12;
         const PHOTOS_PER_LOCATION = 4;
         let locationCount = 0;
 
@@ -3435,6 +3541,8 @@
             if (cfg.printId) {
                 const printEl = document.getElementById(cfg.printId);
                 if (printEl) printEl.textContent = formatted;
+                const printEl2 = document.getElementById('printDateHijriTextPage2');
+                if (printEl2) printEl2.textContent = formatted;
             }
 
             if (syncWeekday) {
@@ -3530,6 +3638,11 @@
             document.getElementById('printDayText').textContent = dayVal;
             document.getElementById('printDateHijriText').textContent = hijriVal;
 
+            const printDay2 = document.getElementById('printDayTextPage2');
+            const printHijri2 = document.getElementById('printDateHijriTextPage2');
+            if (printDay2) printDay2.textContent = dayVal;
+            if (printHijri2) printHijri2.textContent = hijriVal;
+
             const locationCards = Array.from(document.querySelectorAll('.location-card'));
 
             locationCards.forEach((card, index) => {
@@ -3606,7 +3719,6 @@
             cleanupMatchesPrintClasses();
         }
 
-        /* التحكم بعدد مربعات الصور المفعّلة داخل الموقع (من 1 إلى 4 كحد أقصى) */
         function renderLocationPhotoSlots(locId) {
             const card = document.getElementById(locId);
             if (!card) return;
@@ -3652,15 +3764,76 @@
             renderLocationPhotoSlots(locId);
         };
 
+        /* إعادة توزيع المواقع تلقائياً: أول 6 مواقع في الصفحة الأولى، ومن 7 إلى 12 في الصفحة الثانية */
+        function redistributeLocationsAcrossPages() {
+            const p1 = document.getElementById('locationsContainerPage1');
+            const p2 = document.getElementById('locationsContainerPage2');
+            const pageTwoWrapper = document.getElementById('docPageTwo');
+            const pageTwoBanner = document.getElementById('docPageTwoBanner');
+            const genNotesContainer = document.getElementById('generalNotesContainer');
+            if (!p1 || !p2) return;
+
+            const allCards = Array.from(document.querySelectorAll('.location-card'));
+
+            allCards.forEach((card, index) => {
+                const targetParent = index < LOCATIONS_PER_PAGE ? p1 : p2;
+                if (card.parentElement !== targetParent) {
+                    targetParent.appendChild(card);
+                }
+
+                const title = card.querySelector('.loc-title');
+                if (title) {
+                    title.textContent = `الموقع ${toArabicDigits(index + 1)}`;
+                }
+
+                const pageBadge = card.querySelector('.loc-page-badge');
+                if (pageBadge) {
+                    pageBadge.textContent = index < LOCATIONS_PER_PAGE ? 'الصفحة ١' : 'الصفحة ٢';
+                }
+            });
+
+            const hasPageTwo = allCards.length > LOCATIONS_PER_PAGE;
+            if (pageTwoWrapper) {
+                pageTwoWrapper.classList.toggle('empty-second-page', !hasPageTwo);
+            }
+            if (pageTwoBanner) {
+                pageTwoBanner.classList.toggle('visible-on-screen', hasPageTwo);
+            }
+
+            /* نقل الملاحظة العامة إلى أسفل آخر صفحة تحتوي على مواقع */
+            if (genNotesContainer) {
+                const pageOneWrapper = document.getElementById('docPageOne');
+                if (hasPageTwo && pageTwoWrapper) {
+                    pageTwoWrapper.appendChild(genNotesContainer);
+                } else if (pageOneWrapper) {
+                    pageOneWrapper.appendChild(genNotesContainer);
+                }
+            }
+
+            const addLocBtn = document.getElementById('addLocationBtn');
+            if (addLocBtn) {
+                const remaining = MAX_DOC_LOCATIONS - allCards.length;
+                if (remaining <= 0) {
+                    addLocBtn.disabled = true;
+                    addLocBtn.textContent = 'اكتمل الحد الأقصى (١٢ موقعاً)';
+                } else {
+                    addLocBtn.disabled = false;
+                    addLocBtn.textContent = `+ إضافة موقع (متبقي ${toArabicDigits(remaining)})`;
+                }
+            }
+        }
+
         window.addLocation = function(defaultName = '') {
             const currentLocations = document.querySelectorAll('.location-card').length;
             if (currentLocations >= MAX_DOC_LOCATIONS) {
-                alert(`الحد الأقصى هو ${toArabicDigits(MAX_DOC_LOCATIONS)} مواقع اختيارية في التقرير.`);
+                alert(`الحد الأقصى هو ${toArabicDigits(MAX_DOC_LOCATIONS)} موقعاً (٦ في الصفحة الأولى و٦ في الصفحة الثانية).`);
                 return;
             }
 
             locationCount++;
-            const container = document.getElementById('locationsContainer');
+            const targetContainer = currentLocations < LOCATIONS_PER_PAGE
+                ? document.getElementById('locationsContainerPage1')
+                : document.getElementById('locationsContainerPage2');
             const locId = `loc_${locationCount}`;
 
             const card = document.createElement('div');
@@ -3693,6 +3866,7 @@
                 <div class="loc-header">
                     <div class="loc-title-wrap">
                         <span class="loc-title">الموقع ${toArabicDigits(currentLocations + 1)}</span>
+                        <span class="loc-page-badge">${currentLocations < LOCATIONS_PER_PAGE ? 'الصفحة ١' : 'الصفحة ٢'}</span>
                         <div class="loc-photo-controls">
                             <span class="loc-photo-controls-label loc-slot-count-text">عدد الصور: ١ / ٤</span>
                             <button type="button" class="btn-photo-slot btn-add-photo-slot" onclick="changeLocationPhotoSlots('${locId}', 1)" title="إضافة خانة صورة (الحد الأقصى ٤)">+</button>
@@ -3728,38 +3902,18 @@
                 nameInput.value = defaultName;
             }
 
-            container.appendChild(card);
+            targetContainer.appendChild(card);
             renderLocationPhotoSlots(locId);
-            updateLocationNumbers();
+            redistributeLocationsAcrossPages();
         };
 
         window.removeLocation = function(locId) {
             const el = document.getElementById(locId);
             if (el) {
                 el.remove();
-                updateLocationNumbers();
+                redistributeLocationsAcrossPages();
             }
         };
-
-        function updateLocationNumbers() {
-            const cards = document.querySelectorAll('.location-card');
-            cards.forEach((card, index) => {
-                const title = card.querySelector('.loc-title');
-                if (title) title.textContent = `الموقع ${toArabicDigits(index + 1)}`;
-            });
-
-            const addLocBtn = document.getElementById('addLocationBtn');
-            if (addLocBtn) {
-                const remaining = MAX_DOC_LOCATIONS - cards.length;
-                if (remaining <= 0) {
-                    addLocBtn.disabled = true;
-                    addLocBtn.textContent = 'اكتمل الحد الأقصى (٦ مواقع)';
-                } else {
-                    addLocBtn.disabled = false;
-                    addLocBtn.textContent = `+ إضافة موقع (متبقي ${toArabicDigits(remaining)})`;
-                }
-            }
-        }
 
         function updateGeneralNoteButtonVisibility() {
             const existingNotes = document.querySelectorAll('.general-note-card').length;
@@ -3794,12 +3948,13 @@
                     <button type="button" class="btn-delete" onclick="removeGeneralNote('${noteId}')">حذف</button>
                 </div>
                 <div class="form-group">
-                    <input type="text" class="general-note-input screen-only-field" placeholder="اكتب الملاحظة هنا (تظهر في الصفحة الأولى)...">
+                    <input type="text" class="general-note-input screen-only-field" placeholder="اكتب الملاحظة هنا...">
                     <div class="general-note-print print-only-field"></div>
                 </div>
             `;
 
             container.appendChild(card);
+            redistributeLocationsAcrossPages();
             updateGeneralNoteButtonVisibility();
         };
 
@@ -3835,6 +3990,7 @@
 
         window.prepareAndPrint = function() {
             window.closeHijriPopover();
+            redistributeLocationsAcrossPages();
             syncPrintFields();
             window.print();
         };
@@ -3842,6 +3998,7 @@
         window.addEventListener('beforeprint', function() {
             const docView = document.getElementById('view-documentation');
             if (docView && docView.classList.contains('active')) {
+                redistributeLocationsAcrossPages();
                 syncPrintFields();
             }
             const matchesView = document.getElementById('view-matches');
