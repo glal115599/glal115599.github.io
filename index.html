@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>قوة المهمات والواجبات الخاصة</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@700&display=swap');
 
         :root {
             --midnight-black: #050505;
@@ -219,12 +219,57 @@
             flex-wrap: wrap;
         }
 
+        /* شريط إضافة الشعار داخل كل قسم */
+        .section-logo-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: rgba(212, 175, 55, 0.07);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 18px;
+        }
+
+        .section-logo-status-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .section-logo-preview-thumb {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 2px;
+            display: none;
+        }
+
+        .section-logo-label {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        .section-logo-btns {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .btn-logo-add {
             background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(170, 140, 44, 0.14));
             border: 1px solid var(--gold-accent);
             color: var(--gold-light);
-            padding: 0.55rem 1.2rem;
-            font-size: 0.95rem;
+            padding: 0.5rem 1.1rem;
+            font-size: 0.92rem;
             font-weight: 800;
             border-radius: 8px;
             cursor: pointer;
@@ -243,8 +288,8 @@
             background: rgba(127, 29, 29, 0.45);
             border: 1px solid #ef4444;
             color: #fecaca;
-            padding: 0.55rem 1rem;
-            font-size: 0.9rem;
+            padding: 0.5rem 0.95rem;
+            font-size: 0.88rem;
             font-weight: 800;
             border-radius: 8px;
             cursor: pointer;
@@ -257,6 +302,28 @@
         .btn-logo-remove:hover {
             background: #991b1b;
             color: #ffffff;
+        }
+
+        /* ملاحظة تنبيه الطباعة الأفقية في توثيق المباراة */
+        .landscape-print-notice {
+            background: linear-gradient(90deg, rgba(251, 191, 36, 0.18), rgba(212, 175, 55, 0.08));
+            border: 1.5px solid var(--gold-bright);
+            border-right: 5px solid var(--gold-bright);
+            color: var(--gold-light);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            font-size: 1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+        }
+
+        .landscape-print-notice strong {
+            color: var(--gold-bright);
+            font-weight: 900;
         }
 
         .form-row {
@@ -669,7 +736,143 @@
         }
 
         /* =========================================================
-           قسم التوثيق (الشاشة والطباعة)
+           قسم توثيق المباراة (واجهة الإدخال المتجاوبة - شعار واحد فقط)
+           ========================================================= */
+        .official-match-logos-bar {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(251, 191, 36, 0.3);
+        }
+
+        .logo-upload-chip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(5, 5, 5, 0.72);
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            padding: 10px 14px;
+            border-radius: 12px;
+            min-width: 0;
+        }
+
+        .logo-chip-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .logo-chip-thumb {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 2px;
+            display: none;
+            flex-shrink: 0;
+        }
+
+        .logo-chip-text {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--gold-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .logo-chip-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-mini-gold {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(170, 140, 44, 0.16));
+            border: 1px solid var(--gold-accent);
+            color: var(--gold-light);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-mini-gold:hover {
+            background: var(--gold-accent);
+            color: #000;
+        }
+
+        .official-slide-card {
+            background: var(--card-glass);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            border-right: 6px solid var(--gold-bright);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.85);
+        }
+
+        .official-slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(251, 191, 36, 0.3);
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .official-slide-badge {
+            background: rgba(251, 191, 36, 0.18);
+            color: var(--gold-bright);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            padding: 4px 16px;
+            border-radius: 14px;
+            font-weight: 900;
+            font-size: 1rem;
+        }
+
+        .official-grid-2x2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .official-photo-slot {
+            border: 1.5px solid rgba(251, 191, 36, 0.35);
+            border-radius: 14px;
+            padding: 10px;
+            background: var(--inner-glass);
+            text-align: center;
+            min-width: 0;
+        }
+
+        .official-photo-slot .upload-label {
+            aspect-ratio: 16 / 9;
+        }
+
+        .official-photo-slot .preview-img {
+            aspect-ratio: 16 / 9;
+        }
+
+        #officialMatchPrintDeck {
+            display: none;
+        }
+
+        /* =========================================================
+           قسم التوثيق العام (الشاشة والطباعة)
            ========================================================= */
         .doc-slots-hint {
             background: rgba(251, 191, 36, 0.08);
@@ -1312,6 +1515,50 @@
             height: 36px;
         }
 
+        /* =========================================================
+           ترويسة إدخال المباراة + زر الحذف
+           ========================================================= */
+        .match-entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .match-entry:not(:first-child) .match-entry-header {
+            margin-top: 25px;
+        }
+
+        .match-entry-title {
+            color: #fbbf24;
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .btn-delete-match {
+            background: rgba(127, 29, 29, 0.45);
+            color: #fecaca;
+            border: 1px solid #ef4444;
+            padding: 5px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 800;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-delete-match:hover {
+            background: #991b1b;
+            color: #ffffff;
+        }
+
         .match-card {
             background: rgba(30, 41, 59, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -1493,7 +1740,9 @@
 
         @media (max-width: 650px) {
             .grid-2-meta,
-            .action-buttons-grid {
+            .action-buttons-grid,
+            .official-match-logos-bar,
+            .official-grid-2x2 {
                 grid-template-columns: 1fr;
             }
             .grid-2-meta .hijri-popover {
@@ -1504,6 +1753,9 @@
             }
             .photos-grid-4 {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .logo-upload-chip {
+                flex-wrap: wrap;
             }
         }
 
@@ -1527,6 +1779,11 @@
                 margin: 7mm 9mm;
             }
 
+            @page official_landscape {
+                size: A4 landscape;
+                margin: 0;
+            }
+
             html, body {
                 background: #050505 !important;
                 color: #f8fafc !important;
@@ -1540,27 +1797,30 @@
                 print-color-adjust: exact !important;
             }
 
-            body:not(.printing-doc),
-            body:not(.printing-doc) html {
+            body:not(.printing-doc):not(.printing-official-match),
+            body:not(.printing-doc):not(.printing-official-match) html {
                 height: 279mm !important;
                 max-height: 279mm !important;
                 overflow: hidden !important;
             }
 
-            body.printing-doc {
+            body.printing-doc,
+            body.printing-official-match {
                 height: auto !important;
                 max-height: none !important;
                 overflow: visible !important;
             }
 
-            /* توسيط الشعار المائي بدقة في جميع المتصفحات */
+            /* إخفاء العلامة المائية العامة عند طباعة توثيق المباراة */
+            body.printing-official-match .print-watermark-overlay {
+                display: none !important;
+            }
+
+            /* العلامة المائية الخاصة بكل قسم في منتصف الصفحة تماماً */
             .print-watermark-overlay.has-custom-logo {
                 display: flex !important;
                 position: fixed !important;
-                top: 0 !important;
-                right: 0 !important;
-                bottom: 0 !important;
-                left: 0 !important;
+                inset: 0 !important;
                 width: 100% !important;
                 height: 100% !important;
                 margin: 0 !important;
@@ -1586,7 +1846,9 @@
             header.main-header,
             .no-print,
             .no-print-actions,
-            .stadium-bg {
+            .stadium-bg,
+            .section-logo-toolbar,
+            .landscape-print-notice {
                 display: none !important;
             }
 
@@ -1599,7 +1861,7 @@
                 z-index: 1 !important;
             }
 
-            body:not(.printing-doc) .container {
+            body:not(.printing-doc):not(.printing-official-match) .container {
                 height: 279mm !important;
                 max-height: 279mm !important;
                 overflow: hidden !important;
@@ -1613,12 +1875,306 @@
                 display: block !important;
             }
 
-            body:not(.printing-doc) .view.active {
+            body:not(.printing-doc):not(.printing-official-match) .view.active {
                 height: 279mm !important;
                 max-height: 279mm !important;
                 overflow: hidden !important;
                 page-break-after: avoid !important;
                 break-after: avoid !important;
+            }
+
+            /* =========================================================
+               طباعة توثيق المباراة (شرائح عرضية A4 Landscape فقط)
+               ========================================================= */
+            body.printing-official-match #view-official-match.active {
+                page: official_landscape;
+                width: 297mm !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+            }
+
+            body.printing-official-match #officialMatchFormWrap {
+                display: none !important;
+            }
+
+            body.printing-official-match #officialMatchPrintDeck {
+                display: block !important;
+                width: 297mm !important;
+            }
+
+            .om-slide {
+                width: 297mm !important;
+                height: 209.5mm !important;
+                background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important;
+                position: relative !important;
+                overflow: hidden !important;
+                box-sizing: border-box !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                padding: 12mm 16mm !important;
+            }
+
+            .om-slide:last-child {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+
+            /* الشعار في الزاوية العلوية اليمنى (يظهر في الصفحة الأولى فقط) */
+            .om-corner-logos-box {
+                position: absolute !important;
+                top: 8mm !important;
+                right: 12mm !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                gap: 2mm !important;
+                z-index: 20 !important;
+                max-width: 58mm !important;
+            }
+
+            .om-logos-row {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 3.5mm !important;
+            }
+
+            .om-top-logo-img {
+                height: 21mm !important;
+                width: auto !important;
+                max-width: 26mm !important;
+                object-fit: contain !important;
+                display: block !important;
+                filter: drop-shadow(0 2px 6px rgba(0,0,0,0.65)) !important;
+            }
+
+            .om-top-logo-caption {
+                color: #ffd700 !important;
+                font-size: 11.5pt !important;
+                font-weight: 900 !important;
+                text-align: center !important;
+                line-height: 1.2 !important;
+                white-space: nowrap !important;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.85) !important;
+            }
+
+            /* الشريحة 1: الغلاف */
+            .om-cover-center {
+                margin: auto !important;
+                text-align: center !important;
+                z-index: 5 !important;
+                width: 82% !important;
+            }
+
+            .om-cover-main-title {
+                font-size: 40pt !important;
+                font-weight: 900 !important;
+                color: #f3e5ab !important;
+                margin-bottom: 3mm !important;
+                text-shadow: 0 4px 12px rgba(0,0,0,0.75) !important;
+                line-height: 1.2 !important;
+            }
+
+            .om-cover-sub-title {
+                font-size: 25pt !important;
+                font-weight: 800 !important;
+                color: #e6d598 !important;
+                margin-bottom: 18mm !important;
+                text-shadow: 0 3px 8px rgba(0,0,0,0.75) !important;
+            }
+
+            .om-cover-teams {
+                font-size: 27pt !important;
+                font-weight: 900 !important;
+                color: #ffffff !important;
+                padding-bottom: 5mm !important;
+                border-bottom: 2.5px solid #e6d598 !important;
+                display: inline-block !important;
+                min-width: 58% !important;
+                padding-left: 10mm !important;
+                padding-right: 10mm !important;
+                margin-bottom: 5mm !important;
+                text-shadow: 0 3px 8px rgba(0,0,0,0.8) !important;
+            }
+
+            .om-cover-teams .amp {
+                color: #ffffff !important;
+                margin: 0 5mm !important;
+                font-family: 'Segoe UI', sans-serif !important;
+            }
+
+            .om-cover-stadium {
+                font-size: 21pt !important;
+                font-weight: 800 !important;
+                color: #f3e5ab !important;
+                text-shadow: 0 3px 8px rgba(0,0,0,0.8) !important;
+            }
+
+            .om-cover-bottom-bar {
+                width: 100% !important;
+                border-bottom: 2px solid #aa8c2c !important;
+                padding-bottom: 2.5mm !important;
+                display: flex !important;
+                justify-content: flex-end !important;
+                z-index: 5 !important;
+            }
+
+            .om-cover-effort-label {
+                color: #a89968 !important;
+                font-size: 16pt !important;
+                font-weight: 800 !important;
+            }
+
+            /* الشرائح الوسطى: الصور */
+            .om-photos-header-bar {
+                width: 100% !important;
+                border-bottom: 2px solid #aa8c2c !important;
+                padding-bottom: 3mm !important;
+                margin-bottom: 6mm !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                position: relative !important;
+                min-height: 18mm !important;
+                z-index: 5 !important;
+            }
+
+            .om-camera-icon {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 16mm !important;
+                height: 13mm !important;
+                color: #8c7a48 !important;
+            }
+
+            .om-photos-header-title {
+                color: #a89552 !important;
+                font-size: 21pt !important;
+                font-weight: 900 !important;
+                letter-spacing: 0.5px !important;
+            }
+
+            .om-photos-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+                gap: 7mm 24mm !important;
+                flex: 1 !important;
+                width: 94% !important;
+                margin: 0 auto !important;
+                z-index: 5 !important;
+                min-height: 0 !important;
+            }
+
+            .om-photos-grid.no-header-grid {
+                margin-top: 6mm !important;
+                margin-bottom: 4mm !important;
+            }
+
+            .om-photo-frame {
+                width: 100% !important;
+                height: 100% !important;
+                min-width: 0 !important;
+                min-height: 0 !important;
+                border-radius: 3px !important;
+                overflow: hidden !important;
+                box-shadow: 0 6px 18px rgba(0,0,0,0.65) !important;
+                background: rgba(0,0,0,0.25) !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            .om-photo-frame.empty-slot {
+                visibility: hidden !important;
+            }
+
+            .om-photo-frame img {
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: cover !important;
+                display: block !important;
+            }
+
+            /* العلامة المائية في منتصف صفحات الصور */
+            .om-center-watermark-wrap {
+                position: absolute !important;
+                inset: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                pointer-events: none !important;
+                z-index: 2 !important;
+                padding-top: 8mm !important;
+            }
+
+            .om-center-watermark-wrap.no-header-wm {
+                padding-top: 0 !important;
+            }
+
+            .om-center-watermark-img {
+                width: 50mm !important;
+                height: 50mm !important;
+                max-width: 50mm !important;
+                max-height: 50mm !important;
+                object-fit: contain !important;
+                opacity: 0.22 !important;
+                display: block !important;
+            }
+
+            /* الشريحة الأخيرة: الختامية */
+            .om-closing-center {
+                margin: auto !important;
+                text-align: center !important;
+                z-index: 5 !important;
+            }
+
+            .om-closing-phrase {
+                font-family: 'Amiri', 'Cairo', serif !important;
+                font-size: 74pt !important;
+                font-weight: 700 !important;
+                color: #ffffff !important;
+                text-shadow: 0 6px 18px rgba(0,0,0,0.7) !important;
+                line-height: 1.3 !important;
+            }
+
+            .om-closing-footer {
+                width: 100% !important;
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: flex-end !important;
+                z-index: 5 !important;
+                gap: 8mm !important;
+            }
+
+            .om-closing-right-txt {
+                color: #f3e5ab !important;
+                font-size: 14pt !important;
+                font-weight: 800 !important;
+                white-space: nowrap !important;
+            }
+
+            .om-closing-line {
+                flex: 1 !important;
+                height: 2px !important;
+                background: #aa8c2c !important;
+                margin-bottom: 3mm !important;
+            }
+
+            .om-closing-left-txt {
+                color: #f3e5ab !important;
+                font-size: 16pt !important;
+                font-weight: 900 !important;
+                white-space: nowrap !important;
             }
 
             #form-wrap,
@@ -1630,7 +2186,7 @@
                 display: none !important;
             }
 
-            /* الترويسة العلوية المكبّرة في جميع الأقسام */
+            /* الترويسة العلوية المكبّرة في باقي الأقسام */
             .doc-header,
             .header-section {
                 background: transparent !important;
@@ -1713,7 +2269,7 @@
                 line-height: 1.4 !important;
             }
 
-            /* 1. سجل المباريات */
+            /* 1. سجل المباريات (جميع البطاقات مستطيلة بعرض كامل وبنفس التصميم) */
             #view-matches.active #display-wrap {
                 display: flex !important;
                 flex-direction: column !important;
@@ -1732,35 +2288,30 @@
             }
 
             #view-matches.active #cards-area {
-                display: grid !important;
-                grid-template-columns: 1fr !important;
+                display: flex !important;
+                flex-direction: column !important;
                 gap: 8px !important;
                 width: 100% !important;
-            }
-
-            #view-matches.active #cards-area.matches-two-col {
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                gap: 8px !important;
-            }
-
-            #view-matches.active #cards-area.odd-matches .match-card:last-child {
-                grid-column: 1 / -1 !important;
             }
 
             #view-matches.active .match-card {
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: space-between !important;
+                width: 100% !important;
                 margin-bottom: 0 !important;
                 background: rgba(20, 25, 35, 0.55) !important;
                 border: 1px solid #475569 !important;
-                border-radius: 6px !important;
-                padding: 8px 10px !important;
+                border-right: 5px solid #fbbf24 !important;
+                border-radius: 8px !important;
+                padding: 8px 12px !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
             }
 
             #view-matches.active .teams-display {
                 font-size: 1.15rem !important;
-                margin: 3px 0 6px 0 !important;
+                margin: 2px 0 6px 0 !important;
                 gap: 8px !important;
                 line-height: 1.25 !important;
             }
@@ -1781,7 +2332,7 @@
                 padding: 5px 8px !important;
                 margin-top: 4px !important;
                 gap: 6px !important;
-                border-radius: 4px !important;
+                border-radius: 5px !important;
                 background: rgba(9, 13, 22, 0.55) !important;
                 border: 1px solid #334155 !important;
             }
@@ -1797,6 +2348,28 @@
                 font-size: 0.96rem !important;
                 font-weight: 800 !important;
                 color: #ffffff !important;
+            }
+
+            /* ضبط التباعد عند كثرة المباريات مع بقاء الشكل مستطيلاً موحداً */
+            #view-matches.active #cards-area.compact-rows {
+                gap: 5px !important;
+            }
+            #view-matches.active #cards-area.compact-rows .match-card {
+                padding: 5px 10px !important;
+            }
+            #view-matches.active #cards-area.compact-rows .teams-display {
+                font-size: 1.05rem !important;
+                margin: 1px 0 4px 0 !important;
+            }
+            #view-matches.active #cards-area.compact-rows .meta-grid {
+                padding: 3px 6px !important;
+                margin-top: 2px !important;
+            }
+            #view-matches.active #cards-area.compact-rows .meta-label {
+                font-size: 0.72rem !important;
+            }
+            #view-matches.active #cards-area.compact-rows .meta-value {
+                font-size: 0.88rem !important;
             }
 
             /* 2. النشاط اليومي والتكميل */
@@ -1825,8 +2398,10 @@
                 display: none !important;
             }
 
+            /* تثبيت أبعاد جدول التكميل اليومي وبطاقات القوة عند الطباعة */
             #view-completion.active .comp-title-support-row {
                 gap: 12px !important;
+                flex-shrink: 0 !important;
             }
 
             #view-completion.active .support-print-badge {
@@ -1843,6 +2418,8 @@
                 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
                 margin-bottom: 10px !important;
                 gap: 10px !important;
+                flex-shrink: 0 !important;
+                height: auto !important;
             }
 
             #view-completion.active .strength-card-primary,
@@ -1852,6 +2429,7 @@
                 box-shadow: none !important;
                 padding: 4px 8px !important;
                 border-radius: 0 !important;
+                flex-shrink: 0 !important;
             }
 
             #view-completion.active .strength-card-primary .strength-card-title,
@@ -1859,6 +2437,7 @@
                 color: #fbbf24 !important;
                 font-size: 1.05rem !important;
                 margin-bottom: 2px !important;
+                white-space: nowrap !important;
             }
 
             #view-completion.active .strength-card-primary .strength-card-value,
@@ -1866,10 +2445,53 @@
                 color: #ffffff !important;
                 font-size: 1.55rem !important;
                 line-height: 1.15 !important;
+                white-space: nowrap !important;
             }
 
-            #view-dailypower.active .print-table,
             #view-completion.active .print-table {
+                width: 100% !important;
+                table-layout: fixed !important;
+                margin-top: 4px !important;
+                border-collapse: collapse !important;
+                background: rgba(10, 12, 18, 0.55) !important;
+            }
+
+            #view-completion.active .print-table col.col-label {
+                width: 24% !important;
+            }
+
+            #view-completion.active .print-table col.col-count {
+                width: 12% !important;
+            }
+
+            #view-completion.active .print-table col.col-names {
+                width: 64% !important;
+            }
+
+            #view-completion.active .print-table th,
+            #view-completion.active .print-table td {
+                padding: 7px 10px !important;
+                font-size: 1.08rem !important;
+                line-height: 1.32 !important;
+                font-weight: 800 !important;
+                border: 1px solid #475569 !important;
+                vertical-align: middle !important;
+            }
+
+            #view-completion.active .print-table td:nth-child(1),
+            #view-completion.active .print-table td:nth-child(2) {
+                white-space: nowrap !important;
+                overflow: hidden !important;
+            }
+
+            #view-completion.active .print-table td:nth-child(3) {
+                word-wrap: break-word !important;
+                overflow-wrap: break-word !important;
+                white-space: normal !important;
+                line-height: 1.38 !important;
+            }
+
+            #view-dailypower.active .print-table {
                 width: 100% !important;
                 margin-top: 4px !important;
                 border-collapse: collapse !important;
@@ -1890,21 +2512,7 @@
                 border: 1px solid #475569 !important;
             }
 
-            #view-completion.active .print-table th,
-            #view-completion.active .print-table td {
-                padding: 7px 10px !important;
-                font-size: 1.12rem !important;
-                line-height: 1.3 !important;
-                font-weight: 800 !important;
-                border: 1px solid #475569 !important;
-            }
-
-            /* =========================================================
-               3. قسم التوثيق:
-               - الصفحة الأولى: الترويسة + اليوم والتاريخ + المواقع 1 إلى 6 (كما هي)
-               - الصفحة الثانية (عند إضافة 7-12): بدون ترويسة وبدون يوم وتاريخ + المواقع 7 إلى 12 + الملاحظة
-               - الصفحة الثالثة (الختامية): والله ولي التوفيق + الخط والتذييل بالأسفل (كما هي)
-               ========================================================= */
+            /* 3. قسم التوثيق */
             #view-documentation.active {
                 display: block !important;
                 height: auto !important;
@@ -2141,7 +2749,6 @@
                 font-weight: 900 !important;
             }
 
-            /* الملاحظة العامة تحت مسمى "ملاحظة" */
             #view-documentation.active #generalNotesContainer {
                 display: flex !important;
                 flex-direction: column !important;
@@ -2178,7 +2785,6 @@
                 font-weight: 900 !important;
             }
 
-            /* الصفحة الثالثة (الختامية الثابتة) */
             #view-documentation.active .doc-closing-page {
                 display: flex !important;
                 flex-direction: column !important;
@@ -2230,7 +2836,7 @@
 </head>
 <body>
 
-    <!-- الشعار المائي المخصص (لا يظهر إلا عند إضافة شعار من الواجهة الرئيسية) -->
+    <!-- الشعار المائي المخصص لكل قسم (يظهر في منتصف الصفحة عند الطباعة) -->
     <div class="print-watermark-overlay" id="watermarkOverlay" aria-hidden="true">
         <img id="watermarkImg" alt="شعار الخلفية">
     </div>
@@ -2266,14 +2872,11 @@
             <div class="section-header-bar">
                 <h2>لوحة التحكم الرئيسية</h2>
                 <div class="hub-actions-row">
-                    <input type="file" id="hubLogoInput" accept="image/*" style="display: none;" onchange="handleHubLogoUpload(this)">
-                    <button type="button" id="hubAddLogoBtn" class="btn-logo-add" onclick="triggerHubLogoPicker()">+ إضافة شعار</button>
-                    <button type="button" id="hubRemoveLogoBtn" class="btn-logo-remove" onclick="removeHubLogo()">حذف الشعار</button>
                     <button class="btn nav-back" onclick="switchView('view-welcome')">تسجيل الخروج</button>
                 </div>
             </div>
             <div class="nav-grid">
-                <div class="card nav-card" onclick="switchView('view-matches')">
+                <div class="card nav-card" onclick="switchView('view-matches-menu')">
                     <h3>سجل المباريات</h3>
                 </div>
                 <div class="card nav-card" onclick="switchView('view-dailypower')">
@@ -2288,6 +2891,88 @@
             </div>
         </div>
 
+        <!-- القائمة الفرعية: سجل المباريات (جدول المباريات + توثيق المباراة) -->
+        <div id="view-matches-menu" class="view">
+            <div class="section-header-bar">
+                <h2>سجل المباريات</h2>
+                <button class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
+            </div>
+            <div class="nav-grid">
+                <div class="card nav-card" onclick="switchView('view-matches')">
+                    <h3>جدول المباريات</h3>
+                </div>
+                <div class="card nav-card" onclick="switchView('view-official-match')">
+                    <h3>توثيق المباراة</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم توثيق المباراة (عرض تقديمي A4 أفقي) -->
+        <div id="view-official-match" class="view">
+            <div class="section-header-bar no-print">
+                <h2>توثيق المباراة</h2>
+                <div class="hub-actions-row">
+                    <button class="btn nav-back" onclick="switchView('view-matches-menu')">➔ سجل المباريات</button>
+                    <button class="btn nav-back" onclick="switchView('view-hub')">الرئيسية</button>
+                </div>
+            </div>
+
+            <div id="officialMatchFormWrap">
+                <div class="landscape-print-notice no-print">
+                    <span>⚠️ <strong>ملاحظة:</strong> يرجى الطباعة أفقي في هذا القسم.</span>
+                </div>
+
+                <header class="doc-header">
+                    <div class="dept-white">تقرير مصور</div>
+                    <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
+                    <div class="report-title-main">توثيق المباراة</div>
+                </header>
+
+                <section class="doc-meta-card">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الفريق الأول</label>
+                            <input type="text" id="om-team1" placeholder="مثال: نادي العروبة">
+                        </div>
+                        <div class="form-group">
+                            <label>الفريق الثاني</label>
+                            <input type="text" id="om-team2" placeholder="مثال: نادي الطائي">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>اسم الملعب / الموقع</label>
+                        <input type="text" id="om-stadium" placeholder="مثال: ملعب جامعة الجوف">
+                    </div>
+
+                    <div class="official-match-logos-bar">
+                        <div class="logo-upload-chip">
+                            <div class="logo-chip-info">
+                                <img id="om-logo1-thumb" class="logo-chip-thumb" alt="معاينة الشعار">
+                                <span id="om-logo1-status" class="logo-chip-text">شعار القسم (يظهر في الصفحة الأولى ومنتصف صفحات الصور)</span>
+                            </div>
+                            <div class="logo-chip-actions">
+                                <input type="file" id="om-logo1-input" accept="image/*" style="display:none" onchange="handleOfficialLogoUpload(this)">
+                                <button type="button" id="om-logo1-add-btn" class="btn-mini-gold" onclick="document.getElementById('om-logo1-input').click()">+ إضافة شعار</button>
+                                <button type="button" id="om-logo1-del-btn" class="btn-clear-img" style="display:none;" onclick="removeOfficialLogo()">حذف</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="doc-slots-hint">
+                    تُطبع الشرائح بالعرض (A4 Landscape): صفحة الغلاف + صفحات الصور (٤ صور في كل صفحة بتوزيع ٢×٢) + الصفحة الختامية
+                </div>
+
+                <div id="officialMatchSlidesContainer"></div>
+
+                <button type="button" class="btn-add-loc" style="margin-bottom: 16px;" onclick="addOfficialMatchSlide()">+ إضافة صفحة صور جديدة (٤ صور)</button>
+                <button type="button" class="btn-doc-print" onclick="printOfficialMatchReport()">طباعة توثيق المباراة / حفظ PDF</button>
+            </div>
+
+            <!-- حاوية شرائح الطباعة الأفقية -->
+            <div id="officialMatchPrintDeck"></div>
+        </div>
+
         <!-- قسم التوثيق: تقرير مصور -->
         <div id="view-documentation" class="view">
             <div class="section-header-bar no-print">
@@ -2295,7 +2980,19 @@
                 <button class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
             </div>
 
-            <!-- الصفحة الأولى: الترويسة + التاريخ + المواقع (1 إلى 6) -->
+            <!-- شريط إضافة الشعار الخاص بقسم التوثيق -->
+            <div class="section-logo-toolbar no-print">
+                <div class="section-logo-status-wrap">
+                    <img id="doc-logo-thumb" class="section-logo-preview-thumb" alt="شعار القسم">
+                    <span id="doc-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الصفحة): غير مضاف</span>
+                </div>
+                <div class="section-logo-btns">
+                    <input type="file" id="docLogoInput" accept="image/*" style="display: none;" onchange="handleSectionLogoUpload('doc', this)">
+                    <button type="button" id="docAddLogoBtn" class="btn-logo-add" onclick="triggerSectionLogoPicker('doc')">+ إضافة شعار</button>
+                    <button type="button" id="docRemoveLogoBtn" class="btn-logo-remove" onclick="removeSectionLogo('doc')">حذف الشعار</button>
+                </div>
+            </div>
+
             <div class="doc-page-one" id="docPageOne">
                 <header class="doc-header">
                     <div class="dept-white">شرطة منطقة الجوف</div>
@@ -2358,22 +3055,17 @@
                     يمكنك إضافة حتى ١٢ موقعاً (٦ مواقع في الصفحة الأولى + ٦ مواقع في الصفحة الثانية بنفس المقاسات) — حتى ٤ صور لكل موقع
                 </div>
 
-                <!-- مواقع الصفحة الأولى (1 إلى 6) -->
                 <div id="locationsContainerPage1" class="doc-locations-list"></div>
             </div>
 
-            <!-- فاصل توضيحي على الشاشة فقط عند فتح الصفحة الثانية -->
             <div id="docPageTwoBanner" class="doc-page-divider-banner no-print">
                 <span>— الصفحة الثانية (المواقع ٧ إلى ١٢ — بدون ترويسة أو تاريخ عند الطباعة) —</span>
             </div>
 
-            <!-- الصفحة الثانية: المواقع (7 إلى 12) + الملاحظة بدون ترويسة وبدون يوم وتاريخ -->
             <div class="doc-page-two empty-second-page" id="docPageTwo">
-                <!-- مواقع الصفحة الثانية (7 إلى 12) -->
                 <div id="locationsContainerPage2" class="doc-locations-list"></div>
             </div>
 
-            <!-- الملاحظة العامة تظهر في أسفل آخر صفحة تحتوي على مواقع -->
             <div id="generalNotesContainer"></div>
 
             <div class="action-buttons-grid no-print" id="actionButtonsGrid">
@@ -2381,7 +3073,6 @@
                 <button type="button" class="btn-add-note" id="addGeneralNoteBtn" onclick="addGeneralNote()">+ إضافة ملاحظة</button>
             </div>
 
-            <!-- الصفحة الثالثة (الختامية): صفحة ختامية ثابتة كما هي -->
             <div class="doc-closing-page" id="docClosingPage">
                 <div></div>
 
@@ -2398,13 +3089,29 @@
             <button type="button" class="btn-doc-print no-print" onclick="prepareAndPrint()">طباعة التقرير / حفظ PDF</button>
         </div>
 
-        <!-- قسم أ: سجل المباريات -->
+        <!-- قسم أ: جدول المباريات -->
         <div id="view-matches" class="view">
             <div class="stadium-bg"></div>
             
             <div class="section-header-bar no-print">
-                <h2>إدارة سجل المباريات</h2>
-                <button class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
+                <h2>جدول المباريات</h2>
+                <div class="hub-actions-row">
+                    <button class="btn nav-back" onclick="switchView('view-matches-menu')">➔ سجل المباريات</button>
+                    <button class="btn nav-back" onclick="switchView('view-hub')">الرئيسية</button>
+                </div>
+            </div>
+
+            <!-- شريط إضافة الشعار الخاص بجدول المباريات -->
+            <div class="section-logo-toolbar no-print">
+                <div class="section-logo-status-wrap">
+                    <img id="matches-logo-thumb" class="section-logo-preview-thumb" alt="شعار القسم">
+                    <span id="matches-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الصفحة): غير مضاف</span>
+                </div>
+                <div class="section-logo-btns">
+                    <input type="file" id="matchesLogoInput" accept="image/*" style="display: none;" onchange="handleSectionLogoUpload('matches', this)">
+                    <button type="button" id="matchesAddLogoBtn" class="btn-logo-add" onclick="triggerSectionLogoPicker('matches')">+ إضافة شعار</button>
+                    <button type="button" id="matchesRemoveLogoBtn" class="btn-logo-remove" onclick="removeSectionLogo('matches')">حذف الشعار</button>
+                </div>
             </div>
 
             <div class="luxury-container" id="form-wrap">
@@ -2462,7 +3169,9 @@
 
                 <div id="entries-container">
                     <div class="match-entry" id="entry-1">
-                        <h3 style="color: #fbbf24; border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 10px; margin-bottom: 15px;">المباراة 1</h3>
+                        <div class="match-entry-header">
+                            <h3 class="match-entry-title">المباراة 1</h3>
+                        </div>
                         <div class="form-row">
                             <div class="form-group"><label>الفريق الأول (المستضيف)</label><input type="text" class="inp-t1" placeholder="اسم الفريق الأول"></div>
                             <div class="form-group"><label>الفريق الثاني (الضيف)</label><input type="text" class="inp-t2" placeholder="اسم الفريق الثاني"></div>
@@ -2515,6 +3224,19 @@
             <div class="section-header-bar no-print">
                 <h2>النشاط اليومي</h2>
                 <button class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
+            </div>
+
+            <!-- شريط إضافة الشعار الخاص بالنشاط اليومي -->
+            <div class="section-logo-toolbar no-print">
+                <div class="section-logo-status-wrap">
+                    <img id="power-logo-thumb" class="section-logo-preview-thumb" alt="شعار القسم">
+                    <span id="power-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الصفحة): غير مضاف</span>
+                </div>
+                <div class="section-logo-btns">
+                    <input type="file" id="powerLogoInput" accept="image/*" style="display: none;" onchange="handleSectionLogoUpload('power', this)">
+                    <button type="button" id="powerAddLogoBtn" class="btn-logo-add" onclick="triggerSectionLogoPicker('power')">+ إضافة شعار</button>
+                    <button type="button" id="powerRemoveLogoBtn" class="btn-logo-remove" onclick="removeSectionLogo('power')">حذف الشعار</button>
+                </div>
             </div>
             
             <div class="luxury-container" id="power-form-wrap">
@@ -2648,6 +3370,19 @@
             <div class="section-header-bar no-print">
                 <h2>التكميل</h2>
                 <button class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
+            </div>
+
+            <!-- شريط إضافة الشعار الخاص بالتكميل اليومي -->
+            <div class="section-logo-toolbar no-print">
+                <div class="section-logo-status-wrap">
+                    <img id="comp-logo-thumb" class="section-logo-preview-thumb" alt="شعار القسم">
+                    <span id="comp-logo-status" class="section-logo-label">شعار الخلفية عند الطباعة (منتصف الصفحة): غير مضاف</span>
+                </div>
+                <div class="section-logo-btns">
+                    <input type="file" id="compLogoInput" accept="image/*" style="display: none;" onchange="handleSectionLogoUpload('comp', this)">
+                    <button type="button" id="compAddLogoBtn" class="btn-logo-add" onclick="triggerSectionLogoPicker('comp')">+ إضافة شعار</button>
+                    <button type="button" id="compRemoveLogoBtn" class="btn-logo-remove" onclick="removeSectionLogo('comp')">حذف الشعار</button>
+                </div>
             </div>
 
             <div class="luxury-container" id="comp-form-wrap">
@@ -2856,75 +3591,136 @@
     </div>
 
     <script>
-        const CUSTOM_LOGO_STORAGE_KEY = 'aljawf_custom_bg_logo_v2';
+        /* =========================================================
+           إدارة الشعارات المستقلة لكل قسم (تظهر في منتصف الصفحة عند الطباعة)
+           ========================================================= */
+        const SECTION_LOGO_KEYS = {
+            matches: 'aljawf_section_logo_matches_v1',
+            power: 'aljawf_section_logo_power_v1',
+            comp: 'aljawf_section_logo_comp_v1',
+            doc: 'aljawf_section_logo_doc_v1'
+        };
 
-        function applyCustomWatermarkLogo() {
-            const overlay = document.getElementById('watermarkOverlay');
-            const img = document.getElementById('watermarkImg');
-            const addBtn = document.getElementById('hubAddLogoBtn');
-            const removeBtn = document.getElementById('hubRemoveLogoBtn');
-            if (!overlay || !img) return;
+        const VIEW_TO_SECTION_KEY = {
+            'view-matches': 'matches',
+            'view-dailypower': 'power',
+            'view-completion': 'comp',
+            'view-documentation': 'doc'
+        };
+
+        const OFFICIAL_MATCH_LOGO1_KEY = 'aljawf_official_match_logo1_v1';
+
+        function syncSectionLogoUI(sectionKey) {
+            const storageKey = SECTION_LOGO_KEYS[sectionKey];
+            if (!storageKey) return;
 
             let savedDataUrl = '';
             try {
-                savedDataUrl = localStorage.getItem(CUSTOM_LOGO_STORAGE_KEY) || '';
+                savedDataUrl = localStorage.getItem(storageKey) || '';
             } catch (e) {
                 console.warn('Storage access issue:', e);
             }
 
+            const thumb = document.getElementById(`${sectionKey}-logo-thumb`);
+            const status = document.getElementById(`${sectionKey}-logo-status`);
+            const addBtn = document.getElementById(`${sectionKey}AddLogoBtn`);
+            const removeBtn = document.getElementById(`${sectionKey}RemoveLogoBtn`);
+
             if (savedDataUrl) {
-                img.src = savedDataUrl;
-                overlay.classList.add('has-custom-logo');
+                if (thumb) {
+                    thumb.src = savedDataUrl;
+                    thumb.style.display = 'block';
+                }
+                if (status) status.textContent = 'شعار الخلفية عند الطباعة (منتصف الصفحة): مضاف ✓';
                 if (addBtn) addBtn.textContent = 'تغيير الشعار';
                 if (removeBtn) removeBtn.style.display = 'inline-flex';
             } else {
-                img.removeAttribute('src');
-                overlay.classList.remove('has-custom-logo');
+                if (thumb) {
+                    thumb.removeAttribute('src');
+                    thumb.style.display = 'none';
+                }
+                if (status) status.textContent = 'شعار الخلفية عند الطباعة (منتصف الصفحة): غير مضاف';
                 if (addBtn) addBtn.textContent = '+ إضافة شعار';
                 if (removeBtn) removeBtn.style.display = 'none';
             }
         }
 
-        window.triggerHubLogoPicker = function() {
-            const input = document.getElementById('hubLogoInput');
+        function applyActiveSectionWatermark() {
+            const overlay = document.getElementById('watermarkOverlay');
+            const img = document.getElementById('watermarkImg');
+            if (!overlay || !img) return;
+
+            const activeView = document.querySelector('.view.active');
+            const viewId = activeView ? activeView.id : '';
+            const sectionKey = VIEW_TO_SECTION_KEY[viewId];
+
+            if (!sectionKey) {
+                img.removeAttribute('src');
+                overlay.classList.remove('has-custom-logo');
+                return;
+            }
+
+            let savedDataUrl = '';
+            try {
+                savedDataUrl = localStorage.getItem(SECTION_LOGO_KEYS[sectionKey]) || '';
+            } catch (e) {
+                console.warn('Storage read issue:', e);
+            }
+
+            if (savedDataUrl) {
+                img.src = savedDataUrl;
+                overlay.classList.add('has-custom-logo');
+            } else {
+                img.removeAttribute('src');
+                overlay.classList.remove('has-custom-logo');
+            }
+        }
+
+        window.triggerSectionLogoPicker = function(sectionKey) {
+            const input = document.getElementById(`${sectionKey}LogoInput`);
             if (input) input.click();
         };
 
-        window.handleHubLogoUpload = function(input) {
+        window.handleSectionLogoUpload = function(sectionKey, input) {
             const file = input.files && input.files[0];
             if (!file) return;
+
+            const storageKey = SECTION_LOGO_KEYS[sectionKey];
+            if (!storageKey) return;
 
             const reader = new FileReader();
             reader.onload = function(e) {
                 const dataUrl = e.target.result;
                 try {
-                    localStorage.setItem(CUSTOM_LOGO_STORAGE_KEY, dataUrl);
+                    localStorage.setItem(storageKey, dataUrl);
                 } catch (err) {
                     console.warn('Could not persist logo in storage:', err);
                 }
-                const overlay = document.getElementById('watermarkOverlay');
-                const img = document.getElementById('watermarkImg');
-                const addBtn = document.getElementById('hubAddLogoBtn');
-                const removeBtn = document.getElementById('hubRemoveLogoBtn');
-
-                if (img) img.src = dataUrl;
-                if (overlay) overlay.classList.add('has-custom-logo');
-                if (addBtn) addBtn.textContent = 'تغيير الشعار';
-                if (removeBtn) removeBtn.style.display = 'inline-flex';
+                syncSectionLogoUI(sectionKey);
+                applyActiveSectionWatermark();
             };
             reader.readAsDataURL(file);
         };
 
-        window.removeHubLogo = function() {
+        window.removeSectionLogo = function(sectionKey) {
+            const storageKey = SECTION_LOGO_KEYS[sectionKey];
+            if (!storageKey) return;
+
             try {
-                localStorage.removeItem(CUSTOM_LOGO_STORAGE_KEY);
+                localStorage.removeItem(storageKey);
             } catch (e) {
                 console.warn('Storage clear issue:', e);
             }
-            const input = document.getElementById('hubLogoInput');
+            const input = document.getElementById(`${sectionKey}LogoInput`);
             if (input) input.value = '';
-            applyCustomWatermarkLogo();
+            syncSectionLogoUI(sectionKey);
+            applyActiveSectionWatermark();
         };
+
+        function initAllSectionLogos() {
+            Object.keys(SECTION_LOGO_KEYS).forEach(key => syncSectionLogoUI(key));
+            applyActiveSectionWatermark();
+        }
 
         function escapeHtml(text) {
             return String(text)
@@ -2977,6 +3773,7 @@
             const targetView = document.getElementById(viewId);
             if(targetView) {
                 targetView.classList.add('active');
+                applyActiveSectionWatermark();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         };
@@ -3020,16 +3817,282 @@
         setInterval(updateClockAndDate, 1000);
         updateClockAndDate();
 
+        /* =========================================================
+           قسم توثيق المباراة (شعار واحد فقط + طباعة أفقية)
+           ========================================================= */
+        const CAMERA_OUTLINE_SVG = `
+            <svg class="om-camera-icon" viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M6 15 H18 L23 8 H41 L46 15 H58 V46 H6 Z"/>
+                <circle cx="32" cy="30" r="10"/>
+                <circle cx="32" cy="30" r="5"/>
+                <rect x="48" y="19" width="5" height="3"/>
+            </svg>
+        `;
+
+        let officialLogo1Src = '';
+        let officialSlideCounter = 0;
+
+        function syncOfficialLogoUI() {
+            const thumb = document.getElementById('om-logo1-thumb');
+            const status = document.getElementById('om-logo1-status');
+            const addBtn = document.getElementById('om-logo1-add-btn');
+            const delBtn = document.getElementById('om-logo1-del-btn');
+
+            if (officialLogo1Src) {
+                if (thumb) {
+                    thumb.src = officialLogo1Src;
+                    thumb.style.display = 'block';
+                }
+                if (status) {
+                    status.textContent = 'تم إضافة شعار القسم بنجاح ✓';
+                }
+                if (addBtn) addBtn.textContent = 'تغيير الشعار';
+                if (delBtn) delBtn.style.display = 'inline-block';
+            } else {
+                if (thumb) {
+                    thumb.removeAttribute('src');
+                    thumb.style.display = 'none';
+                }
+                if (status) {
+                    status.textContent = 'شعار القسم (يظهر في الصفحة الأولى ومنتصف صفحات الصور)';
+                }
+                if (addBtn) addBtn.textContent = '+ إضافة شعار';
+                if (delBtn) delBtn.style.display = 'none';
+            }
+        }
+
+        function initOfficialMatchLogos() {
+            try {
+                officialLogo1Src = localStorage.getItem(OFFICIAL_MATCH_LOGO1_KEY) || '';
+            } catch (e) {
+                console.warn('Storage read issue:', e);
+            }
+            syncOfficialLogoUI();
+        }
+
+        window.handleOfficialLogoUpload = function(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                officialLogo1Src = dataUrl;
+                try { localStorage.setItem(OFFICIAL_MATCH_LOGO1_KEY, dataUrl); } catch (err) {}
+                syncOfficialLogoUI();
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.removeOfficialLogo = function() {
+            officialLogo1Src = '';
+            const input = document.getElementById('om-logo1-input');
+            if (input) input.value = '';
+            try { localStorage.removeItem(OFFICIAL_MATCH_LOGO1_KEY); } catch (err) {}
+            syncOfficialLogoUI();
+        };
+
+        window.addOfficialMatchSlide = function() {
+            officialSlideCounter++;
+            const container = document.getElementById('officialMatchSlidesContainer');
+            const slideId = `om_slide_${officialSlideCounter}`;
+            const currentCount = container.querySelectorAll('.official-slide-card').length + 1;
+
+            let slotsHtml = '';
+            for (let i = 1; i <= 4; i++) {
+                const imgId = `${slideId}_img_${i}`;
+                const fileId = `${slideId}_file_${i}`;
+                const lblId = `${slideId}_lbl_${i}`;
+                slotsHtml += `
+                    <div class="official-photo-slot">
+                        <div class="photo-box-header">
+                            <span>صورة ${toArabicDigits(i)}</span>
+                            <button type="button" class="btn-clear-img" onclick="clearImage('${imgId}', '${fileId}', '${lblId}')">تفريغ</button>
+                        </div>
+                        <label class="upload-label" id="${lblId}" for="${fileId}">
+                            <span class="upload-plus-sign">+</span>
+                        </label>
+                        <input type="file" id="${fileId}" accept="image/*" style="display:none" onchange="previewFile(this, '${imgId}', '${lblId}')">
+                        <img id="${imgId}" class="preview-img" alt="صورة ${i}">
+                    </div>
+                `;
+            }
+
+            const card = document.createElement('div');
+            card.className = 'official-slide-card';
+            card.id = slideId;
+            card.innerHTML = `
+                <div class="official-slide-header">
+                    <span class="official-slide-badge">صفحة الصور ${toArabicDigits(currentCount)}</span>
+                    <button type="button" class="btn-delete" onclick="removeOfficialMatchSlide('${slideId}')">حذف الصفحة</button>
+                </div>
+                <div class="official-grid-2x2">
+                    ${slotsHtml}
+                </div>
+            `;
+            container.appendChild(card);
+            renumberOfficialSlides();
+        };
+
+        window.removeOfficialMatchSlide = function(slideId) {
+            const container = document.getElementById('officialMatchSlidesContainer');
+            if (container.querySelectorAll('.official-slide-card').length <= 1) {
+                alert('يجب أن تحتوي الوثيقة على صفحة صور واحدة على الأقل.');
+                return;
+            }
+            const el = document.getElementById(slideId);
+            if (el) {
+                el.remove();
+                renumberOfficialSlides();
+            }
+        };
+
+        function renumberOfficialSlides() {
+            const cards = document.querySelectorAll('#officialMatchSlidesContainer .official-slide-card');
+            cards.forEach((card, idx) => {
+                const badge = card.querySelector('.official-slide-badge');
+                if (badge) badge.textContent = `صفحة الصور ${toArabicDigits(idx + 1)}`;
+            });
+        }
+
+        function buildOfficialMatchPrintDeck() {
+            const deck = document.getElementById('officialMatchPrintDeck');
+            if (!deck) return;
+
+            const t1 = document.getElementById('om-team1').value.trim() || 'الفريق الأول';
+            const t2 = document.getElementById('om-team2').value.trim() || 'الفريق الثاني';
+            const stadium = document.getElementById('om-stadium').value.trim() || 'ملعب المباراة';
+
+            const coverLogosHtml = `
+                <div class="om-corner-logos-box">
+                    ${officialLogo1Src ? `
+                        <div class="om-logos-row">
+                            <img src="${officialLogo1Src}" class="om-top-logo-img" alt="الشعار">
+                        </div>
+                    ` : ''}
+                    <div class="om-top-logo-caption">شرطة منطقة الجوف</div>
+                </div>
+            `;
+
+            const centerWatermarkFirstPhotoSlide = officialLogo1Src ? `
+                <div class="om-center-watermark-wrap">
+                    <img src="${officialLogo1Src}" class="om-center-watermark-img" alt="">
+                </div>
+            ` : '';
+            const centerWatermarkNextPhotoSlides = officialLogo1Src ? `
+                <div class="om-center-watermark-wrap no-header-wm">
+                    <img src="${officialLogo1Src}" class="om-center-watermark-img" alt="">
+                </div>
+            ` : '';
+
+            let html = '';
+
+            // 1. الصفحة الأولى: الغلاف
+            html += `
+                <div class="om-slide">
+                    ${coverLogosHtml}
+                    <div class="om-cover-center">
+                        <div class="om-cover-main-title">تقرير مصور</div>
+                        <div class="om-cover-sub-title">قوة المهمات والواجبات الخاصة</div>
+                        <div class="om-cover-teams">${escapeHtml(t1)} <span class="amp">&amp;</span> ${escapeHtml(t2)}</div>
+                        <div class="om-cover-stadium">${escapeHtml(stadium)}</div>
+                    </div>
+                    <div class="om-cover-bottom-bar">
+                        <span class="om-cover-effort-label">توثيق الجهود</span>
+                    </div>
+                </div>
+            `;
+
+            // 2. صفحات الصور
+            const slideCards = Array.from(document.querySelectorAll('#officialMatchSlidesContainer .official-slide-card'));
+            slideCards.forEach((card, index) => {
+                const imgs = Array.from(card.querySelectorAll('.preview-img'));
+                let gridItemsHtml = '';
+
+                imgs.forEach(img => {
+                    const src = img.getAttribute('src');
+                    if (src && src.trim() !== '') {
+                        gridItemsHtml += `<div class="om-photo-frame"><img src="${src}" alt="توثيق"></div>`;
+                    } else {
+                        gridItemsHtml += `<div class="om-photo-frame empty-slot"></div>`;
+                    }
+                });
+
+                if (index === 0) {
+                    html += `
+                        <div class="om-slide">
+                            <div class="om-photos-header-bar">
+                                ${CAMERA_OUTLINE_SVG}
+                                <div class="om-photos-header-title">قوة المهمات والواجبات الخاصة بالجوف</div>
+                            </div>
+                            ${centerWatermarkFirstPhotoSlide}
+                            <div class="om-photos-grid">
+                                ${gridItemsHtml}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="om-slide">
+                            ${centerWatermarkNextPhotoSlides}
+                            <div class="om-photos-grid no-header-grid">
+                                ${gridItemsHtml}
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            // 3. الصفحة الختامية
+            html += `
+                <div class="om-slide">
+                    <div class="om-closing-center">
+                        <div class="om-closing-phrase">والله ولي التوفيق</div>
+                    </div>
+                    <div class="om-closing-footer">
+                        <div class="om-closing-right-txt">قوة المهمات والواجبات الخاصة</div>
+                        <div class="om-closing-line"></div>
+                        <div class="om-closing-left-txt">شرطة منطقة الجوف</div>
+                    </div>
+                </div>
+            `;
+
+            deck.innerHTML = html;
+        }
+
+        window.printOfficialMatchReport = function() {
+            document.body.classList.add('printing-official-match');
+            buildOfficialMatchPrintDeck();
+            window.print();
+        };
+
+        /* =========================================================
+           باقي أقسام النظام (جدول المباريات، التكميل، النشاط، التوثيق)
+           ========================================================= */
         let entryCount = 1;
+
+        function renumberMatchEntries() {
+            const entries = document.querySelectorAll('#entries-container .match-entry');
+            entries.forEach((entry, index) => {
+                const titleEl = entry.querySelector('.match-entry-title');
+                if (titleEl) {
+                    titleEl.textContent = `المباراة ${index + 1}`;
+                }
+            });
+        }
 
         window.addEntry = function() {
             entryCount++;
             const container = document.getElementById('entries-container');
+            const currentCount = container.querySelectorAll('.match-entry').length + 1;
+            const entryId = `entry-${entryCount}`;
             const div = document.createElement('div');
             div.className = 'match-entry';
-            div.id = `entry-${entryCount}`;
+            div.id = entryId;
             div.innerHTML = `
-                <h3 style="color: #fbbf24; border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 10px; margin-top: 25px; margin-bottom: 15px;">المباراة ${entryCount}</h3>
+                <div class="match-entry-header">
+                    <h3 class="match-entry-title">المباراة ${currentCount}</h3>
+                    <button type="button" class="btn-delete-match" onclick="removeMatchEntry('${entryId}')">حذف المباراة</button>
+                </div>
                 <div class="form-row">
                     <div class="form-group"><label>الفريق الأول (المستضيف)</label><input type="text" class="inp-t1" placeholder="اسم الفريق الأول"></div>
                     <div class="form-group"><label>الفريق الثاني (الضيف)</label><input type="text" class="inp-t2" placeholder="اسم الفريق الثاني"></div>
@@ -3044,6 +4107,19 @@
                 </div>
             `;
             container.appendChild(div);
+            renumberMatchEntries();
+        };
+
+        window.removeMatchEntry = function(entryId) {
+            const container = document.getElementById('entries-container');
+            if (container.querySelectorAll('.match-entry').length <= 1) {
+                return;
+            }
+            const el = document.getElementById(entryId);
+            if (el) {
+                el.remove();
+                renumberMatchEntries();
+            }
         };
 
         function updateMatchesPrintDensity() {
@@ -3054,24 +4130,22 @@
             const cards = Array.from(cardsArea.querySelectorAll('.match-card'));
             const totalMatches = cards.length;
 
-            cardsArea.classList.remove('matches-two-col', 'odd-matches');
+            cardsArea.classList.remove('compact-rows');
 
-            if (totalMatches >= 3) {
-                cardsArea.classList.add('matches-two-col');
-                if (totalMatches % 2 === 1) {
-                    cardsArea.classList.add('odd-matches');
-                }
+            if (totalMatches >= 5) {
+                cardsArea.classList.add('compact-rows');
             }
         }
 
         function cleanupMatchesPrintClasses() {
             const cardsArea = document.getElementById('cards-area');
             if (cardsArea) {
-                cardsArea.classList.remove('matches-two-col', 'odd-matches');
+                cardsArea.classList.remove('compact-rows');
             }
         }
 
         window.printMatchesReport = function() {
+            applyActiveSectionWatermark();
             updateMatchesPrintDensity();
             window.print();
         };
@@ -3249,6 +4323,11 @@
                     </div>
                 </div>
                 <table class="print-table">
+                    <colgroup>
+                        <col class="col-label">
+                        <col class="col-count">
+                        <col class="col-names">
+                    </colgroup>
                     <thead>
                         <tr>
                             <th>البيان</th>
@@ -3342,7 +4421,7 @@
         };
 
         /* =========================================================
-           قسم التوثيق (حتى 12 موقعاً: 6 في الصفحة الأولى + 6 في الصفحة الثانية)
+           قسم التوثيق العام
            ========================================================= */
         const LOCATIONS_PER_PAGE = 6;
         const MAX_DOC_LOCATIONS = 12;
@@ -3668,7 +4747,7 @@
         }
 
         function cleanupPrintClasses() {
-            document.body.classList.remove('printing-doc');
+            document.body.classList.remove('printing-doc', 'printing-official-match');
             document.querySelectorAll('.empty-note, .empty-photo, .all-empty').forEach(el => {
                 el.classList.remove('empty-note', 'empty-photo', 'all-empty');
             });
@@ -3720,7 +4799,6 @@
             renderLocationPhotoSlots(locId);
         };
 
-        /* إعادة توزيع المواقع تلقائياً: أول 6 مواقع في الصفحة الأولى، ومن 7 إلى 12 في الصفحة الثانية */
         function redistributeLocationsAcrossPages() {
             const p1 = document.getElementById('locationsContainerPage1');
             const p2 = document.getElementById('locationsContainerPage2');
@@ -3756,7 +4834,6 @@
                 pageTwoBanner.classList.toggle('visible-on-screen', hasPageTwo);
             }
 
-            /* نقل الملاحظة العامة إلى أسفل آخر صفحة تحتوي على مواقع */
             if (genNotesContainer) {
                 const pageOneWrapper = document.getElementById('docPageOne');
                 if (hasPageTwo && pageTwoWrapper) {
@@ -3946,12 +5023,15 @@
 
         window.prepareAndPrint = function() {
             window.closeHijriPopover();
+            applyActiveSectionWatermark();
             redistributeLocationsAcrossPages();
             syncPrintFields();
             window.print();
         };
 
         window.addEventListener('beforeprint', function() {
+            applyActiveSectionWatermark();
+
             const docView = document.getElementById('view-documentation');
             if (docView && docView.classList.contains('active')) {
                 redistributeLocationsAcrossPages();
@@ -3961,17 +5041,24 @@
             if (matchesView && matchesView.classList.contains('active')) {
                 updateMatchesPrintDensity();
             }
+            const officialMatchView = document.getElementById('view-official-match');
+            if (officialMatchView && officialMatchView.classList.contains('active')) {
+                document.body.classList.add('printing-official-match');
+                buildOfficialMatchPrintDeck();
+            }
         });
 
         window.addEventListener('afterprint', cleanupPrintClasses);
 
         (function initApp() {
-            applyCustomWatermarkLogo();
+            initAllSectionLogos();
+            initOfficialMatchLogos();
             const todayH = gregorianToHijriParts(new Date());
             initAllHijriScopes(todayH);
             initSharedDaySelects();
             window.addLocation('منتزه الديدحان');
             updateGeneralNoteButtonVisibility();
+            window.addOfficialMatchSlide();
         })();
     </script>
 </body>
