@@ -6,7 +6,7 @@
     <title>قوة المهمات والواجبات الخاصة</title>
     <style id="dynamic-print-orientation"></style>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Aref+Ruqaa:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@700&display=swap');
 
         :root {
             --midnight-black: #050505;
@@ -1722,7 +1722,7 @@
         }
 
         /* =========================================================
-           نظام الطباعة المحصّن
+           نظام الطباعة المحصّن (خلفية سوداء كاملة لجميع الأقسام وPDF)
            ========================================================= */
         @media print {
             @page {
@@ -1732,6 +1732,7 @@
 
             html, body {
                 background: #050505 !important;
+                background-color: #050505 !important;
                 color: #f8fafc !important;
                 padding: 0 !important;
                 margin: 0 !important;
@@ -1760,10 +1761,14 @@
                 width: 100% !important;
                 max-width: 100% !important;
                 display: block !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
             }
 
             .view {
                 display: none !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
             }
 
             .view.active {
@@ -1771,6 +1776,8 @@
                 width: 100% !important;
                 max-width: 100% !important;
                 margin: 0 auto !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
             }
 
             /* ---------------------------------------------------------
@@ -1784,6 +1791,7 @@
                 margin: 0 !important;
                 padding: 0 !important;
                 background: #050505 !important;
+                background-color: #050505 !important;
             }
 
             body.printing-official-match .container,
@@ -1795,6 +1803,8 @@
                 max-width: 297mm !important;
                 margin: 0 !important;
                 padding: 0 !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
             }
 
             body.printing-official-match #officialMatchFormWrap {
@@ -2030,11 +2040,11 @@
             }
 
             .om-closing-phrase {
-                font-family: 'Aref Ruqaa', 'Cairo', serif !important;
-                font-size: 62pt !important;
+                font-family: 'Amiri', 'Cairo', serif !important;
+                font-size: 46pt !important;
                 font-weight: 700 !important;
                 color: #ffffff !important;
-                line-height: 1.5 !important;
+                line-height: 1.35 !important;
             }
 
             .om-closing-footer {
@@ -2078,7 +2088,8 @@
 
             .doc-header,
             .header-section {
-                background: transparent !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 border: none !important;
                 border-radius: 0 !important;
                 padding: 2mm 4mm 3mm 4mm !important;
@@ -2120,7 +2131,8 @@
             }
 
             .global-date-banner {
-                background: transparent !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 border: none !important;
                 border-radius: 0 !important;
                 padding: 1.5mm 4mm !important;
@@ -2137,6 +2149,7 @@
 
             .print-note-box {
                 background: #0f172a !important;
+                background-color: #0f172a !important;
                 border: 1px solid rgba(251, 191, 36, 0.45) !important;
                 border-right: 4px solid #fbbf24 !important;
                 border-radius: 6px !important;
@@ -2167,7 +2180,8 @@
                 display: block !important;
                 width: 100% !important;
                 max-width: 100% !important;
-                background: transparent !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 border: none !important;
                 border-radius: 0 !important;
                 padding: 0 !important;
@@ -2179,6 +2193,7 @@
                 flex-direction: column !important;
                 gap: 3mm !important;
                 width: 100% !important;
+                background: #050505 !important;
             }
 
             #view-matches.active .match-card {
@@ -2190,6 +2205,7 @@
                 overflow: hidden !important;
                 margin-bottom: 0 !important;
                 background: #101622 !important;
+                background-color: #101622 !important;
                 border: 1.5px solid #64748b !important;
                 border-right: 5px solid #fbbf24 !important;
                 border-radius: 8px !important;
@@ -2201,4 +2217,2530 @@
             #view-matches.active .teams-display {
                 display: flex !important;
                 justify-content: center !important;
-    
+                align-items: center !important;
+                font-size: 11.5pt !important;
+                margin: 0 0 2mm 0 !important;
+                gap: 4mm !important;
+                line-height: 1.25 !important;
+            }
+
+            #view-matches.active .team-name {
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+            }
+
+            #view-matches.active .meta-grid {
+                display: grid !important;
+                grid-template-columns: 1.05fr 1.15fr 0.78fr 1.32fr !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+                overflow: hidden !important;
+                padding: 2mm 2.5mm !important;
+                margin-top: 1.5mm !important;
+                gap: 1.5mm !important;
+                border-radius: 5px !important;
+                background: #090d16 !important;
+                background-color: #090d16 !important;
+                border: 1px solid #475569 !important;
+            }
+
+            #view-matches.active .meta-item {
+                min-width: 0 !important;
+                padding: 0 1mm !important;
+                overflow: hidden !important;
+            }
+
+            #view-matches.active .meta-label {
+                font-size: 7.5pt !important;
+                color: #cbd5e1 !important;
+                font-weight: 700 !important;
+            }
+
+            #view-matches.active .meta-value {
+                font-size: 9pt !important;
+                font-weight: 800 !important;
+                color: #ffffff !important;
+            }
+
+            #view-matches.active .meta-item.meta-time .meta-value {
+                font-size: 8pt !important;
+                white-space: nowrap !important;
+                letter-spacing: -0.2px !important;
+            }
+
+            /* ---------------------------------------------------------
+               2. طباعة النشاط اليومي والتكميل
+               --------------------------------------------------------- */
+            #view-dailypower.active #power-display-wrap,
+            #view-completion.active #comp-display-wrap {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
+                border: none !important;
+                border-radius: 0 !important;
+                padding: 0 !important;
+                margin: 0 auto !important;
+            }
+
+            #view-dailypower.active .print-footer,
+            #view-completion.active .print-footer,
+            #view-dailypower.active .signature-line,
+            #view-completion.active .signature-line {
+                display: none !important;
+            }
+
+            #view-completion.active .support-print-badge {
+                background: transparent !important;
+                border: none !important;
+                font-size: 11pt !important;
+                padding: 1mm 3mm !important;
+                color: #fbbf24 !important;
+            }
+
+            #view-completion.active .strength-cards-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                margin-bottom: 3.5mm !important;
+                gap: 4mm !important;
+                width: 100% !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            #view-completion.active .strength-card-primary,
+            #view-completion.active .strength-card-actual {
+                background: #101622 !important;
+                background-color: #101622 !important;
+                border: 1px solid rgba(251, 191, 36, 0.5) !important;
+                padding: 2.5mm 4mm !important;
+                border-radius: 7px !important;
+            }
+
+            #view-completion.active .strength-card-title {
+                color: #fbbf24 !important;
+                font-size: 10pt !important;
+                margin-bottom: 1mm !important;
+            }
+
+            #view-completion.active .strength-card-value {
+                color: #ffffff !important;
+                font-size: 15pt !important;
+                line-height: 1.15 !important;
+            }
+
+            #view-completion.active .print-table,
+            #view-dailypower.active .print-table {
+                width: 100% !important;
+                table-layout: fixed !important;
+                margin-top: 2mm !important;
+                border-collapse: collapse !important;
+                background: #0a0c12 !important;
+                background-color: #0a0c12 !important;
+            }
+
+            #view-completion.active .print-table col.col-label { width: 25% !important; }
+            #view-completion.active .print-table col.col-count { width: 13% !important; }
+            #view-completion.active .print-table col.col-names { width: 62% !important; }
+
+            #view-completion.active .print-table th,
+            #view-completion.active .print-table td {
+                padding: 2.5mm 3.5mm !important;
+                font-size: 10.5pt !important;
+                line-height: 1.3 !important;
+                font-weight: 800 !important;
+                border: 1px solid #64748b !important;
+                vertical-align: middle !important;
+                background-color: #0a0c12 !important;
+                color: #ffffff !important;
+            }
+
+            #view-dailypower.active .print-table th,
+            #view-dailypower.active .print-table td {
+                padding: 3.5mm 5mm !important;
+                font-size: 12pt !important;
+                line-height: 1.35 !important;
+                font-weight: 800 !important;
+                border: 1px solid #64748b !important;
+                background-color: #0a0c12 !important;
+                color: #ffffff !important;
+            }
+
+            #view-completion.active .print-table th,
+            #view-dailypower.active .print-table th {
+                background-color: #1a1a1a !important;
+                color: #d4af37 !important;
+            }
+
+            #view-completion.active .print-table tr,
+            #view-dailypower.active .print-table tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            /* ---------------------------------------------------------
+               3. طباعة قسم التوثيق العام
+               --------------------------------------------------------- */
+            #view-documentation.active .doc-slots-hint,
+            #view-documentation.active .doc-page-divider-banner,
+            #view-documentation.active .loc-header,
+            #view-documentation.active .loc-name-bar,
+            #view-documentation.active .loc-page-badge,
+            #view-documentation.active .btn-delete,
+            #view-documentation.active .btn-clear-img,
+            #view-documentation.active .btn-add-loc,
+            #view-documentation.active .btn-add-note,
+            #view-documentation.active .action-buttons-grid,
+            #view-documentation.active .btn-doc-print,
+            #view-documentation.active .photo-box-header,
+            #view-documentation.active .screen-only-field,
+            #view-documentation.active .upload-label,
+            #view-documentation.active .hijri-popover,
+            #view-documentation.active .general-note-header {
+                display: none !important;
+            }
+
+            #view-documentation.active .doc-page-one,
+            #view-documentation.active .doc-page-two {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: flex-start !important;
+                width: 100% !important;
+                min-height: 274mm !important;
+                box-sizing: border-box !important;
+                margin: 0 auto !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
+            }
+
+            #view-documentation.active .doc-page-two {
+                break-before: page !important;
+                page-break-before: always !important;
+                padding-top: 2mm !important;
+            }
+
+            #view-documentation.active .doc-page-two.empty-second-page {
+                display: none !important;
+            }
+
+            #view-documentation.active .doc-meta-card {
+                background: #050505 !important;
+                background-color: #050505 !important;
+                border: none !important;
+                border-radius: 0 !important;
+                padding: 1mm 4mm 2mm 4mm !important;
+                margin-bottom: 2.5mm !important;
+                width: 100% !important;
+            }
+
+            #view-documentation.active .grid-2-meta {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                gap: 12mm !important;
+                width: 100% !important;
+            }
+
+            #view-documentation.active .doc-meta-card .form-group {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 2.5mm !important;
+                margin-bottom: 0 !important;
+                width: auto !important;
+            }
+
+            #view-documentation.active .doc-meta-card .form-group label {
+                color: #fbbf24 !important;
+                font-size: 10.5pt !important;
+                font-weight: 800 !important;
+                margin-bottom: 0 !important;
+                width: auto !important;
+            }
+
+            #view-documentation.active .doc-meta-card .form-group label::after {
+                content: ':' !important;
+            }
+
+            #view-documentation.active .print-only-field {
+                display: inline-block !important;
+                background: transparent !important;
+                color: #ffffff !important;
+                border: none !important;
+                padding: 0 !important;
+                font-size: 10.5pt !important;
+                font-weight: 800 !important;
+            }
+
+            #view-documentation.active .notes-group.empty-note,
+            #view-documentation.active .general-note-card.empty-note,
+            #view-documentation.active .photo-box.empty-photo,
+            #view-documentation.active #generalNotesContainer.all-empty {
+                display: none !important;
+            }
+
+            #view-documentation.active .doc-locations-list {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 2.5mm !important;
+                margin-bottom: 0 !important;
+                width: 100% !important;
+                background: #050505 !important;
+            }
+
+            #view-documentation.active .location-card {
+                background: #101622 !important;
+                background-color: #101622 !important;
+                border: 1.5px solid rgba(251, 191, 36, 0.55) !important;
+                border-right: 5px solid #fbbf24 !important;
+                border-radius: 9px !important;
+                padding: 2mm 4mm !important;
+                margin: 0 !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                width: 100% !important;
+            }
+
+            #view-documentation.active .loc-print-inline-row {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 4mm !important;
+                width: 100% !important;
+            }
+
+            #view-documentation.active .loc-print-label-col {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                flex: 0 0 48mm !important;
+                max-width: 48mm !important;
+            }
+
+            #view-documentation.active .loc-name-underlined {
+                display: inline-block !important;
+                font-size: 10.5pt !important;
+                font-weight: 900 !important;
+                color: #ffd700 !important;
+                border-bottom: 2px solid #fbbf24 !important;
+                padding-bottom: 1.5mm !important;
+                line-height: 1.3 !important;
+                word-break: break-word !important;
+            }
+
+            #view-documentation.active .photos-grid-4 {
+                display: grid !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 2.5mm !important;
+                flex: 1 !important;
+                min-width: 0 !important;
+            }
+
+            #view-documentation.active .photo-box {
+                border: 1px solid rgba(251, 191, 36, 0.55) !important;
+                padding: 1mm !important;
+                border-radius: 6px !important;
+                background: #080a0e !important;
+                background-color: #080a0e !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            #view-documentation.active .preview-img {
+                width: 100% !important;
+                height: 23mm !important;
+                max-height: 23mm !important;
+                aspect-ratio: auto !important;
+                object-fit: cover !important;
+                border-radius: 4px !important;
+                border: none !important;
+                display: block !important;
+            }
+
+            #view-documentation.active .notes-group {
+                margin-top: 1.5mm !important;
+                padding-top: 1.5mm !important;
+                border-top: 1px dashed rgba(251, 191, 36, 0.3) !important;
+            }
+
+            #view-documentation.active .notes-group label {
+                display: none !important;
+            }
+
+            #view-documentation.active .note-print {
+                display: block !important;
+                font-size: 9pt !important;
+                padding: 1mm 3mm !important;
+                line-height: 1.3 !important;
+                text-align: right !important;
+                background: #0f172a !important;
+                background-color: #0f172a !important;
+                border: 1px solid rgba(251, 191, 36, 0.4) !important;
+                border-right: 3px solid #fbbf24 !important;
+                border-radius: 5px !important;
+            }
+
+            #view-documentation.active .note-print .note-prefix {
+                color: #fbbf24 !important;
+                font-weight: 900 !important;
+            }
+
+            #view-documentation.active #generalNotesContainer {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 2.5mm !important;
+                margin-top: 3mm !important;
+                width: 100% !important;
+                background: #050505 !important;
+            }
+
+            #view-documentation.active .general-note-card {
+                background: #101622 !important;
+                background-color: #101622 !important;
+                border: 1.5px solid rgba(251, 191, 36, 0.5) !important;
+                border-right: 5px solid #fbbf24 !important;
+                border-radius: 8px !important;
+                padding: 2.5mm 4mm !important;
+                margin-bottom: 0 !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            #view-documentation.active .general-note-print {
+                display: block !important;
+                font-size: 10pt !important;
+                text-align: right !important;
+                color: #ffffff !important;
+                line-height: 1.35 !important;
+            }
+
+            #view-documentation.active .general-note-print .note-prefix {
+                color: #fbbf24 !important;
+                font-weight: 900 !important;
+            }
+
+            #view-documentation.active .doc-closing-page {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                width: 100% !important;
+                min-height: 274mm !important;
+                break-before: page !important;
+                page-break-before: always !important;
+                padding: 4mm 2mm !important;
+                box-sizing: border-box !important;
+                margin: 0 auto !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
+            }
+
+            #view-documentation.active .closing-center-box {
+                display: block !important;
+                text-align: center !important;
+                margin: auto 0 !important;
+                padding: 8mm !important;
+                width: 100% !important;
+                background: #050505 !important;
+            }
+
+            #view-documentation.active .footer-main {
+                text-align: center !important;
+                font-size: 46pt !important;
+                font-weight: 700 !important;
+                color: #ffffff !important;
+                line-height: 1.35 !important;
+                width: 100% !important;
+            }
+
+            #view-documentation.active .footer-bottom {
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                width: 100% !important;
+                font-size: 12pt !important;
+                font-weight: 800 !important;
+                color: #fbbf24 !important;
+                border-top: 2px solid #d4af37 !important;
+                padding-top: 3mm !important;
+            }
+
+            #view-documentation.active .footer-right { text-align: right !important; color: #fbbf24 !important; }
+            #view-documentation.active .footer-left { text-align: left !important; color: #fbbf24 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <h1 class="main-dept-title">شرطة منطقة الجوف</h1>
+        <div class="top-sub-title">قوة المهمات والواجبات الخاصة</div>
+        <div class="header-clocks-wrapper">
+            <div class="analog-clock">
+                <div class="clock-center"></div>
+                <div class="hand hour-hand" id="hour-hand"></div>
+                <div class="hand minute-hand" id="minute-hand"></div>
+                <div class="hand second-hand" id="second-hand"></div>
+            </div>
+            <div class="digital-clock-box">
+                <div id="digital-time-display" class="digital-time">00:00:00</div>
+                <div id="digital-period-display" class="digital-period">---</div>
+            </div>
+        </div>
+        <div id="static-date-display" class="date-display-static">جارٍ تحميل البيانات...</div>
+    </header>
+
+    <div class="container">
+        
+        <!-- 1. شاشة الترحيب -->
+        <div id="view-welcome" class="view active welcome-screen">
+            <h1>جاهزية العمليات الميدانية</h1>
+            <button type="button" class="btn" onclick="switchView('view-hub')">دخول</button>
+        </div>
+
+        <!-- 2. لوحة التحكم الرئيسية -->
+        <div id="view-hub" class="view">
+            <div class="section-header-bar">
+                <h2>لوحة التحكم الرئيسية</h2>
+                <div class="hub-actions-row">
+                    <button type="button" class="btn nav-back" onclick="switchView('view-welcome')">تسجيل الخروج</button>
+                </div>
+            </div>
+            <div class="nav-grid">
+                <div class="card nav-card" onclick="switchView('view-matches-menu')">
+                    <h3>سجل المباريات</h3>
+                </div>
+                <div class="card nav-card" onclick="switchView('view-dailypower')">
+                    <h3>النشاط اليومي</h3>
+                </div>
+                <div class="card nav-card" onclick="switchView('view-completion')">
+                    <h3>التكميل</h3>
+                </div>
+                <div class="card nav-card" onclick="switchView('view-documentation')">
+                    <h3>التوثيق</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة الفرعية: سجل المباريات -->
+        <div id="view-matches-menu" class="view">
+            <div class="section-header-bar">
+                <h2>سجل المباريات</h2>
+                <button type="button" class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
+            </div>
+            <div class="nav-grid">
+                <div class="card nav-card" onclick="switchView('view-matches')">
+                    <h3>جدول المباريات</h3>
+                </div>
+                <div class="card nav-card" onclick="switchView('view-official-match')">
+                    <h3>توثيق المباراة</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم توثيق المباراة (عرض تقديمي A4 أفقي إلزامي) -->
+        <div id="view-official-match" class="view">
+            <div class="landscape-print-notice no-print">
+                <span>⚠️ <strong>ملاحظة:</strong> عند الطباعة يرجى الطباعة أفقي لكي يتوافق الصفحة.</span>
+            </div>
+
+            <div class="section-header-bar no-print">
+                <h2>توثيق المباراة</h2>
+                <div class="hub-actions-row">
+                    <button type="button" class="btn nav-back" onclick="switchView('view-matches-menu')">➔ سجل المباريات</button>
+                    <button type="button" class="btn nav-back" onclick="switchView('view-hub')">الرئيسية</button>
+                </div>
+            </div>
+
+            <div id="officialMatchFormWrap">
+                <header class="doc-header">
+                    <div class="dept-white" style="color: #ffffff;">تقرير مصور</div>
+                    <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
+                    <div class="report-title-main">توثيق المباراة</div>
+                </header>
+
+                <section class="doc-meta-card">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الفريق الأول</label>
+                            <input type="text" id="om-team1" placeholder="مثال: نادي العروبة">
+                        </div>
+                        <div class="form-group">
+                            <label>الفريق الثاني</label>
+                            <input type="text" id="om-team2" placeholder="مثال: نادي الطائي">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>اسم الملعب / الموقع</label>
+                        <input type="text" id="om-stadium" placeholder="مثال: ملعب جامعة الجوف">
+                    </div>
+
+                    <div class="official-match-logos-bar">
+                        <div class="logo-upload-chip">
+                            <div class="logo-chip-info">
+                                <img id="om-logo1-thumb" class="logo-chip-thumb" alt="معاينة الشعار">
+                                <span id="om-logo1-status" class="logo-chip-text">شعار القسم (يظهر في الصفحة الأولى ومنتصف صفحات الصور)</span>
+                            </div>
+                            <div class="logo-chip-actions">
+                                <input type="file" id="om-logo1-input" accept="image/*" style="display:none" onchange="handleOfficialLogoUpload(this)">
+                                <button type="button" id="om-logo1-add-btn" class="btn-mini-gold" onclick="document.getElementById('om-logo1-input').click()">+ إضافة شعار</button>
+                                <button type="button" id="om-logo1-del-btn" class="btn-clear-img" style="display:none;" onclick="removeOfficialLogo()">حذف</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="doc-slots-hint">
+                    تُطبع الشرائح بالعرض (A4 Landscape): صفحة الغلاف + صفحات الصور (٤ صور في كل صفحة بتوزيع ٢×٢) + الصفحة الختامية
+                </div>
+
+                <div id="officialMatchSlidesContainer"></div>
+
+                <button type="button" class="btn-add-loc" style="margin-bottom: 14px;" onclick="addOfficialMatchSlide()">+ إضافة صفحة صور جديدة (٤ صور)</button>
+                <button type="button" class="btn-doc-print" onclick="printOfficialMatchReport()">طباعة توثيق المباراة / حفظ PDF</button>
+            </div>
+
+            <div id="officialMatchPrintDeck"></div>
+        </div>
+
+        <!-- قسم التوثيق: تقرير مصور -->
+        <div id="view-documentation" class="view">
+            <div class="section-header-bar no-print">
+                <h2>التوثيق</h2>
+                <button type="button" class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
+            </div>
+
+            <div class="doc-page-one" id="docPageOne">
+                <header class="doc-header">
+                    <div class="dept-white">شرطة منطقة الجوف</div>
+                    <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
+                    <div class="report-title-main">تقرير مصور</div>
+                </header>
+
+                <section class="doc-meta-card">
+                    <div class="grid-2-meta">
+                        <div class="form-group">
+                            <label>اليوم</label>
+                            <select id="daySelect" class="screen-only-field shared-day-select">
+                                <option value="الأحد">الأحد</option>
+                                <option value="الإثنين">الإثنين</option>
+                                <option value="الثلاثاء">الثلاثاء</option>
+                                <option value="الأربعاء">الأربعاء</option>
+                                <option value="الخميس">الخميس</option>
+                                <option value="الجمعة">الجمعة</option>
+                                <option value="السبت">السبت</option>
+                            </select>
+                            <div id="printDayText" class="print-only-field"></div>
+                        </div>
+
+                        <div class="form-group" id="hijriDateGroup">
+                            <label>التاريخ</label>
+                            <input
+                                type="text"
+                                id="hijriDateDisplay"
+                                class="hijri-picker-input screen-only-field"
+                                readonly
+                                onclick="toggleHijriPopover(event, 'doc')"
+                                aria-label="التاريخ الهجري"
+                            >
+                            <div id="hijriPopover" class="hijri-popover" onclick="event.stopPropagation()">
+                                <div class="hijri-wheels">
+                                    <div>
+                                        <div class="hijri-col-label">اليوم</div>
+                                        <select id="hijriDaySelect" class="hijri-select" onchange="onHijriWheelChange('doc')"></select>
+                                    </div>
+                                    <div>
+                                        <div class="hijri-col-label">الشهر</div>
+                                        <select id="hijriMonthSelect" class="hijri-select" onchange="onHijriWheelChange('doc')"></select>
+                                    </div>
+                                    <div>
+                                        <div class="hijri-col-label">السنة</div>
+                                        <select id="hijriYearSelect" class="hijri-select" onchange="onHijriWheelChange('doc')"></select>
+                                    </div>
+                                </div>
+                                <div class="hijri-popover-actions">
+                                    <button type="button" class="btn-hijri-today" onclick="setTodayHijri('doc')">اليوم</button>
+                                    <button type="button" class="btn-hijri-done" onclick="closeHijriPopover()">تم</button>
+                                </div>
+                            </div>
+                            <div id="printDateHijriText" class="print-only-field"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="doc-slots-hint no-print">
+                    يمكنك إضافة حتى ١٢ موقعاً (٦ مواقع في الصفحة الأولى + ٦ مواقع في الصفحة الثانية بنفس المقاسات) — حتى ٤ صور لكل موقع
+                </div>
+
+                <div id="locationsContainerPage1" class="doc-locations-list"></div>
+            </div>
+
+            <div id="docPageTwoBanner" class="doc-page-divider-banner no-print">
+                <span>— الصفحة الثانية (المواقع ٧ إلى ١٢ — بدون ترويسة أو تاريخ عند الطباعة) —</span>
+            </div>
+
+            <div class="doc-page-two empty-second-page" id="docPageTwo">
+                <div id="locationsContainerPage2" class="doc-locations-list"></div>
+            </div>
+
+            <div id="generalNotesContainer"></div>
+
+            <div class="action-buttons-grid no-print" id="actionButtonsGrid">
+                <button type="button" class="btn-add-loc" id="addLocationBtn" onclick="addLocation()">+ إضافة موقع (متبقي 11)</button>
+                <button type="button" class="btn-add-note" id="addGeneralNoteBtn" onclick="addGeneralNote()">+ إضافة ملاحظة</button>
+            </div>
+
+            <div class="doc-closing-page" id="docClosingPage">
+                <div></div>
+                <div class="closing-center-box">
+                    <div class="footer-main" style="color: #ffffff;">ﯙٱللـّٰـہ ﯙلـيـے ٱلتـﯙفـيـق</div>
+                </div>
+                <div class="footer-bottom">
+                    <div class="footer-right">قوة المهمات والواجبات الخاصة</div>
+                    <div class="footer-left">جهود التوثيق</div>
+                </div>
+            </div>
+
+            <button type="button" class="btn-doc-print no-print" onclick="prepareAndPrint()">طباعة التقرير / حفظ PDF</button>
+        </div>
+
+        <!-- قسم أ: جدول المباريات -->
+        <div id="view-matches" class="view">
+            <div class="section-header-bar no-print">
+                <h2>جدول المباريات</h2>
+                <div class="hub-actions-row">
+                    <button type="button" class="btn nav-back" onclick="switchView('view-matches-menu')">➔ سجل المباريات</button>
+                    <button type="button" class="btn nav-back" onclick="switchView('view-hub')">الرئيسية</button>
+                </div>
+            </div>
+
+            <div class="luxury-container" id="form-wrap">
+                <div class="header-section">
+                    <div class="dept-white">شرطة منطقة الجوف</div>
+                    <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
+                    <div class="section-frame-badge">مباريات منطقة الجوف</div>
+                </div>
+
+                <div class="grid-2-meta" style="background: rgba(251, 191, 36, 0.08); padding: 14px; border-radius: 12px; margin-bottom: 20px; border: 1px solid rgba(251, 191, 36, 0.25);">
+                    <div class="form-group">
+                        <label style="color: #fbbf24;">اليوم</label>
+                        <select id="matches-day" class="shared-day-select">
+                            <option value="الأحد">الأحد</option>
+                            <option value="الإثنين">الإثنين</option>
+                            <option value="الثلاثاء">الثلاثاء</option>
+                            <option value="الأربعاء">الأربعاء</option>
+                            <option value="الخميس">الخميس</option>
+                            <option value="الجمعة">الجمعة</option>
+                            <option value="السبت">السبت</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="matchesHijriDateGroup">
+                        <label style="color: #fbbf24;">التاريخ</label>
+                        <input
+                            type="text"
+                            id="matchesHijriDateDisplay"
+                            class="hijri-picker-input"
+                            readonly
+                            onclick="toggleHijriPopover(event, 'matches')"
+                            aria-label="التاريخ الهجري للمباريات"
+                        >
+                        <div id="matchesHijriPopover" class="hijri-popover" onclick="event.stopPropagation()">
+                            <div class="hijri-wheels">
+                                <div>
+                                    <div class="hijri-col-label">اليوم</div>
+                                    <select id="matchesHijriDaySelect" class="hijri-select" onchange="onHijriWheelChange('matches')"></select>
+                                </div>
+                                <div>
+                                    <div class="hijri-col-label">الشهر</div>
+                                    <select id="matchesHijriMonthSelect" class="hijri-select" onchange="onHijriWheelChange('matches')"></select>
+                                </div>
+                                <div>
+                                    <div class="hijri-col-label">السنة</div>
+                                    <select id="matchesHijriYearSelect" class="hijri-select" onchange="onHijriWheelChange('matches')"></select>
+                                </div>
+                            </div>
+                            <div class="hijri-popover-actions">
+                                <button type="button" class="btn-hijri-today" onclick="setTodayHijri('matches')">اليوم</button>
+                                <button type="button" class="btn-hijri-done" onclick="closeHijriPopover()">تم</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="entries-container">
+                    <div class="match-entry" id="entry-1">
+                        <div class="match-entry-header">
+                            <h3 class="match-entry-title">المباراة 1</h3>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>الفريق الأول (المستضيف)</label><input type="text" class="inp-t1" placeholder="اسم الفريق الأول"></div>
+                            <div class="form-group"><label>الفريق الثاني (الضيف)</label><input type="text" class="inp-t2" placeholder="اسم الفريق الثاني"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>اللعبة</label><input type="text" class="inp-game" placeholder="قدم، يد، سلة..."></div>
+                            <div class="form-group"><label>الدرجة</label><input type="text" class="inp-grade" placeholder="الفريق الأول، شباب..."></div>
+                        </div>
+                        <div class="form-row time-location-row">
+                            <div class="form-group"><label>الوقت</label><input type="time" class="inp-time"></div>
+                            <div class="form-group"><label>المكان</label><input type="text" class="inp-location" placeholder="اسم الملعب"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="match-btn-secondary" onclick="addEntry()">+ إضافة مباراة أخرى</button>
+
+                <button type="button" id="matches-note-btn" class="note-trigger-btn" onclick="toggleNoteBox('matches')">+ ملاحظة</button>
+                <div id="matches-note-box" class="note-box-wrapper" style="display: none;">
+                    <div class="note-box-header">
+                        <label for="matches-note-input">ملاحظة (اختياري)</label>
+                        <button type="button" class="note-hide-btn" onclick="toggleNoteBox('matches')">إخفاء</button>
+                    </div>
+                    <textarea id="matches-note-input" class="note-textarea" rows="3" placeholder="اكتب ملاحظتك هنا إن وجدت..."></textarea>
+                </div>
+
+                <button type="button" class="match-btn-primary" onclick="generateLuxuryDisplay()" style="margin-top: 14px;">عرض الجدول</button>
+            </div>
+
+            <div class="luxury-container" id="display-wrap" style="display: none;">
+                <div class="header-section">
+                    <div class="dept-white">شرطة منطقة الجوف</div>
+                    <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
+                    <div class="section-frame-badge">مباريات منطقة الجوف</div>
+                </div>
+
+                <div id="global-banner-area"></div>
+                <div id="cards-area"></div>
+                <div id="matches-note-display"></div>
+
+                <div class="no-print-actions">
+                    <button type="button" class="match-btn-primary" onclick="printStandardReport()">طباعة السجل</button>
+                    <button type="button" class="match-btn-secondary" onclick="resetView('form-wrap', 'display-wrap')">تعديل البيانات</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم ب: النشاط اليومي -->
+        <div id="view-dailypower" class="view">
+            <div class="section-header-bar no-print">
+                <h2>النشاط اليومي</h2>
+                <button type="button" class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
+            </div>
+            
+            <div class="luxury-container" id="power-form-wrap">
+                <div class="header-section">
+                    <div class="dept-white">شرطة منطقة الجوف</div>
+                    <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
+                    <div class="section-frame-badge">النشاط اليومي</div>
+                </div>
+                <div class="grid-2-meta" style="margin-bottom: 1.2rem;">
+                    <div class="form-group">
+                        <label>اليوم</label>
+                        <select id="power-day" class="shared-day-select">
+                            <option value="الأحد">الأحد</option>
+                            <option value="الإثنين">الإثنين</option>
+                            <option value="الثلاثاء">الثلاثاء</option>
+                            <option value="الأربعاء">الأربعاء</option>
+                            <option value="الخميس">الخميس</option>
+                            <option value="الجمعة">الجمعة</option>
+                            <option value="السبت">السبت</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="powerHijriDateGroup">
+                        <label>التاريخ</label>
+                        <input
+                            type="text"
+                            id="powerHijriDateDisplay"
+                            class="hijri-picker-input"
+                            readonly
+                            onclick="toggleHijriPopover(event, 'power')"
+                            aria-label="التاريخ الهجري للنشاط اليومي"
+                        >
+                        <div id="powerHijriPopover" class="hijri-popover" onclick="event.stopPropagation()">
+                            <div class="hijri-wheels">
+                                <div>
+                                    <div class="hijri-col-label">اليوم</div>
+                                    <select id="powerHijriDaySelect" class="hijri-select" onchange="onHijriWheelChange('power')"></select>
+                                </div>
+                                <div>
+                                    <div class="hijri-col-label">الشهر</div>
+                                    <select id="powerHijriMonthSelect" class="hijri-select" onchange="onHijriWheelChange('power')"></select>
+                                </div>
+                                <div>
+                                    <div class="hijri-col-label">السنة</div>
+                                    <select id="powerHijriYearSelect" class="hijri-select" onchange="onHijriWheelChange('power')"></select>
+                                </div>
+                            </div>
+                            <div class="hijri-popover-actions">
+                                <button type="button" class="btn-hijri-today" onclick="setTodayHijri('power')">اليوم</button>
+                                <button type="button" class="btn-hijri-done" onclick="closeHijriPopover()">تم</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>مخالفي نظام الإقامة والعمل</label>
+                        <input type="number" id="power-violators" value="0" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>المخالفات المرورية</label>
+                        <input type="number" id="power-traffic" value="0" min="0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>مخالفات الذوق العام</label>
+                        <input type="number" id="power-public" value="0" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>أشخاص مطلوبين (اختياري)</label>
+                        <input type="number" id="power-wanted" placeholder="اتركه فارغاً أو صفر" min="0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ضبط مخدرات (اختياري)</label>
+                        <input type="number" id="power-drugs" placeholder="اتركه فارغاً أو صفر" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>ضبط مركبة مطلوبة (اختياري)</label>
+                        <input type="number" id="power-vehicle" placeholder="اتركه فارغاً أو صفر" min="0">
+                    </div>
+                </div>
+                <div class="form-row keep-two-cols">
+                    <div class="form-group">
+                        <label>مسمى المخالفة (اختياري)</label>
+                        <input type="text" id="power-custom-name" placeholder="اكتب مسمى المخالفة">
+                    </div>
+                    <div class="form-group">
+                        <label>عدد المخالفات (اختياري)</label>
+                        <input type="number" id="power-custom-count" placeholder="اتركه فارغاً أو صفر" min="0">
+                    </div>
+                </div>
+
+                <button type="button" id="power-note-btn" class="note-trigger-btn" onclick="toggleNoteBox('power')">+ ملاحظة</button>
+                <div id="power-note-box" class="note-box-wrapper" style="display: none;">
+                    <div class="note-box-header">
+                        <label for="power-note-input">ملاحظة (اختياري)</label>
+                        <button type="button" class="note-hide-btn" onclick="toggleNoteBox('power')">إخفاء</button>
+                    </div>
+                    <textarea id="power-note-input" class="note-textarea" rows="3" placeholder="اكتب ملاحظتك هنا إن وجدت..."></textarea>
+                </div>
+
+                <button type="button" class="match-btn-primary" onclick="generatePowerDisplay()" style="margin-top: 14px;">عرض التقرير</button>
+            </div>
+
+            <div class="luxury-container" id="power-display-wrap" style="display: none;">
+                <div class="header-section">
+                    <div class="dept-white">شرطة منطقة الجوف</div>
+                    <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
+                    <div class="section-frame-badge">النشاط اليومي</div>
+                </div>
+                <div id="power-banner-area"></div>
+                <div id="power-table-area"></div>
+                <div id="power-note-display"></div>
+
+                <div class="print-footer">
+                    <div></div>
+                    <div class="signature-line">شرطة منطقة الجوف</div>
+                </div>
+
+                <div class="no-print-actions">
+                    <button type="button" class="match-btn-primary" onclick="printStandardReport()">طباعة التقرير</button>
+                    <button type="button" class="match-btn-secondary" onclick="resetView('power-form-wrap', 'power-display-wrap')">تعديل البيانات</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم ج: التكميل -->
+        <div id="view-completion" class="view">
+            <div class="section-header-bar no-print">
+                <h2>التكميل</h2>
+                <button type="button" class="btn nav-back" onclick="switchView('view-hub')">➔ الرئيسية</button>
+            </div>
+
+            <div class="luxury-container" id="comp-form-wrap">
+                <div class="header-section">
+                    <div class="dept-white">شرطة منطقة الجوف</div>
+                    <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
+                    <div class="comp-title-support-row">
+                        <div class="section-frame-badge">التكميل اليومي</div>
+                        <div class="support-inline-box">
+                            <label for="comp-support">الدعم</label>
+                            <input type="number" id="comp-support" value="0" min="0" oninput="calculateActualStrength()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2-meta" style="margin-bottom: 1.2rem;">
+                    <div class="form-group">
+                        <label>اليوم</label>
+                        <select id="comp-day-editable" class="shared-day-select">
+                            <option value="الأحد">الأحد</option>
+                            <option value="الإثنين">الإثنين</option>
+                            <option value="الثلاثاء">الثلاثاء</option>
+                            <option value="الأربعاء">الأربعاء</option>
+                            <option value="الخميس">الخميس</option>
+                            <option value="الجمعة">الجمعة</option>
+                            <option value="السبت">السبت</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="compHijriDateGroup">
+                        <label>التاريخ</label>
+                        <input
+                            type="text"
+                            id="compHijriDateDisplay"
+                            class="hijri-picker-input"
+                            readonly
+                            onclick="toggleHijriPopover(event, 'comp')"
+                            aria-label="التاريخ الهجري للتكميل"
+                        >
+                        <div id="compHijriPopover" class="hijri-popover" onclick="event.stopPropagation()">
+                            <div class="hijri-wheels">
+                                <div>
+                                    <div class="hijri-col-label">اليوم</div>
+                                    <select id="compHijriDaySelect" class="hijri-select" onchange="onHijriWheelChange('comp')"></select>
+                                </div>
+                                <div>
+                                    <div class="hijri-col-label">الشهر</div>
+                                    <select id="compHijriMonthSelect" class="hijri-select" onchange="onHijriWheelChange('comp')"></select>
+                                </div>
+                                <div>
+                                    <div class="hijri-col-label">السنة</div>
+                                    <select id="compHijriYearSelect" class="hijri-select" onchange="onHijriWheelChange('comp')"></select>
+                                </div>
+                            </div>
+                            <div class="hijri-popover-actions">
+                                <button type="button" class="btn-hijri-today" onclick="setTodayHijri('comp')">اليوم</button>
+                                <button type="button" class="btn-hijri-done" onclick="closeHijriPopover()">تم</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="color: var(--gold-accent); font-size: 1.1rem;">القوة الأساسية (الملاك)</label>
+                    <input type="number" id="comp-total" value="100" min="0" oninput="calculateActualStrength()" style="font-weight: 800; font-size: 1.25rem;">
+                </div>
+
+                <div id="comp-categories-container">
+                    <div class="comp-category-box" data-cat="absent">
+                        <div class="comp-category-header">
+                            <label>الغياب</label>
+                            <div class="small-counter-group">
+                                <button type="button" class="counter-btn" onclick="adjustCount('absent', -1)">-</button>
+                                <input type="number" id="count-absent" class="counter-input small-input" value="0" min="0" onchange="updateNameInputs('absent')">
+                                <button type="button" class="counter-btn" onclick="adjustCount('absent', 1)">+</button>
+                            </div>
+                        </div>
+                        <div id="names-absent" class="names-inputs-container"></div>
+                    </div>
+
+                    <div class="comp-category-box" data-cat="leaves">
+                        <div class="comp-category-header">
+                            <label>الإجازة</label>
+                            <div class="small-counter-group">
+                                <button type="button" class="counter-btn" onclick="adjustCount('leaves', -1)">-</button>
+                                <input type="number" id="count-leaves" class="counter-input small-input" value="0" min="0" onchange="updateNameInputs('leaves')">
+                                <button type="button" class="counter-btn" onclick="adjustCount('leaves', 1)">+</button>
+                            </div>
+                        </div>
+                        <div id="names-leaves" class="names-inputs-container"></div>
+                    </div>
+
+                    <div class="comp-category-box" data-cat="sick">
+                        <div class="comp-category-header">
+                            <label>الإجازات المرضية</label>
+                            <div class="small-counter-group">
+                                <button type="button" class="counter-btn" onclick="adjustCount('sick', -1)">-</button>
+                                <input type="number" id="count-sick" class="counter-input small-input" value="0" min="0" onchange="updateNameInputs('sick')">
+                                <button type="button" class="counter-btn" onclick="adjustCount('sick', 1)">+</button>
+                            </div>
+                        </div>
+                        <div id="names-sick" class="names-inputs-container"></div>
+                    </div>
+
+                    <div class="comp-category-box" data-cat="duties">
+                        <div class="comp-category-header">
+                            <label>الانتدابات</label>
+                            <div class="small-counter-group">
+                                <button type="button" class="counter-btn" onclick="adjustCount('duties', -1)">-</button>
+                                <input type="number" id="count-duties" class="counter-input small-input" value="0" min="0" onchange="updateNameInputs('duties')">
+                                <button type="button" class="counter-btn" onclick="adjustCount('duties', 1)">+</button>
+                            </div>
+                        </div>
+                        <div id="names-duties" class="names-inputs-container"></div>
+                    </div>
+
+                    <div class="comp-category-box" data-cat="detention">
+                        <div class="comp-category-header">
+                            <label>توقيف</label>
+                            <div class="small-counter-group">
+                                <button type="button" class="counter-btn" onclick="adjustCount('detention', -1)">-</button>
+                                <input type="number" id="count-detention" class="counter-input small-input" value="0" min="0" onchange="updateNameInputs('detention')">
+                                <button type="button" class="counter-btn" onclick="adjustCount('detention', 1)">+</button>
+                            </div>
+                        </div>
+                        <div id="names-detention" class="names-inputs-container"></div>
+                    </div>
+
+                    <div class="comp-category-box" data-cat="courses">
+                        <div class="comp-category-header">
+                            <label>الدورات</label>
+                            <div class="small-counter-group">
+                                <button type="button" class="counter-btn" onclick="adjustCount('courses', -1)">-</button>
+                                <input type="number" id="count-courses" class="counter-input small-input" value="0" min="0" onchange="updateNameInputs('courses')">
+                                <button type="button" class="counter-btn" onclick="adjustCount('courses', 1)">+</button>
+                            </div>
+                        </div>
+                        <div id="names-courses" class="names-inputs-container"></div>
+                    </div>
+
+                    <div class="comp-category-box" data-cat="application">
+                        <div class="comp-category-header">
+                            <label>تطبيق</label>
+                            <div class="small-counter-group">
+                                <button type="button" class="counter-btn" onclick="adjustCount('application', -1)">-</button>
+                                <input type="number" id="count-application" class="counter-input small-input" value="0" min="0" onchange="updateNameInputs('application')">
+                                <button type="button" class="counter-btn" onclick="adjustCount('application', 1)">+</button>
+                            </div>
+                        </div>
+                        <div id="names-application" class="names-inputs-container"></div>
+                    </div>
+
+                    <div class="comp-category-box" data-cat="transfer">
+                        <div class="comp-category-header">
+                            <label>تعدية</label>
+                            <div class="small-counter-group">
+                                <button type="button" class="counter-btn" onclick="adjustCount('transfer', -1)">-</button>
+                                <input type="number" id="count-transfer" class="counter-input small-input" value="0" min="0" onchange="updateNameInputs('transfer')">
+                                <button type="button" class="counter-btn" onclick="adjustCount('transfer', 1)">+</button>
+                            </div>
+                        </div>
+                        <div id="names-transfer" class="names-inputs-container"></div>
+                    </div>
+                </div>
+                
+                <div class="actual-strength-box">
+                    <label>القوة الفعلية (الموجودة)</label>
+                    <input type="number" id="comp-actual" readonly>
+                </div>
+
+                <button type="button" id="comp-note-btn" class="note-trigger-btn" onclick="toggleNoteBox('comp')">+ ملاحظة</button>
+                <div id="comp-note-box" class="note-box-wrapper" style="display: none;">
+                    <div class="note-box-header">
+                        <label for="comp-note-input">ملاحظة (اختياري)</label>
+                        <button type="button" class="note-hide-btn" onclick="toggleNoteBox('comp')">إخفاء</button>
+                    </div>
+                    <textarea id="comp-note-input" class="note-textarea" rows="3" placeholder="اكتب ملاحظتك هنا إن وجدت..."></textarea>
+                </div>
+
+                <button type="button" class="match-btn-primary" style="margin-top: 1.5rem;" onclick="generateCompletionDisplay()">عرض تقرير التكميل</button>
+            </div>
+
+            <div class="luxury-container" id="comp-display-wrap" style="display: none;">
+                <div class="header-section">
+                    <div class="dept-white">شرطة منطقة الجوف</div>
+                    <div class="force-gold">قوة المهمات والواجبات الخاصة</div>
+                    <div class="comp-title-support-row">
+                        <div class="section-frame-badge">التكميل اليومي</div>
+                        <span class="support-print-badge">الدعم: <span id="comp-support-display">0</span></span>
+                    </div>
+                </div>
+                <div id="comp-banner-area"></div>
+                <div id="comp-table-area"></div>
+                <div id="comp-note-display"></div>
+
+                <div class="print-footer">
+                    <div></div>
+                    <div class="signature-line">شرطة منطقة الجوف</div>
+                </div>
+
+                <div class="no-print-actions">
+                    <button type="button" class="match-btn-primary" onclick="printStandardReport()">طباعة التقرير</button>
+                    <button type="button" class="match-btn-secondary" onclick="resetView('comp-form-wrap', 'comp-display-wrap')">تعديل البيانات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           التحكم الإلزامي باتجاه الطباعة (أفقي لتوثيق المباراة / عمودي للبقية)
+           ========================================================= */
+        function setForcedPrintOrientation(mode) {
+            const styleEl = document.getElementById('dynamic-print-orientation');
+            if (!styleEl) return;
+
+            if (mode === 'landscape') {
+                styleEl.textContent = `
+                    @media print {
+                        @page {
+                            size: A4 landscape !important;
+                            margin: 0 !important;
+                        }
+                    }
+                `;
+            } else {
+                styleEl.textContent = `
+                    @media print {
+                        @page {
+                            size: A4 portrait !important;
+                            margin: 8mm !important;
+                        }
+                    }
+                `;
+            }
+        }
+
+        /* =========================================================
+           ضغط الصور تلقائياً لمنع التعليق وثقل الذاكرة عند تعدد الصور
+           ========================================================= */
+        function compressImageFile(file, maxDimension, quality, callback) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > maxDimension || height > maxDimension) {
+                        if (width > height) {
+                            height = Math.round((height * maxDimension) / width);
+                            width = maxDimension;
+                        } else {
+                            width = Math.round((width * maxDimension) / height);
+                            height = maxDimension;
+                        }
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const outputType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+                    const compressedDataUrl = canvas.toDataURL(outputType, quality);
+                    callback(compressedDataUrl);
+                };
+                img.onerror = function() {
+                    callback(event.target.result);
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        const OFFICIAL_MATCH_LOGO1_KEY = 'aljawf_official_match_logo1_v1';
+
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        window.toggleNoteBox = function(sectionKey) {
+            const box = document.getElementById(`${sectionKey}-note-box`);
+            const btn = document.getElementById(`${sectionKey}-note-btn`);
+            const input = document.getElementById(`${sectionKey}-note-input`);
+            if (!box) return;
+
+            const isHidden = box.style.display === 'none' || box.style.display === '';
+            if (isHidden) {
+                box.style.display = 'block';
+                if (btn) btn.style.display = 'none';
+                if (input) input.focus();
+            } else {
+                if (input) input.value = '';
+                box.style.display = 'none';
+                if (btn) btn.style.display = 'inline-flex';
+            }
+        };
+
+        function renderNoteSection(sectionKey, displayElementId) {
+            const target = document.getElementById(displayElementId);
+            const input = document.getElementById(`${sectionKey}-note-input`);
+            if (!target) return;
+
+            const noteValue = input ? input.value.trim() : '';
+            if (!noteValue) {
+                target.innerHTML = '';
+                return;
+            }
+
+            target.innerHTML = `
+                <div class="print-note-box">
+                    <div class="print-note-title">ملاحظة</div>
+                    <div class="print-note-content">${escapeHtml(noteValue)}</div>
+                </div>
+            `;
+        }
+
+        /* =========================================================
+           تنقل فوري وسلس بين الأقسام بدون تأخير
+           ========================================================= */
+        window.switchView = function(viewId) {
+            document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
+            const targetView = document.getElementById(viewId);
+            if (targetView) {
+                targetView.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+            if (viewId === 'view-official-match') {
+                setForcedPrintOrientation('landscape');
+            } else {
+                setForcedPrintOrientation('portrait');
+            }
+        };
+
+        /* =========================================================
+           الساعة والتاريخ
+           ========================================================= */
+        let lastDateString = '';
+        function updateClockAndDate() {
+            const now = new Date();
+            const seconds = now.getSeconds();
+            const minutes = now.getMinutes();
+            const hours = now.getHours();
+
+            const secondDegrees = (seconds / 60) * 360;
+            const minuteDegrees = ((minutes / 60) * 360) + ((seconds / 60) * 6);
+            const hourDegrees = (((hours % 12) / 12) * 360) + ((minutes / 60) * 30);
+
+            const secondHand = document.getElementById('second-hand');
+            const minuteHand = document.getElementById('minute-hand');
+            const hourHand = document.getElementById('hour-hand');
+
+            if (secondHand) secondHand.style.transform = `rotate(${secondDegrees}deg)`;
+            if (minuteHand) minuteHand.style.transform = `rotate(${minuteDegrees}deg)`;
+            if (hourHand) hourHand.style.transform = `rotate(${hourDegrees}deg)`;
+
+            let displayHours = hours % 12;
+            displayHours = displayHours ? displayHours : 12;
+            const formattedHours = String(displayHours).padStart(2, '0');
+            const formattedMinutes = String(minutes).padStart(2, '0');
+            const formattedSeconds = String(seconds).padStart(2, '0');
+            const period = hours >= 12 ? 'مساءً' : 'صباحاً';
+
+            const digitalTimeDisplay = document.getElementById('digital-time-display');
+            const digitalPeriodDisplay = document.getElementById('digital-period-display');
+            if (digitalTimeDisplay) digitalTimeDisplay.textContent = `${formattedHours}:${formattedMinutes}:${formattedSeconds}`;
+            if (digitalPeriodDisplay) digitalPeriodDisplay.textContent = period;
+
+            const optionsDate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('ar-SA', optionsDate);
+            if (dateString !== lastDateString) {
+                lastDateString = dateString;
+                const staticDateDisplay = document.getElementById('static-date-display');
+                if (staticDateDisplay) staticDateDisplay.textContent = dateString;
+            }
+        }
+
+        setInterval(updateClockAndDate, 1000);
+        updateClockAndDate();
+
+        /* =========================================================
+           قسم توثيق المباراة
+           ========================================================= */
+        const CAMERA_OUTLINE_SVG = `
+            <svg class="om-camera-icon" viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M6 15 H18 L23 8 H41 L46 15 H58 V46 H6 Z"/>
+                <circle cx="32" cy="30" r="10"/>
+                <circle cx="32" cy="30" r="5"/>
+                <rect x="48" y="19" width="5" height="3"/>
+            </svg>
+        `;
+
+        let officialLogo1Src = '';
+        let officialSlideCounter = 0;
+
+        function syncOfficialLogoUI() {
+            const thumb = document.getElementById('om-logo1-thumb');
+            const status = document.getElementById('om-logo1-status');
+            const addBtn = document.getElementById('om-logo1-add-btn');
+            const delBtn = document.getElementById('om-logo1-del-btn');
+
+            if (officialLogo1Src) {
+                if (thumb) {
+                    thumb.src = officialLogo1Src;
+                    thumb.style.display = 'block';
+                }
+                if (status) status.textContent = 'تم إضافة شعار القسم بنجاح ✓';
+                if (addBtn) addBtn.textContent = 'تغيير الشعار';
+                if (delBtn) delBtn.style.display = 'inline-block';
+            } else {
+                if (thumb) {
+                    thumb.removeAttribute('src');
+                    thumb.style.display = 'none';
+                }
+                if (status) status.textContent = 'شعار القسم (يظهر في الصفحة الأولى ومنتصف صفحات الصور)';
+                if (addBtn) addBtn.textContent = '+ إضافة شعار';
+                if (delBtn) delBtn.style.display = 'none';
+            }
+        }
+
+        function initOfficialMatchLogos() {
+            try {
+                officialLogo1Src = localStorage.getItem(OFFICIAL_MATCH_LOGO1_KEY) || '';
+            } catch (e) {}
+            syncOfficialLogoUI();
+        }
+
+        window.handleOfficialLogoUpload = function(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            compressImageFile(file, 500, 0.85, function(dataUrl) {
+                officialLogo1Src = dataUrl;
+                try { localStorage.setItem(OFFICIAL_MATCH_LOGO1_KEY, dataUrl); } catch (err) {}
+                syncOfficialLogoUI();
+            });
+        };
+
+        window.removeOfficialLogo = function() {
+            officialLogo1Src = '';
+            const input = document.getElementById('om-logo1-input');
+            if (input) input.value = '';
+            try { localStorage.removeItem(OFFICIAL_MATCH_LOGO1_KEY); } catch (err) {}
+            syncOfficialLogoUI();
+        };
+
+        window.addOfficialMatchSlide = function() {
+            officialSlideCounter++;
+            const container = document.getElementById('officialMatchSlidesContainer');
+            const slideId = `om_slide_${officialSlideCounter}`;
+            const currentCount = container.querySelectorAll('.official-slide-card').length + 1;
+
+            let slotsHtml = '';
+            for (let i = 1; i <= 4; i++) {
+                const imgId = `${slideId}_img_${i}`;
+                const fileId = `${slideId}_file_${i}`;
+                const lblId = `${slideId}_lbl_${i}`;
+                slotsHtml += `
+                    <div class="official-photo-slot">
+                        <div class="photo-box-header">
+                            <span>صورة ${toArabicDigits(i)}</span>
+                            <button type="button" class="btn-clear-img" onclick="clearImage('${imgId}', '${fileId}', '${lblId}')">تفريغ</button>
+                        </div>
+                        <label class="upload-label" id="${lblId}" for="${fileId}">
+                            <span class="upload-plus-sign">+</span>
+                        </label>
+                        <input type="file" id="${fileId}" accept="image/*" style="display:none" onchange="previewFile(this, '${imgId}', '${lblId}')">
+                        <img id="${imgId}" class="preview-img" alt="صورة ${i}">
+                    </div>
+                `;
+            }
+
+            const card = document.createElement('div');
+            card.className = 'official-slide-card';
+            card.id = slideId;
+            card.innerHTML = `
+                <div class="official-slide-header">
+                    <span class="official-slide-badge">صفحة الصور ${toArabicDigits(currentCount)}</span>
+                    <button type="button" class="btn-delete" onclick="removeOfficialMatchSlide('${slideId}')">حذف الصفحة</button>
+                </div>
+                <div class="official-grid-2x2">
+                    ${slotsHtml}
+                </div>
+            `;
+            container.appendChild(card);
+            renumberOfficialSlides();
+        };
+
+        window.removeOfficialMatchSlide = function(slideId) {
+            const container = document.getElementById('officialMatchSlidesContainer');
+            if (container.querySelectorAll('.official-slide-card').length <= 1) {
+                alert('يجب أن تحتوي الوثيقة على صفحة صور واحدة على الأقل.');
+                return;
+            }
+            const el = document.getElementById(slideId);
+            if (el) {
+                el.remove();
+                renumberOfficialSlides();
+            }
+        };
+
+        function renumberOfficialSlides() {
+            const cards = document.querySelectorAll('#officialMatchSlidesContainer .official-slide-card');
+            cards.forEach((card, idx) => {
+                const badge = card.querySelector('.official-slide-badge');
+                if (badge) badge.textContent = `صفحة الصور ${toArabicDigits(idx + 1)}`;
+            });
+        }
+
+        function buildOfficialMatchPrintDeck() {
+            const deck = document.getElementById('officialMatchPrintDeck');
+            if (!deck) return;
+
+            const t1 = document.getElementById('om-team1').value.trim() || 'الفريق الأول';
+            const t2 = document.getElementById('om-team2').value.trim() || 'الفريق الثاني';
+            const stadium = document.getElementById('om-stadium').value.trim() || 'ملعب المباراة';
+
+            const coverLogosHtml = `
+                <div class="om-corner-logos-box">
+                    ${officialLogo1Src ? `
+                        <div class="om-logos-row">
+                            <img src="${officialLogo1Src}" class="om-top-logo-img" alt="الشعار">
+                        </div>
+                    ` : ''}
+                    <div class="om-top-logo-caption" style="color: #ffffff;">شرطة منطقة الجوف</div>
+                </div>
+            `;
+
+            const centerWatermarkFirstPhotoSlide = officialLogo1Src ? `
+                <div class="om-center-watermark-wrap">
+                    <img src="${officialLogo1Src}" class="om-center-watermark-img" alt="">
+                </div>
+            ` : '';
+            const centerWatermarkNextPhotoSlides = officialLogo1Src ? `
+                <div class="om-center-watermark-wrap no-header-wm">
+                    <img src="${officialLogo1Src}" class="om-center-watermark-img" alt="">
+                </div>
+            ` : '';
+
+            let html = `
+                <div class="om-slide">
+                    ${coverLogosHtml}
+                    <div class="om-cover-center">
+                        <div class="om-cover-main-title" style="color: #ffffff;">تقرير مصور</div>
+                        <div class="om-cover-sub-title">قوة المهمات والواجبات الخاصة</div>
+                        <div class="om-cover-teams">${escapeHtml(t1)} <span class="amp">&amp;</span> ${escapeHtml(t2)}</div>
+                        <div class="om-cover-stadium">${escapeHtml(stadium)}</div>
+                    </div>
+                    <div class="om-cover-bottom-bar">
+                        <span class="om-cover-effort-label">توثيق الجهود</span>
+                    </div>
+                </div>
+            `;
+
+            const slideCards = Array.from(document.querySelectorAll('#officialMatchSlidesContainer .official-slide-card'));
+            slideCards.forEach((card, index) => {
+                const imgs = Array.from(card.querySelectorAll('.preview-img'));
+                let gridItemsHtml = '';
+
+                imgs.forEach(img => {
+                    const src = img.getAttribute('src');
+                    if (src && src.trim() !== '') {
+                        gridItemsHtml += `<div class="om-photo-frame"><img src="${src}" alt="توثيق"></div>`;
+                    } else {
+                        gridItemsHtml += `<div class="om-photo-frame empty-slot"></div>`;
+                    }
+                });
+
+                if (index === 0) {
+                    html += `
+                        <div class="om-slide">
+                            <div class="om-photos-header-bar">
+                                ${CAMERA_OUTLINE_SVG}
+                                <div class="om-photos-header-title">قوة المهمات والواجبات الخاصة بالجوف</div>
+                            </div>
+                            ${centerWatermarkFirstPhotoSlide}
+                            <div class="om-photos-grid">
+                                ${gridItemsHtml}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="om-slide">
+                            ${centerWatermarkNextPhotoSlides}
+                            <div class="om-photos-grid no-header-grid">
+                                ${gridItemsHtml}
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            html += `
+                <div class="om-slide">
+                    <div class="om-closing-center">
+                        <div class="om-closing-phrase" style="color: #ffffff;">ﯙٱللـّٰـہ ﯙلـيـے ٱلتـﯙفـيـق</div>
+                    </div>
+                    <div class="om-closing-footer">
+                        <div class="om-closing-right-txt">قوة المهمات والواجبات الخاصة</div>
+                        <div class="om-closing-line"></div>
+                        <div class="om-closing-left-txt" style="color: #ffffff;">شرطة منطقة الجوف</div>
+                    </div>
+                </div>
+            `;
+
+            deck.innerHTML = html;
+        }
+
+        window.printOfficialMatchReport = function() {
+            setForcedPrintOrientation('landscape');
+            document.documentElement.classList.add('printing-official-match');
+            document.body.classList.add('printing-official-match');
+            buildOfficialMatchPrintDeck();
+            window.print();
+        };
+
+        window.printStandardReport = function() {
+            setForcedPrintOrientation('portrait');
+            window.print();
+        };
+
+        /* =========================================================
+           جدول المباريات
+           ========================================================= */
+        let entryCount = 1;
+
+        function renumberMatchEntries() {
+            const entries = document.querySelectorAll('#entries-container .match-entry');
+            entries.forEach((entry, index) => {
+                const titleEl = entry.querySelector('.match-entry-title');
+                if (titleEl) {
+                    titleEl.textContent = `المباراة ${index + 1}`;
+                }
+            });
+        }
+
+        window.addEntry = function() {
+            entryCount++;
+            const container = document.getElementById('entries-container');
+            const currentCount = container.querySelectorAll('.match-entry').length + 1;
+            const entryId = `entry-${entryCount}`;
+            const div = document.createElement('div');
+            div.className = 'match-entry';
+            div.id = entryId;
+            div.innerHTML = `
+                <div class="match-entry-header">
+                    <h3 class="match-entry-title">المباراة ${currentCount}</h3>
+                    <button type="button" class="btn-delete-match" onclick="removeMatchEntry('${entryId}')">حذف المباراة</button>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>الفريق الأول (المستضيف)</label><input type="text" class="inp-t1" placeholder="اسم الفريق الأول"></div>
+                    <div class="form-group"><label>الفريق الثاني (الضيف)</label><input type="text" class="inp-t2" placeholder="اسم الفريق الثاني"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>اللعبة</label><input type="text" class="inp-game" placeholder="قدم، يد، سلة..."></div>
+                    <div class="form-group"><label>الدرجة</label><input type="text" class="inp-grade" placeholder="الفريق الأول، شباب..."></div>
+                </div>
+                <div class="form-row time-location-row">
+                    <div class="form-group"><label>الوقت</label><input type="time" class="inp-time"></div>
+                    <div class="form-group"><label>المكان</label><input type="text" class="inp-location" placeholder="اسم الملعب"></div>
+                </div>
+            `;
+            container.appendChild(div);
+            renumberMatchEntries();
+        };
+
+        window.removeMatchEntry = function(entryId) {
+            const container = document.getElementById('entries-container');
+            if (container.querySelectorAll('.match-entry').length <= 1) return;
+            const el = document.getElementById(entryId);
+            if (el) {
+                el.remove();
+                renumberMatchEntries();
+            }
+        };
+
+        window.generateLuxuryDisplay = function() {
+            const globalDay = document.getElementById('matches-day').value || '---';
+            const globalDate = document.getElementById('matchesHijriDateDisplay').value || '---';
+            const entries = document.getElementsByClassName('match-entry');
+
+            const bannerArea = document.getElementById('global-banner-area');
+            bannerArea.innerHTML = `
+                <div class="global-date-banner">
+                    <span>اليوم: ${escapeHtml(globalDay)}</span>
+                    <span>التاريخ: ${escapeHtml(globalDate)}</span>
+                </div>
+            `;
+
+            const cardsArea = document.getElementById('cards-area');
+            const fragment = document.createDocumentFragment();
+
+            for (let el of entries) {
+                const timeRaw = el.querySelector('.inp-time').value;
+                const time = timeRaw ? formatArabicTime(timeRaw) : '---';
+                const game = el.querySelector('.inp-game').value || '---';
+                const t1 = el.querySelector('.inp-t1').value || 'فريق أ';
+                const t2 = el.querySelector('.inp-t2').value || 'فريق ب';
+                const grade = el.querySelector('.inp-grade').value || '---';
+                const loc = el.querySelector('.inp-location').value || '---';
+
+                const card = document.createElement('div');
+                card.className = 'match-card';
+                card.innerHTML = `
+                    <div class="teams-display">
+                        <div class="team-name">${escapeHtml(t1)}</div>
+                        <div class="team-vs">VS</div>
+                        <div class="team-name">${escapeHtml(t2)}</div>
+                    </div>
+                    <div class="meta-grid">
+                        <div class="meta-item"><span class="meta-label">اللعبة</span><span class="meta-value">${escapeHtml(game)}</span></div>
+                        <div class="meta-item"><span class="meta-label">الدرجة</span><span class="meta-value">${escapeHtml(grade)}</span></div>
+                        <div class="meta-item meta-time"><span class="meta-label">الوقت</span><span class="meta-value">${escapeHtml(time)}</span></div>
+                        <div class="meta-item"><span class="meta-label">المكان</span><span class="meta-value">${escapeHtml(loc)}</span></div>
+                    </div>
+                `;
+                fragment.appendChild(card);
+            }
+
+            cardsArea.innerHTML = '';
+            cardsArea.appendChild(fragment);
+
+            renderNoteSection('matches', 'matches-note-display');
+
+            document.getElementById('form-wrap').style.display = 'none';
+            document.getElementById('display-wrap').style.display = 'block';
+        };
+
+        window.resetView = function(formId, displayId) {
+            document.getElementById(displayId).style.display = 'none';
+            document.getElementById(formId).style.display = 'block';
+        };
+
+        /* =========================================================
+           التكميل والنشاط اليومي
+           ========================================================= */
+        window.adjustCount = function(category, delta) {
+            const input = document.getElementById(`count-${category}`);
+            let val = parseInt(input.value, 10) || 0;
+            val += delta;
+            if (val < 0) val = 0;
+            input.value = val;
+            updateNameInputs(category);
+            calculateActualStrength();
+        };
+
+        window.updateNameInputs = function(category) {
+            const countInput = document.getElementById(`count-${category}`);
+            let count = parseInt(countInput.value, 10);
+            if (isNaN(count) || count < 0) {
+                count = 0;
+                countInput.value = 0;
+            }
+
+            const container = document.getElementById(`names-${category}`);
+            const existingInputs = container.querySelectorAll('input');
+            const existingValues = Array.from(existingInputs).map(inp => inp.value);
+
+            const fragment = document.createDocumentFragment();
+            for (let i = 0; i < count; i++) {
+                const val = existingValues[i] !== undefined ? existingValues[i] : '';
+                const div = document.createElement('div');
+                div.className = 'name-input-item';
+                const inp = document.createElement('input');
+                inp.type = 'text';
+                inp.className = `name-field-${category}`;
+                inp.placeholder = `أدخل اسم الفرد رقم ${i + 1}`;
+                inp.value = val;
+                div.appendChild(inp);
+                fragment.appendChild(div);
+            }
+            container.innerHTML = '';
+            container.appendChild(fragment);
+            calculateActualStrength();
+        };
+
+        window.calculateActualStrength = function() {
+            const total = parseInt(document.getElementById('comp-total').value, 10) || 0;
+            const categories = ['absent', 'leaves', 'sick', 'duties', 'detention', 'courses', 'application', 'transfer'];
+            let nonPresent = 0;
+            for (let i = 0; i < categories.length; i++) {
+                nonPresent += parseInt(document.getElementById(`count-${categories[i]}`).value, 10) || 0;
+            }
+            document.getElementById('comp-actual').value = total - nonPresent;
+        };
+
+        calculateActualStrength();
+
+        window.generateCompletionDisplay = function() {
+            const total = parseInt(document.getElementById('comp-total').value, 10) || 0;
+            const support = parseInt(document.getElementById('comp-support').value, 10) || 0;
+            const actual = parseInt(document.getElementById('comp-actual').value, 10) || 0;
+
+            const categoriesData = [
+                { key: 'absent', label: 'الغياب' },
+                { key: 'leaves', label: 'الإجازة' },
+                { key: 'sick', label: 'الإجازات المرضية' },
+                { key: 'duties', label: 'الانتدابات' },
+                { key: 'detention', label: 'توقيف' },
+                { key: 'courses', label: 'الدورات' },
+                { key: 'application', label: 'تطبيق' },
+                { key: 'transfer', label: 'تعدية' }
+            ];
+
+            const day = document.getElementById('comp-day-editable').value || '---';
+            const date = document.getElementById('compHijriDateDisplay').value || '---';
+
+            const supportDisplay = document.getElementById('comp-support-display');
+            if (supportDisplay) supportDisplay.textContent = support;
+
+            const bannerArea = document.getElementById('comp-banner-area');
+            bannerArea.innerHTML = `
+                <div class="global-date-banner">
+                    <span>اليوم: ${escapeHtml(day)}</span>
+                    <span>التاريخ: ${escapeHtml(date)}</span>
+                </div>
+            `;
+
+            let rowsHtml = '';
+            categoriesData.forEach(cat => {
+                const count = parseInt(document.getElementById(`count-${cat.key}`).value, 10) || 0;
+                const nameInputs = document.querySelectorAll(`.name-field-${cat.key}`);
+                const names = Array.from(nameInputs)
+                    .map(inp => inp.value.trim())
+                    .filter(val => val !== '');
+
+                const namesText = names.length > 0 ? names.join('، ') : '---';
+
+                rowsHtml += `
+                    <tr>
+                        <td>${escapeHtml(cat.label)}</td>
+                        <td>${count}</td>
+                        <td>${escapeHtml(namesText)}</td>
+                    </tr>
+                `;
+            });
+
+            const tableArea = document.getElementById('comp-table-area');
+            tableArea.innerHTML = `
+                <div class="strength-cards-grid">
+                    <div class="strength-card-primary">
+                        <div class="strength-card-title">القوة الأساسية (الملاك)</div>
+                        <div class="strength-card-value">${total}</div>
+                    </div>
+                    <div class="strength-card-actual">
+                        <div class="strength-card-title">القوة الفعلية (الموجودة)</div>
+                        <div class="strength-card-value">${actual}</div>
+                    </div>
+                </div>
+                <table class="print-table">
+                    <colgroup>
+                        <col class="col-label">
+                        <col class="col-count">
+                        <col class="col-names">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>البيان</th>
+                            <th>العدد</th>
+                            <th>الأسماء</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHtml}
+                    </tbody>
+                </table>
+            `;
+
+            renderNoteSection('comp', 'comp-note-display');
+
+            document.getElementById('comp-form-wrap').style.display = 'none';
+            document.getElementById('comp-display-wrap').style.display = 'block';
+        };
+
+        window.generatePowerDisplay = function() {
+            const day = document.getElementById('power-day').value || '---';
+            const date = document.getElementById('powerHijriDateDisplay').value || '---';
+
+            const violators = parseInt(document.getElementById('power-violators').value, 10) || 0;
+            const traffic = parseInt(document.getElementById('power-traffic').value, 10) || 0;
+            const publicViol = parseInt(document.getElementById('power-public').value, 10) || 0;
+            const wantedRaw = document.getElementById('power-wanted').value.trim();
+            const drugsRaw = document.getElementById('power-drugs').value.trim();
+            const vehicleRaw = document.getElementById('power-vehicle').value.trim();
+            const customName = document.getElementById('power-custom-name').value.trim();
+            const customCountRaw = document.getElementById('power-custom-count').value.trim();
+
+            const bannerArea = document.getElementById('power-banner-area');
+            bannerArea.innerHTML = `
+                <div class="global-date-banner">
+                    <span>اليوم: ${escapeHtml(day)}</span>
+                    <span>التاريخ: ${escapeHtml(date)}</span>
+                </div>
+            `;
+
+            let rows = [
+                { label: 'مخالفي نظام الإقامة والعمل', value: violators },
+                { label: 'المخالفات المرورية', value: traffic },
+                { label: 'مخالفات الذوق العام', value: publicViol }
+            ];
+
+            if (wantedRaw !== '' && (parseInt(wantedRaw, 10) || 0) > 0) {
+                rows.push({ label: 'أشخاص مطلوبين', value: parseInt(wantedRaw, 10) || 0 });
+            }
+            if (drugsRaw !== '' && (parseInt(drugsRaw, 10) || 0) > 0) {
+                rows.push({ label: 'ضبط مخدرات', value: parseInt(drugsRaw, 10) || 0 });
+            }
+            if (vehicleRaw !== '' && (parseInt(vehicleRaw, 10) || 0) > 0) {
+                rows.push({ label: 'ضبط مركبة مطلوبة', value: parseInt(vehicleRaw, 10) || 0 });
+            }
+
+            const customCount = parseInt(customCountRaw, 10) || 0;
+            if (customName || (customCountRaw !== '' && customCount > 0)) {
+                rows.push({
+                    label: customName || 'مخالفة إضافية',
+                    value: customCount
+                });
+            }
+
+            const rowsHtml = rows.map(r => `
+                <tr>
+                    <td>${escapeHtml(r.label)}</td>
+                    <td>${r.value}</td>
+                </tr>
+            `).join('');
+
+            const tableArea = document.getElementById('power-table-area');
+            tableArea.innerHTML = `
+                <table class="print-table">
+                    <thead>
+                        <tr>
+                            <th>نوع المخالفة</th>
+                            <th>العدد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHtml}
+                    </tbody>
+                </table>
+            `;
+
+            renderNoteSection('power', 'power-note-display');
+
+            document.getElementById('power-form-wrap').style.display = 'none';
+            document.getElementById('power-display-wrap').style.display = 'block';
+        };
+
+        /* =========================================================
+           قسم التوثيق العام والتقويم الهجري
+           ========================================================= */
+        const LOCATIONS_PER_PAGE = 6;
+        const MAX_DOC_LOCATIONS = 12;
+        const PHOTOS_PER_LOCATION = 4;
+        let locationCount = 0;
+
+        const HIJRI_MONTHS = [
+            { num: 1, name: 'محرم' },
+            { num: 2, name: 'صفر' },
+            { num: 3, name: 'ربيع الأول' },
+            { num: 4, name: 'ربيع الآخر' },
+            { num: 5, name: 'جمادى الأولى' },
+            { num: 6, name: 'جمادى الآخرة' },
+            { num: 7, name: 'رجب' },
+            { num: 8, name: 'شعبان' },
+            { num: 9, name: 'رمضان' },
+            { num: 10, name: 'شوال' },
+            { num: 11, name: 'ذو القعدة' },
+            { num: 12, name: 'ذو الحجة' }
+        ];
+
+        const HIJRI_SCOPES = {
+            doc: {
+                displayId: 'hijriDateDisplay',
+                popoverId: 'hijriPopover',
+                daySelId: 'hijriDaySelect',
+                monthSelId: 'hijriMonthSelect',
+                yearSelId: 'hijriYearSelect',
+                printId: 'printDateHijriText'
+            },
+            matches: {
+                displayId: 'matchesHijriDateDisplay',
+                popoverId: 'matchesHijriPopover',
+                daySelId: 'matchesHijriDaySelect',
+                monthSelId: 'matchesHijriMonthSelect',
+                yearSelId: 'matchesHijriYearSelect',
+                printId: null
+            },
+            power: {
+                displayId: 'powerHijriDateDisplay',
+                popoverId: 'powerHijriPopover',
+                daySelId: 'powerHijriDaySelect',
+                monthSelId: 'powerHijriMonthSelect',
+                yearSelId: 'powerHijriYearSelect',
+                printId: null
+            },
+            comp: {
+                displayId: 'compHijriDateDisplay',
+                popoverId: 'compHijriPopover',
+                daySelId: 'compHijriDaySelect',
+                monthSelId: 'compHijriMonthSelect',
+                yearSelId: 'compHijriYearSelect',
+                printId: null
+            }
+        };
+
+        function toArabicDigits(value) {
+            return String(value).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+        }
+
+        function formatHijriDateString(day, month, year) {
+            const d = toArabicDigits(String(day).padStart(2, '0'));
+            const m = toArabicDigits(String(month).padStart(2, '0'));
+            const y = toArabicDigits(String(year));
+            return `${y}/${m}/${d}`;
+        }
+
+        function gregorianToHijriParts(dateObj) {
+            const formatter = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+                timeZone: 'Asia/Riyadh',
+                year: 'numeric',
+                month: 'numeric',
+                day: 'numeric'
+            });
+            const parts = formatter.formatToParts(dateObj);
+            let year = 1448, month = 6, day = 1;
+            parts.forEach(p => {
+                if (p.type === 'year') year = parseInt(p.value, 10);
+                if (p.type === 'month') month = parseInt(p.value, 10);
+                if (p.type === 'day') day = parseInt(p.value, 10);
+            });
+            return { year, month, day };
+        }
+
+        function hijriToGregorianDate(hYear, hMonth, hDay) {
+            const approxJDN = Math.floor((11 * hYear + 3) / 30) + 354 * hYear + 30 * hMonth - Math.floor((hMonth - 1) / 2) + hDay + 1948440 - 385;
+            const baseDate = new Date((approxJDN - 2440587.5) * 86400000);
+
+            for (let offset = -5; offset <= 5; offset++) {
+                const candidate = new Date(baseDate.getTime() + offset * 86400000);
+                const h = gregorianToHijriParts(candidate);
+                if (h.year === hYear && h.month === hMonth && h.day === hDay) {
+                    return candidate;
+                }
+            }
+            return baseDate;
+        }
+
+        function populateHijriWheelsForScope(scopeKey, selectedYear, selectedMonth, selectedDay) {
+            const cfg = HIJRI_SCOPES[scopeKey];
+            if (!cfg) return;
+
+            const daySel = document.getElementById(cfg.daySelId);
+            const monthSel = document.getElementById(cfg.monthSelId);
+            const yearSel = document.getElementById(cfg.yearSelId);
+            if (!daySel || !monthSel || !yearSel) return;
+
+            daySel.innerHTML = '';
+            for (let d = 1; d <= 30; d++) {
+                const opt = document.createElement('option');
+                opt.value = String(d);
+                opt.textContent = toArabicDigits(String(d).padStart(2, '0'));
+                daySel.appendChild(opt);
+            }
+
+            monthSel.innerHTML = '';
+            HIJRI_MONTHS.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = String(m.num);
+                opt.textContent = `${toArabicDigits(String(m.num).padStart(2, '0'))} - ${m.name}`;
+                monthSel.appendChild(opt);
+            });
+
+            yearSel.innerHTML = '';
+            const startYear = Math.min(1440, selectedYear - 5);
+            const endYear = Math.max(1455, selectedYear + 5);
+            for (let y = startYear; y <= endYear; y++) {
+                const opt = document.createElement('option');
+                opt.value = String(y);
+                opt.textContent = toArabicDigits(String(y));
+                yearSel.appendChild(opt);
+            }
+
+            daySel.value = String(selectedDay);
+            monthSel.value = String(selectedMonth);
+            yearSel.value = String(selectedYear);
+        }
+
+        function syncHijriStateForScope(scopeKey, year, month, day, syncWeekday = true) {
+            const cfg = HIJRI_SCOPES[scopeKey];
+            if (!cfg) return;
+
+            const daySel = document.getElementById(cfg.daySelId);
+            const monthSel = document.getElementById(cfg.monthSelId);
+            const yearSel = document.getElementById(cfg.yearSelId);
+            const displayEl = document.getElementById(cfg.displayId);
+
+            if (daySel) daySel.value = String(day);
+            if (monthSel) monthSel.value = String(month);
+            if (yearSel) yearSel.value = String(year);
+
+            const formatted = formatHijriDateString(day, month, year);
+            if (displayEl) displayEl.value = formatted;
+
+            if (cfg.printId) {
+                const printEl = document.getElementById(cfg.printId);
+                if (printEl) printEl.textContent = formatted;
+            }
+
+            if (syncWeekday) {
+                const gDate = hijriToGregorianDate(year, month, day);
+                const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+                if (!isNaN(gDate.getTime())) {
+                    const dayName = days[gDate.getDay()];
+                    document.querySelectorAll('.shared-day-select').forEach(sel => {
+                        sel.value = dayName;
+                    });
+                }
+            }
+        }
+
+        function initAllHijriScopes(todayH) {
+            Object.keys(HIJRI_SCOPES).forEach(scopeKey => {
+                populateHijriWheelsForScope(scopeKey, todayH.year, todayH.month, todayH.day);
+                syncHijriStateForScope(scopeKey, todayH.year, todayH.month, todayH.day, true);
+            });
+        }
+
+        function initSharedDaySelects() {
+            document.querySelectorAll('.shared-day-select').forEach(sel => {
+                sel.addEventListener('change', function() {
+                    const val = this.value;
+                    document.querySelectorAll('.shared-day-select').forEach(other => {
+                        if (other !== this) other.value = val;
+                    });
+                });
+            });
+        }
+
+        window.onHijriWheelChange = function(scopeKey = 'doc') {
+            const cfg = HIJRI_SCOPES[scopeKey];
+            if (!cfg) return;
+            const y = parseInt(document.getElementById(cfg.yearSelId).value, 10);
+            const m = parseInt(document.getElementById(cfg.monthSelId).value, 10);
+            const d = parseInt(document.getElementById(cfg.daySelId).value, 10);
+            syncHijriStateForScope(scopeKey, y, m, d, true);
+        };
+
+        window.setTodayHijri = function(scopeKey = 'doc') {
+            const todayParts = gregorianToHijriParts(new Date());
+            syncHijriStateForScope(scopeKey, todayParts.year, todayParts.month, todayParts.day, true);
+        };
+
+        window.toggleHijriPopover = function(event, scopeKey = 'doc') {
+            if (event) event.stopPropagation();
+            const cfg = HIJRI_SCOPES[scopeKey];
+            if (!cfg) return;
+            const pop = document.getElementById(cfg.popoverId);
+            if (!pop) return;
+            const willOpen = !pop.classList.contains('open');
+            window.closeHijriPopover();
+            if (willOpen) pop.classList.add('open');
+        };
+
+        window.closeHijriPopover = function() {
+            Object.values(HIJRI_SCOPES).forEach(cfg => {
+                const pop = document.getElementById(cfg.popoverId);
+                if (pop) pop.classList.remove('open');
+            });
+        };
+
+        document.addEventListener('click', function(event) {
+            const clickedInsideAny = Object.values(HIJRI_SCOPES).some(cfg => {
+                const pop = document.getElementById(cfg.popoverId);
+                const disp = document.getElementById(cfg.displayId);
+                return (pop && pop.contains(event.target)) || (disp && disp.contains(event.target));
+            });
+            if (!clickedInsideAny) window.closeHijriPopover();
+        });
+
+        function formatArabicTime(timeStr) {
+            if (!timeStr) return '';
+            const [hStr, mStr] = timeStr.split(':');
+            let hour = parseInt(hStr, 10);
+            const minute = mStr || '00';
+            const period = hour >= 12 ? 'م' : 'ص';
+            hour = hour % 12;
+            if (hour === 0) hour = 12;
+            return `${String(hour).padStart(2, '0')}:${minute} ${period}`;
+        }
+
+        function syncPrintFields() {
+            setForcedPrintOrientation('portrait');
+            document.documentElement.classList.add('printing-doc');
+            document.body.classList.add('printing-doc');
+
+            const dayVal = document.getElementById('daySelect').value;
+            const hijriVal = document.getElementById('hijriDateDisplay').value.trim();
+
+            document.getElementById('printDayText').textContent = dayVal;
+            document.getElementById('printDateHijriText').textContent = hijriVal;
+
+            const locationCards = Array.from(document.querySelectorAll('.location-card'));
+
+            locationCards.forEach((card, index) => {
+                const locInput = card.querySelector('.loc-name-input');
+                const locUnderlined = card.querySelector('.loc-name-underlined');
+                if (locInput && locUnderlined) {
+                    locUnderlined.textContent = locInput.value.trim() || `الموقع ${toArabicDigits(index + 1)}`;
+                }
+
+                const noteGroup = card.querySelector('.notes-group');
+                const noteInput = card.querySelector('.note-input');
+                const notePrint = card.querySelector('.note-print');
+                if (noteInput && noteGroup) {
+                    const val = noteInput.value.trim();
+                    if (!val) {
+                        noteGroup.classList.add('empty-note');
+                        if (notePrint) notePrint.textContent = '';
+                    } else {
+                        noteGroup.classList.remove('empty-note');
+                        if (notePrint) {
+                            notePrint.innerHTML = '';
+                            const prefixSpan = document.createElement('span');
+                            prefixSpan.className = 'note-prefix';
+                            prefixSpan.textContent = 'ملاحظة: ';
+                            notePrint.appendChild(prefixSpan);
+                            notePrint.appendChild(document.createTextNode(val));
+                        }
+                    }
+                }
+
+                card.querySelectorAll('.photo-box').forEach(box => {
+                    const img = box.querySelector('.preview-img');
+                    const rawSrc = img ? img.getAttribute('src') : '';
+                    const hasImg = Boolean(img && rawSrc && rawSrc.trim() !== '');
+                    box.classList.toggle('empty-photo', !hasImg);
+                });
+            });
+
+            let hasAnyGeneralNote = false;
+            document.querySelectorAll('.general-note-card').forEach(card => {
+                const noteInput = card.querySelector('.general-note-input');
+                const notePrint = card.querySelector('.general-note-print');
+                if (noteInput) {
+                    const val = noteInput.value.trim();
+                    if (!val) {
+                        card.classList.add('empty-note');
+                        if (notePrint) notePrint.textContent = '';
+                    } else {
+                        hasAnyGeneralNote = true;
+                        card.classList.remove('empty-note');
+                        if (notePrint) {
+                            notePrint.innerHTML = '';
+                            const prefixSpan = document.createElement('span');
+                            prefixSpan.className = 'note-prefix';
+                            prefixSpan.textContent = 'ملاحظة: ';
+                            notePrint.appendChild(prefixSpan);
+                            notePrint.appendChild(document.createTextNode(val));
+                        }
+                    }
+                }
+            });
+
+            const genContainer = document.getElementById('generalNotesContainer');
+            if (genContainer) {
+                genContainer.classList.toggle('all-empty', !hasAnyGeneralNote);
+            }
+        }
+
+        function cleanupPrintClasses() {
+            document.documentElement.classList.remove('printing-doc', 'printing-official-match');
+            document.body.classList.remove('printing-doc', 'printing-official-match');
+            document.querySelectorAll('.empty-note, .empty-photo, .all-empty').forEach(el => {
+                el.classList.remove('empty-note', 'empty-photo', 'all-empty');
+            });
+            const officialMatchView = document.getElementById('view-official-match');
+            if (officialMatchView && officialMatchView.classList.contains('active')) {
+                setForcedPrintOrientation('landscape');
+            } else {
+                setForcedPrintOrientation('portrait');
+            }
+        }
+
+        function renderLocationPhotoSlots(locId) {
+            const card = document.getElementById(locId);
+            if (!card) return;
+
+            const activeSlots = parseInt(card.dataset.activeSlots || '1', 10);
+            const boxes = Array.from(card.querySelectorAll('.photo-box'));
+
+            boxes.forEach((box, idx) => {
+                box.style.display = idx < activeSlots ? 'block' : 'none';
+            });
+
+            const addSlotBtn = card.querySelector('.btn-add-photo-slot');
+            const removeSlotBtn = card.querySelector('.btn-remove-photo-slot');
+            const countLabel = card.querySelector('.loc-slot-count-text');
+
+            if (countLabel) countLabel.textContent = `عدد الصور: ${toArabicDigits(activeSlots)} / ٤`;
+            if (addSlotBtn) addSlotBtn.disabled = activeSlots >= PHOTOS_PER_LOCATION;
+            if (removeSlotBtn) removeSlotBtn.disabled = activeSlots <= 1;
+        }
+
+        window.changeLocationPhotoSlots = function(locId, delta) {
+            const card = document.getElementById(locId);
+            if (!card) return;
+
+            let current = parseInt(card.dataset.activeSlots || '1', 10);
+            const next = current + delta;
+            if (next < 1 || next > PHOTOS_PER_LOCATION) return;
+
+            if (delta < 0) {
+                const imgId = `${locId}_img_${current}`;
+                const inputId = `${locId}_file_${current}`;
+                const labelId = `${locId}_lbl_${current}`;
+                window.clearImage(imgId, inputId, labelId);
+            }
+
+            card.dataset.activeSlots = String(next);
+            renderLocationPhotoSlots(locId);
+        };
+
+        function redistributeLocationsAcrossPages() {
+            const p1 = document.getElementById('locationsContainerPage1');
+            const p2 = document.getElementById('locationsContainerPage2');
+            const pageTwoWrapper = document.getElementById('docPageTwo');
+            const pageTwoBanner = document.getElementById('docPageTwoBanner');
+            const genNotesContainer = document.getElementById('generalNotesContainer');
+            if (!p1 || !p2) return;
+
+            const allCards = Array.from(document.querySelectorAll('.location-card'));
+
+            allCards.forEach((card, index) => {
+                const targetParent = index < LOCATIONS_PER_PAGE ? p1 : p2;
+                if (card.parentElement !== targetParent) {
+                    targetParent.appendChild(card);
+                }
+
+                const title = card.querySelector('.loc-title');
+                if (title) title.textContent = `الموقع ${toArabicDigits(index + 1)}`;
+
+                const pageBadge = card.querySelector('.loc-page-badge');
+                if (pageBadge) pageBadge.textContent = index < LOCATIONS_PER_PAGE ? 'الصفحة ١' : 'الصفحة ٢';
+            });
+
+            const hasPageTwo = allCards.length > LOCATIONS_PER_PAGE;
+            if (pageTwoWrapper) pageTwoWrapper.classList.toggle('empty-second-page', !hasPageTwo);
+            if (pageTwoBanner) pageTwoBanner.classList.toggle('visible-on-screen', hasPageTwo);
+
+            if (genNotesContainer) {
+                const pageOneWrapper = document.getElementById('docPageOne');
+                if (hasPageTwo && pageTwoWrapper) {
+                    pageTwoWrapper.appendChild(genNotesContainer);
+                } else if (pageOneWrapper) {
+                    pageOneWrapper.appendChild(genNotesContainer);
+                }
+            }
+
+            const addLocBtn = document.getElementById('addLocationBtn');
+            if (addLocBtn) {
+                const remaining = MAX_DOC_LOCATIONS - allCards.length;
+                if (remaining <= 0) {
+                    addLocBtn.disabled = true;
+                    addLocBtn.textContent = 'اكتمل الحد الأقصى (١٢ موقعاً)';
+                } else {
+                    addLocBtn.disabled = false;
+                    addLocBtn.textContent = `+ إضافة موقع (متبقي ${toArabicDigits(remaining)})`;
+                }
+            }
+        }
+
+        window.addLocation = function(defaultName = '') {
+            const currentLocations = document.querySelectorAll('.location-card').length;
+            if (currentLocations >= MAX_DOC_LOCATIONS) {
+                alert(`الحد الأقصى هو ${toArabicDigits(MAX_DOC_LOCATIONS)} موقعاً (٦ في الصفحة الأولى و٦ في الصفحة الثانية).`);
+                return;
+            }
+
+            locationCount++;
+            const targetContainer = currentLocations < LOCATIONS_PER_PAGE
+                ? document.getElementById('locationsContainerPage1')
+                : document.getElementById('locationsContainerPage2');
+            const locId = `loc_${locationCount}`;
+
+            const card = document.createElement('div');
+            card.className = 'location-card';
+            card.id = locId;
+            card.dataset.activeSlots = '1';
+
+            let photosHtml = '';
+            for (let i = 1; i <= PHOTOS_PER_LOCATION; i++) {
+                const imgId = `${locId}_img_${i}`;
+                const inputId = `${locId}_file_${i}`;
+                const labelId = `${locId}_lbl_${i}`;
+
+                photosHtml += `
+                    <div class="photo-box" style="${i === 1 ? 'display:block;' : 'display:none;'}">
+                        <div class="photo-box-header">
+                            <span>صورة ${toArabicDigits(i)}</span>
+                            <button type="button" class="btn-clear-img" onclick="clearImage('${imgId}', '${inputId}', '${labelId}')">تفريغ</button>
+                        </div>
+                        <label class="upload-label" id="${labelId}" for="${inputId}" aria-label="إضافة صورة ${i}">
+                            <span class="upload-plus-sign">+</span>
+                        </label>
+                        <input type="file" id="${inputId}" accept="image/*" style="display:none" onchange="previewFile(this, '${imgId}', '${labelId}')">
+                        <img id="${imgId}" class="preview-img" alt="صورة ${i}">
+                    </div>
+                `;
+            }
+
+            card.innerHTML = `
+                <div class="loc-header">
+                    <div class="loc-title-wrap">
+                        <span class="loc-title">الموقع ${toArabicDigits(currentLocations + 1)}</span>
+                        <span class="loc-page-badge">${currentLocations < LOCATIONS_PER_PAGE ? 'الصفحة ١' : 'الصفحة ٢'}</span>
+                        <div class="loc-photo-controls">
+                            <span class="loc-photo-controls-label loc-slot-count-text">عدد الصور: ١ / ٤</span>
+                            <button type="button" class="btn-photo-slot btn-add-photo-slot" onclick="changeLocationPhotoSlots('${locId}', 1)" title="إضافة خانة صورة (الحد الأقصى ٤)">+</button>
+                            <button type="button" class="btn-photo-slot btn-remove-photo-slot" onclick="changeLocationPhotoSlots('${locId}', -1)" title="إنقاص خانة صورة" disabled>-</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-delete" onclick="removeLocation('${locId}')">حذف الموقع</button>
+                </div>
+
+                <div class="loc-name-bar">
+                    <label>اسم الموقع</label>
+                    <input type="text" class="loc-name-input screen-only-field" placeholder="اكتب اسم الموقع (مثال: منتزه الديدحان)">
+                </div>
+
+                <div class="loc-print-inline-row">
+                    <div class="loc-print-label-col">
+                        <span class="loc-name-underlined"></span>
+                    </div>
+                    <div class="photos-grid-4" id="${locId}_photos">
+                        ${photosHtml}
+                    </div>
+                </div>
+
+                <div class="form-group notes-group" id="${locId}_noteGroup">
+                    <label>ملاحظة الموقع (اختياري)</label>
+                    <input type="text" class="note-input screen-only-field" placeholder="أضف ملاحظة حول الموقع إن وجدت...">
+                    <div class="note-print print-only-field"></div>
+                </div>
+            `;
+
+            const nameInput = card.querySelector('.loc-name-input');
+            if (nameInput && defaultName) nameInput.value = defaultName;
+
+            targetContainer.appendChild(card);
+            renderLocationPhotoSlots(locId);
+            redistributeLocationsAcrossPages();
+        };
+
+        window.removeLocation = function(locId) {
+            const el = document.getElementById(locId);
+            if (el) {
+                el.remove();
+                redistributeLocationsAcrossPages();
+            }
+        };
+
+        function updateGeneralNoteButtonVisibility() {
+            const existingNotes = document.querySelectorAll('.general-note-card').length;
+            const addBtn = document.getElementById('addGeneralNoteBtn');
+            const grid = document.getElementById('actionButtonsGrid');
+
+            if (existingNotes >= 1) {
+                if (addBtn) addBtn.classList.add('hidden-once');
+                if (grid) grid.classList.add('single-col');
+            } else {
+                if (addBtn) addBtn.classList.remove('hidden-once');
+                if (grid) grid.classList.remove('single-col');
+            }
+        }
+
+        window.addGeneralNote = function() {
+            if (document.querySelectorAll('.general-note-card').length >= 1) {
+                updateGeneralNoteButtonVisibility();
+                return;
+            }
+
+            const container = document.getElementById('generalNotesContainer');
+            const noteId = 'gen_note_single';
+
+            const card = document.createElement('div');
+            card.className = 'general-note-card';
+            card.id = noteId;
+
+            card.innerHTML = `
+                <div class="general-note-header">
+                    <span class="general-note-title">ملاحظة</span>
+                    <button type="button" class="btn-delete" onclick="removeGeneralNote('${noteId}')">حذف</button>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="general-note-input screen-only-field" placeholder="اكتب الملاحظة هنا...">
+                    <div class="general-note-print print-only-field"></div>
+                </div>
+            `;
+
+            container.appendChild(card);
+            redistributeLocationsAcrossPages();
+            updateGeneralNoteButtonVisibility();
+        };
+
+        window.removeGeneralNote = function(noteId) {
+            const el = document.getElementById(noteId);
+            if (el) {
+                el.remove();
+                updateGeneralNoteButtonVisibility();
+            }
+        };
+
+        window.previewFile = function(input, imgId, labelId) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            compressImageFile(file, 1000, 0.78, function(compressedUrl) {
+                const img = document.getElementById(imgId);
+                const lbl = document.getElementById(labelId);
+                if (img) {
+                    img.src = compressedUrl;
+                    img.style.display = 'block';
+                }
+                if (lbl) lbl.style.display = 'none';
+            });
+        };
+
+        window.clearImage = function(imgId, inputId, labelId) {
+            const img = document.getElementById(imgId);
+            if (img) {
+                img.removeAttribute('src');
+                img.style.display = 'none';
+            }
+            const inp = document.getElementById(inputId);
+            if (inp) inp.value = '';
+            const lbl = document.getElementById(labelId);
+            if (lbl) lbl.style.display = 'flex';
+        };
+
+        window.prepareAndPrint = function() {
+            window.closeHijriPopover();
+            redistributeLocationsAcrossPages();
+            syncPrintFields();
+            window.print();
+        };
+
+        window.addEventListener('beforeprint', function() {
+            const docView = document.getElementById('view-documentation');
+            if (docView && docView.classList.contains('active')) {
+                setForcedPrintOrientation('portrait');
+                redistributeLocationsAcrossPages();
+                syncPrintFields();
+            }
+            const officialMatchView = document.getElementById('view-official-match');
+            if (officialMatchView && officialMatchView.classList.contains('active')) {
+                setForcedPrintOrientation('landscape');
+                document.documentElement.classList.add('printing-official-match');
+                document.body.classList.add('printing-official-match');
+                buildOfficialMatchPrintDeck();
+            }
+        });
+
+        window.addEventListener('afterprint', cleanupPrintClasses);
+
+        (function initApp() {
+            setForcedPrintOrientation('portrait');
+            initOfficialMatchLogos();
+            const todayH = gregorianToHijriParts(new Date());
+            initAllHijriScopes(todayH);
+            initSharedDaySelects();
+            window.addLocation('منتزه الديدحان');
+            updateGeneralNoteButtonVisibility();
+            window.addOfficialMatchSlide();
+        })();
+    </script>
+</body>
+</html>
