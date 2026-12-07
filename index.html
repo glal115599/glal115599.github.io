@@ -1722,7 +1722,7 @@
         }
 
         /* =========================================================
-           نظام الطباعة المحصّن (خلفية سوداء كاملة لجميع الأقسام وPDF)
+           نظام الطباعة النظيف: لا يظهر أي عنصر إدخال أو تحكم نهائياً
            ========================================================= */
         @media print {
             @page {
@@ -1742,16 +1742,24 @@
                 height: auto !important;
                 overflow: visible !important;
                 zoom: 100% !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-                -webkit-text-size-adjust: 100% !important;
-                text-size-adjust: 100% !important;
             }
 
+            /* إخفاء صارم لكل خانات الإدخال والأزرار والشاشات غير المطبوعة */
             header.main-header,
             .no-print,
             .no-print-actions,
-            .landscape-print-notice {
+            .landscape-print-notice,
+            .screen-only-field,
+            .hijri-popover,
+            .upload-label,
+            input,
+            select,
+            textarea,
+            button,
+            #form-wrap,
+            #power-form-wrap,
+            #comp-form-wrap,
+            #officialMatchFormWrap {
                 display: none !important;
             }
 
@@ -1762,13 +1770,11 @@
                 max-width: 100% !important;
                 display: block !important;
                 background: #050505 !important;
-                background-color: #050505 !important;
             }
 
             .view {
                 display: none !important;
                 background: #050505 !important;
-                background-color: #050505 !important;
             }
 
             .view.active {
@@ -1777,21 +1783,15 @@
                 max-width: 100% !important;
                 margin: 0 auto !important;
                 background: #050505 !important;
-                background-color: #050505 !important;
             }
 
-            /* ---------------------------------------------------------
-               أولاً: طباعة توثيق المباراة (A4 Landscape متناسقة 100%)
-               --------------------------------------------------------- */
+            /* طباعة توثيق المباراة بالعرض A4 Landscape */
             html.printing-official-match,
             body.printing-official-match {
                 width: 297mm !important;
                 min-width: 297mm !important;
                 max-width: 297mm !important;
-                margin: 0 !important;
-                padding: 0 !important;
                 background: #050505 !important;
-                background-color: #050505 !important;
             }
 
             body.printing-official-match .container,
@@ -1804,11 +1804,6 @@
                 margin: 0 !important;
                 padding: 0 !important;
                 background: #050505 !important;
-                background-color: #050505 !important;
-            }
-
-            body.printing-official-match #officialMatchFormWrap {
-                display: none !important;
             }
 
             .om-slide {
@@ -1821,7 +1816,6 @@
                 background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important;
                 position: relative !important;
                 overflow: hidden !important;
-                box-sizing: border-box !important;
                 page-break-after: always !important;
                 break-after: page !important;
                 page-break-inside: avoid !important;
@@ -1830,7 +1824,6 @@
                 flex-direction: column !important;
                 justify-content: space-between !important;
                 padding: 11mm 15mm !important;
-                margin: 0 !important;
             }
 
             .om-slide:last-child {
@@ -2077,19 +2070,10 @@
                 white-space: nowrap !important;
             }
 
-            /* ---------------------------------------------------------
-               ثانياً: إخفاء نماذج الإدخال في الأقسام الأخرى وإظهار الطباعة
-               --------------------------------------------------------- */
-            #form-wrap,
-            #power-form-wrap,
-            #comp-form-wrap {
-                display: none !important;
-            }
-
+            /* ترويسات وبانر التقارير المطبوعة */
             .doc-header,
             .header-section {
                 background: #050505 !important;
-                background-color: #050505 !important;
                 border: none !important;
                 border-radius: 0 !important;
                 padding: 2mm 4mm 3mm 4mm !important;
@@ -2123,7 +2107,6 @@
                 display: inline-block !important;
                 border: none !important;
                 background: transparent !important;
-                border-radius: 0 !important;
                 padding: 1mm 6mm !important;
                 font-size: 11.5pt !important;
                 color: #ffffff !important;
@@ -2132,9 +2115,7 @@
 
             .global-date-banner {
                 background: #050505 !important;
-                background-color: #050505 !important;
                 border: none !important;
-                border-radius: 0 !important;
                 padding: 1.5mm 4mm !important;
                 margin-bottom: 3mm !important;
                 display: flex !important;
@@ -2149,7 +2130,6 @@
 
             .print-note-box {
                 background: #0f172a !important;
-                background-color: #0f172a !important;
                 border: 1px solid rgba(251, 191, 36, 0.45) !important;
                 border-right: 4px solid #fbbf24 !important;
                 border-radius: 6px !important;
@@ -2173,19 +2153,14 @@
                 line-height: 1.35 !important;
             }
 
-            /* ---------------------------------------------------------
-               1. طباعة سجل المباريات
-               --------------------------------------------------------- */
+            /* 1. طباعة سجل المباريات */
             #view-matches.active #display-wrap {
                 display: block !important;
                 width: 100% !important;
                 max-width: 100% !important;
                 background: #050505 !important;
-                background-color: #050505 !important;
                 border: none !important;
-                border-radius: 0 !important;
                 padding: 0 !important;
-                margin: 0 auto !important;
             }
 
             #view-matches.active #cards-area {
@@ -2193,19 +2168,13 @@
                 flex-direction: column !important;
                 gap: 3mm !important;
                 width: 100% !important;
-                background: #050505 !important;
             }
 
             #view-matches.active .match-card {
                 display: flex !important;
                 flex-direction: column !important;
                 width: 100% !important;
-                max-width: 100% !important;
-                box-sizing: border-box !important;
-                overflow: hidden !important;
-                margin-bottom: 0 !important;
                 background: #101622 !important;
-                background-color: #101622 !important;
                 border: 1.5px solid #64748b !important;
                 border-right: 5px solid #fbbf24 !important;
                 border-radius: 8px !important;
@@ -2221,35 +2190,23 @@
                 font-size: 11.5pt !important;
                 margin: 0 0 2mm 0 !important;
                 gap: 4mm !important;
-                line-height: 1.25 !important;
             }
 
             #view-matches.active .team-name {
                 white-space: normal !important;
                 overflow: visible !important;
-                text-overflow: clip !important;
             }
 
             #view-matches.active .meta-grid {
                 display: grid !important;
                 grid-template-columns: 1.05fr 1.15fr 0.78fr 1.32fr !important;
                 width: 100% !important;
-                max-width: 100% !important;
-                box-sizing: border-box !important;
-                overflow: hidden !important;
                 padding: 2mm 2.5mm !important;
                 margin-top: 1.5mm !important;
                 gap: 1.5mm !important;
                 border-radius: 5px !important;
                 background: #090d16 !important;
-                background-color: #090d16 !important;
                 border: 1px solid #475569 !important;
-            }
-
-            #view-matches.active .meta-item {
-                min-width: 0 !important;
-                padding: 0 1mm !important;
-                overflow: hidden !important;
             }
 
             #view-matches.active .meta-label {
@@ -2267,23 +2224,17 @@
             #view-matches.active .meta-item.meta-time .meta-value {
                 font-size: 8pt !important;
                 white-space: nowrap !important;
-                letter-spacing: -0.2px !important;
             }
 
-            /* ---------------------------------------------------------
-               2. طباعة النشاط اليومي والتكميل
-               --------------------------------------------------------- */
+            /* 2. طباعة النشاط اليومي والتكميل */
             #view-dailypower.active #power-display-wrap,
             #view-completion.active #comp-display-wrap {
                 display: block !important;
                 width: 100% !important;
                 max-width: 100% !important;
                 background: #050505 !important;
-                background-color: #050505 !important;
                 border: none !important;
-                border-radius: 0 !important;
                 padding: 0 !important;
-                margin: 0 auto !important;
             }
 
             #view-dailypower.active .print-footer,
@@ -2314,7 +2265,6 @@
             #view-completion.active .strength-card-primary,
             #view-completion.active .strength-card-actual {
                 background: #101622 !important;
-                background-color: #101622 !important;
                 border: 1px solid rgba(251, 191, 36, 0.5) !important;
                 padding: 2.5mm 4mm !important;
                 border-radius: 7px !important;
@@ -2339,7 +2289,6 @@
                 margin-top: 2mm !important;
                 border-collapse: collapse !important;
                 background: #0a0c12 !important;
-                background-color: #0a0c12 !important;
             }
 
             #view-completion.active .print-table col.col-label { width: 25% !important; }
@@ -2381,25 +2330,15 @@
                 page-break-inside: avoid !important;
             }
 
-            /* ---------------------------------------------------------
-               3. طباعة قسم التوثيق العام
-               --------------------------------------------------------- */
+            /* 3. طباعة قسم التوثيق العام */
             #view-documentation.active .doc-slots-hint,
             #view-documentation.active .doc-page-divider-banner,
             #view-documentation.active .loc-header,
             #view-documentation.active .loc-name-bar,
             #view-documentation.active .loc-page-badge,
-            #view-documentation.active .btn-delete,
-            #view-documentation.active .btn-clear-img,
-            #view-documentation.active .btn-add-loc,
-            #view-documentation.active .btn-add-note,
-            #view-documentation.active .action-buttons-grid,
-            #view-documentation.active .btn-doc-print,
             #view-documentation.active .photo-box-header,
-            #view-documentation.active .screen-only-field,
-            #view-documentation.active .upload-label,
-            #view-documentation.active .hijri-popover,
-            #view-documentation.active .general-note-header {
+            #view-documentation.active .general-note-header,
+            #view-documentation.active .action-buttons-grid {
                 display: none !important;
             }
 
@@ -2410,10 +2349,8 @@
                 justify-content: flex-start !important;
                 width: 100% !important;
                 min-height: 274mm !important;
-                box-sizing: border-box !important;
                 margin: 0 auto !important;
                 background: #050505 !important;
-                background-color: #050505 !important;
             }
 
             #view-documentation.active .doc-page-two {
@@ -2428,7 +2365,6 @@
 
             #view-documentation.active .doc-meta-card {
                 background: #050505 !important;
-                background-color: #050505 !important;
                 border: none !important;
                 border-radius: 0 !important;
                 padding: 1mm 4mm 2mm 4mm !important;
@@ -2488,12 +2424,10 @@
                 gap: 2.5mm !important;
                 margin-bottom: 0 !important;
                 width: 100% !important;
-                background: #050505 !important;
             }
 
             #view-documentation.active .location-card {
                 background: #101622 !important;
-                background-color: #101622 !important;
                 border: 1.5px solid rgba(251, 191, 36, 0.55) !important;
                 border-right: 5px solid #fbbf24 !important;
                 border-radius: 9px !important;
@@ -2545,7 +2479,6 @@
                 padding: 1mm !important;
                 border-radius: 6px !important;
                 background: #080a0e !important;
-                background-color: #080a0e !important;
                 display: flex !important;
                 align-items: center !important;
                 justify-content: center !important;
@@ -2579,7 +2512,6 @@
                 line-height: 1.3 !important;
                 text-align: right !important;
                 background: #0f172a !important;
-                background-color: #0f172a !important;
                 border: 1px solid rgba(251, 191, 36, 0.4) !important;
                 border-right: 3px solid #fbbf24 !important;
                 border-radius: 5px !important;
@@ -2596,12 +2528,10 @@
                 gap: 2.5mm !important;
                 margin-top: 3mm !important;
                 width: 100% !important;
-                background: #050505 !important;
             }
 
             #view-documentation.active .general-note-card {
                 background: #101622 !important;
-                background-color: #101622 !important;
                 border: 1.5px solid rgba(251, 191, 36, 0.5) !important;
                 border-right: 5px solid #fbbf24 !important;
                 border-radius: 8px !important;
@@ -2633,10 +2563,8 @@
                 break-before: page !important;
                 page-break-before: always !important;
                 padding: 4mm 2mm !important;
-                box-sizing: border-box !important;
                 margin: 0 auto !important;
                 background: #050505 !important;
-                background-color: #050505 !important;
             }
 
             #view-documentation.active .closing-center-box {
@@ -2645,7 +2573,6 @@
                 margin: auto 0 !important;
                 padding: 8mm !important;
                 width: 100% !important;
-                background: #050505 !important;
             }
 
             #view-documentation.active .footer-main {
@@ -2897,7 +2824,7 @@
             <div class="doc-closing-page" id="docClosingPage">
                 <div></div>
                 <div class="closing-center-box">
-                    <div class="footer-main" style="color: #ffffff;">ﯙٱللـّٰـہ ﯙلـيـے ٱلتـﯙفـيـق</div>
+                    <div class="footer-main" style="color: #ffffff;">والله ولي التوفيق</div>
                 </div>
                 <div class="footer-bottom">
                     <div class="footer-right">قوة المهمات والواجبات الخاصة</div>
@@ -3171,7 +3098,7 @@
                         <div class="section-frame-badge">التكميل اليومي</div>
                         <div class="support-inline-box">
                             <label for="comp-support">الدعم</label>
-                            <input type="number" id="comp-support" value="0" min="0" oninput="calculateActualStrength()">
+                            <input type="number" id="comp-support" value="0" min="0" oninput="calculateActualStrength(); saveDraftState();">
                         </div>
                     </div>
                 </div>
@@ -3224,7 +3151,7 @@
 
                 <div class="form-group" style="margin-bottom: 20px;">
                     <label style="color: var(--gold-accent); font-size: 1.1rem;">القوة الأساسية (الملاك)</label>
-                    <input type="number" id="comp-total" value="100" min="0" oninput="calculateActualStrength()" style="font-weight: 800; font-size: 1.25rem;">
+                    <input type="number" id="comp-total" value="100" min="0" oninput="calculateActualStrength(); saveDraftState();" style="font-weight: 800; font-size: 1.25rem;">
                 </div>
 
                 <div id="comp-categories-container">
@@ -3376,25 +3303,9 @@
             const styleEl = document.getElementById('dynamic-print-orientation');
             if (!styleEl) return;
 
-            if (mode === 'landscape') {
-                styleEl.textContent = `
-                    @media print {
-                        @page {
-                            size: A4 landscape !important;
-                            margin: 0 !important;
-                        }
-                    }
-                `;
-            } else {
-                styleEl.textContent = `
-                    @media print {
-                        @page {
-                            size: A4 portrait !important;
-                            margin: 8mm !important;
-                        }
-                    }
-                `;
-            }
+            styleEl.textContent = mode === 'landscape'
+                ? '@media print { @page { size: A4 landscape !important; margin: 0 !important; } }'
+                : '@media print { @page { size: A4 portrait !important; margin: 8mm !important; } }';
         }
 
         /* =========================================================
@@ -3425,8 +3336,7 @@
                     ctx.drawImage(img, 0, 0, width, height);
 
                     const outputType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-                    const compressedDataUrl = canvas.toDataURL(outputType, quality);
-                    callback(compressedDataUrl);
+                    callback(canvas.toDataURL(outputType, quality));
                 };
                 img.onerror = function() {
                     callback(event.target.result);
@@ -3437,6 +3347,7 @@
         }
 
         const OFFICIAL_MATCH_LOGO1_KEY = 'aljawf_official_match_logo1_v1';
+        const DRAFT_STATE_KEY = 'aljawf_field_draft_v1';
 
         function escapeHtml(text) {
             return String(text)
@@ -3446,6 +3357,112 @@
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
         }
+
+        window.saveDraftState = function() {
+            try {
+                const categories = ['absent', 'leaves', 'sick', 'duties', 'detention', 'courses', 'application', 'transfer'];
+                const compCounts = {};
+                const compNames = {};
+                categories.forEach(cat => {
+                    compCounts[cat] = parseInt(document.getElementById(`count-${cat}`)?.value, 10) || 0;
+                    compNames[cat] = Array.from(document.querySelectorAll(`.name-field-${cat}`)).map(i => i.value);
+                });
+
+                const draft = {
+                    day: document.getElementById('daySelect')?.value || '',
+                    compTotal: document.getElementById('comp-total')?.value ?? '100',
+                    compSupport: document.getElementById('comp-support')?.value ?? '0',
+                    compNote: document.getElementById('comp-note-input')?.value || '',
+                    compCounts,
+                    compNames,
+                    powerViolators: document.getElementById('power-violators')?.value ?? '0',
+                    powerTraffic: document.getElementById('power-traffic')?.value ?? '0',
+                    powerPublic: document.getElementById('power-public')?.value ?? '0',
+                    powerWanted: document.getElementById('power-wanted')?.value || '',
+                    powerDrugs: document.getElementById('power-drugs')?.value || '',
+                    powerVehicle: document.getElementById('power-vehicle')?.value || '',
+                    powerCustomName: document.getElementById('power-custom-name')?.value || '',
+                    powerCustomCount: document.getElementById('power-custom-count')?.value || '',
+                    powerNote: document.getElementById('power-note-input')?.value || '',
+                    matchesNote: document.getElementById('matches-note-input')?.value || '',
+                    omTeam1: document.getElementById('om-team1')?.value || '',
+                    omTeam2: document.getElementById('om-team2')?.value || '',
+                    omStadium: document.getElementById('om-stadium')?.value || ''
+                };
+                localStorage.setItem(DRAFT_STATE_KEY, JSON.stringify(draft));
+            } catch (e) {}
+        };
+
+        function restoreDraftState() {
+            try {
+                const raw = localStorage.getItem(DRAFT_STATE_KEY);
+                if (!raw) return;
+                const d = JSON.parse(raw);
+                if (!d || typeof d !== 'object') return;
+
+                if (d.day) {
+                    document.querySelectorAll('.shared-day-select').forEach(sel => { sel.value = d.day; });
+                }
+                if (d.compTotal !== undefined) document.getElementById('comp-total').value = d.compTotal;
+                if (d.compSupport !== undefined) document.getElementById('comp-support').value = d.compSupport;
+
+                if (d.compCounts) {
+                    Object.keys(d.compCounts).forEach(cat => {
+                        const cntEl = document.getElementById(`count-${cat}`);
+                        if (cntEl) {
+                            cntEl.value = d.compCounts[cat];
+                            updateNameInputs(cat);
+                            const savedNames = (d.compNames && d.compNames[cat]) || [];
+                            document.querySelectorAll(`.name-field-${cat}`).forEach((inp, idx) => {
+                                if (savedNames[idx] !== undefined) inp.value = savedNames[idx];
+                            });
+                        }
+                    });
+                }
+                calculateActualStrength();
+
+                if (d.compNote) {
+                    document.getElementById('comp-note-input').value = d.compNote;
+                    document.getElementById('comp-note-box').style.display = 'block';
+                    document.getElementById('comp-note-btn').style.display = 'none';
+                }
+
+                if (d.powerViolators !== undefined) document.getElementById('power-violators').value = d.powerViolators;
+                if (d.powerTraffic !== undefined) document.getElementById('power-traffic').value = d.powerTraffic;
+                if (d.powerPublic !== undefined) document.getElementById('power-public').value = d.powerPublic;
+                if (d.powerWanted !== undefined) document.getElementById('power-wanted').value = d.powerWanted;
+                if (d.powerDrugs !== undefined) document.getElementById('power-drugs').value = d.powerDrugs;
+                if (d.powerVehicle !== undefined) document.getElementById('power-vehicle').value = d.powerVehicle;
+                if (d.powerCustomName !== undefined) document.getElementById('power-custom-name').value = d.powerCustomName;
+                if (d.powerCustomCount !== undefined) document.getElementById('power-custom-count').value = d.powerCustomCount;
+                if (d.powerNote) {
+                    document.getElementById('power-note-input').value = d.powerNote;
+                    document.getElementById('power-note-box').style.display = 'block';
+                    document.getElementById('power-note-btn').style.display = 'none';
+                }
+
+                if (d.matchesNote) {
+                    document.getElementById('matches-note-input').value = d.matchesNote;
+                    document.getElementById('matches-note-box').style.display = 'block';
+                    document.getElementById('matches-note-btn').style.display = 'none';
+                }
+
+                if (d.omTeam1 !== undefined) document.getElementById('om-team1').value = d.omTeam1;
+                if (d.omTeam2 !== undefined) document.getElementById('om-team2').value = d.omTeam2;
+                if (d.omStadium !== undefined) document.getElementById('om-stadium').value = d.omStadium;
+            } catch (e) {}
+        }
+
+        document.addEventListener('input', function(e) {
+            if (e.target && e.target.matches('input, select, textarea')) {
+                window.saveDraftState();
+            }
+        });
+        document.addEventListener('change', function(e) {
+            if (e.target && e.target.matches('input, select, textarea')) {
+                window.saveDraftState();
+            }
+        });
 
         window.toggleNoteBox = function(sectionKey) {
             const box = document.getElementById(`${sectionKey}-note-box`);
@@ -3463,6 +3480,7 @@
                 box.style.display = 'none';
                 if (btn) btn.style.display = 'inline-flex';
             }
+            window.saveDraftState();
         };
 
         function renderNoteSection(sectionKey, displayElementId) {
@@ -3485,20 +3503,17 @@
         }
 
         /* =========================================================
-           تنقل فوري وسلس بين الأقسام بدون تأخير
+           تنقل فوري ومرن بين الأقسام
            ========================================================= */
         window.switchView = function(viewId) {
+            window.closeHijriPopover();
             document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
             const targetView = document.getElementById(viewId);
             if (targetView) {
                 targetView.classList.add('active');
-                window.scrollTo(0, 0);
+                window.scrollTo({ top: 0, behavior: 'instant' });
             }
-            if (viewId === 'view-official-match') {
-                setForcedPrintOrientation('landscape');
-            } else {
-                setForcedPrintOrientation('portrait');
-            }
+            setForcedPrintOrientation(viewId === 'view-official-match' ? 'landscape' : 'portrait');
         };
 
         /* =========================================================
@@ -3511,32 +3526,25 @@
             const minutes = now.getMinutes();
             const hours = now.getHours();
 
-            const secondDegrees = (seconds / 60) * 360;
-            const minuteDegrees = ((minutes / 60) * 360) + ((seconds / 60) * 6);
-            const hourDegrees = (((hours % 12) / 12) * 360) + ((minutes / 60) * 30);
-
             const secondHand = document.getElementById('second-hand');
             const minuteHand = document.getElementById('minute-hand');
             const hourHand = document.getElementById('hour-hand');
 
-            if (secondHand) secondHand.style.transform = `rotate(${secondDegrees}deg)`;
-            if (minuteHand) minuteHand.style.transform = `rotate(${minuteDegrees}deg)`;
-            if (hourHand) hourHand.style.transform = `rotate(${hourDegrees}deg)`;
+            if (secondHand) secondHand.style.transform = `rotate(${(seconds / 60) * 360}deg)`;
+            if (minuteHand) minuteHand.style.transform = `rotate(${((minutes / 60) * 360) + ((seconds / 60) * 6)}deg)`;
+            if (hourHand) hourHand.style.transform = `rotate(${(((hours % 12) / 12) * 360) + ((minutes / 60) * 30)}deg)`;
 
-            let displayHours = hours % 12;
-            displayHours = displayHours ? displayHours : 12;
-            const formattedHours = String(displayHours).padStart(2, '0');
-            const formattedMinutes = String(minutes).padStart(2, '0');
-            const formattedSeconds = String(seconds).padStart(2, '0');
-            const period = hours >= 12 ? 'مساءً' : 'صباحاً';
-
+            let displayHours = hours % 12 || 12;
             const digitalTimeDisplay = document.getElementById('digital-time-display');
             const digitalPeriodDisplay = document.getElementById('digital-period-display');
-            if (digitalTimeDisplay) digitalTimeDisplay.textContent = `${formattedHours}:${formattedMinutes}:${formattedSeconds}`;
-            if (digitalPeriodDisplay) digitalPeriodDisplay.textContent = period;
+            if (digitalTimeDisplay) {
+                digitalTimeDisplay.textContent = `${String(displayHours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }
+            if (digitalPeriodDisplay) {
+                digitalPeriodDisplay.textContent = hours >= 12 ? 'مساءً' : 'صباحاً';
+            }
 
-            const optionsDate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            const dateString = now.toLocaleDateString('ar-SA', optionsDate);
+            const dateString = now.toLocaleDateString('ar-SA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
             if (dateString !== lastDateString) {
                 lastDateString = dateString;
                 const staticDateDisplay = document.getElementById('static-date-display');
@@ -3569,18 +3577,12 @@
             const delBtn = document.getElementById('om-logo1-del-btn');
 
             if (officialLogo1Src) {
-                if (thumb) {
-                    thumb.src = officialLogo1Src;
-                    thumb.style.display = 'block';
-                }
+                if (thumb) { thumb.src = officialLogo1Src; thumb.style.display = 'block'; }
                 if (status) status.textContent = 'تم إضافة شعار القسم بنجاح ✓';
                 if (addBtn) addBtn.textContent = 'تغيير الشعار';
                 if (delBtn) delBtn.style.display = 'inline-block';
             } else {
-                if (thumb) {
-                    thumb.removeAttribute('src');
-                    thumb.style.display = 'none';
-                }
+                if (thumb) { thumb.removeAttribute('src'); thumb.style.display = 'none'; }
                 if (status) status.textContent = 'شعار القسم (يظهر في الصفحة الأولى ومنتصف صفحات الصور)';
                 if (addBtn) addBtn.textContent = '+ إضافة شعار';
                 if (delBtn) delBtn.style.display = 'none';
@@ -3588,9 +3590,7 @@
         }
 
         function initOfficialMatchLogos() {
-            try {
-                officialLogo1Src = localStorage.getItem(OFFICIAL_MATCH_LOGO1_KEY) || '';
-            } catch (e) {}
+            try { officialLogo1Src = localStorage.getItem(OFFICIAL_MATCH_LOGO1_KEY) || ''; } catch (e) {}
             syncOfficialLogoUI();
         }
 
@@ -3646,9 +3646,7 @@
                     <span class="official-slide-badge">صفحة الصور ${toArabicDigits(currentCount)}</span>
                     <button type="button" class="btn-delete" onclick="removeOfficialMatchSlide('${slideId}')">حذف الصفحة</button>
                 </div>
-                <div class="official-grid-2x2">
-                    ${slotsHtml}
-                </div>
+                <div class="official-grid-2x2">${slotsHtml}</div>
             `;
             container.appendChild(card);
             renumberOfficialSlides();
@@ -3656,20 +3654,13 @@
 
         window.removeOfficialMatchSlide = function(slideId) {
             const container = document.getElementById('officialMatchSlidesContainer');
-            if (container.querySelectorAll('.official-slide-card').length <= 1) {
-                alert('يجب أن تحتوي الوثيقة على صفحة صور واحدة على الأقل.');
-                return;
-            }
+            if (container.querySelectorAll('.official-slide-card').length <= 1) return;
             const el = document.getElementById(slideId);
-            if (el) {
-                el.remove();
-                renumberOfficialSlides();
-            }
+            if (el) { el.remove(); renumberOfficialSlides(); }
         };
 
         function renumberOfficialSlides() {
-            const cards = document.querySelectorAll('#officialMatchSlidesContainer .official-slide-card');
-            cards.forEach((card, idx) => {
+            document.querySelectorAll('#officialMatchSlidesContainer .official-slide-card').forEach((card, idx) => {
                 const badge = card.querySelector('.official-slide-badge');
                 if (badge) badge.textContent = `صفحة الصور ${toArabicDigits(idx + 1)}`;
             });
@@ -3685,25 +3676,17 @@
 
             const coverLogosHtml = `
                 <div class="om-corner-logos-box">
-                    ${officialLogo1Src ? `
-                        <div class="om-logos-row">
-                            <img src="${officialLogo1Src}" class="om-top-logo-img" alt="الشعار">
-                        </div>
-                    ` : ''}
+                    ${officialLogo1Src ? `<div class="om-logos-row"><img src="${officialLogo1Src}" class="om-top-logo-img" alt="الشعار"></div>` : ''}
                     <div class="om-top-logo-caption" style="color: #ffffff;">شرطة منطقة الجوف</div>
                 </div>
             `;
 
-            const centerWatermarkFirstPhotoSlide = officialLogo1Src ? `
-                <div class="om-center-watermark-wrap">
-                    <img src="${officialLogo1Src}" class="om-center-watermark-img" alt="">
-                </div>
-            ` : '';
-            const centerWatermarkNextPhotoSlides = officialLogo1Src ? `
-                <div class="om-center-watermark-wrap no-header-wm">
-                    <img src="${officialLogo1Src}" class="om-center-watermark-img" alt="">
-                </div>
-            ` : '';
+            const centerWatermarkFirstPhotoSlide = officialLogo1Src
+                ? `<div class="om-center-watermark-wrap"><img src="${officialLogo1Src}" class="om-center-watermark-img" alt=""></div>`
+                : '';
+            const centerWatermarkNextPhotoSlides = officialLogo1Src
+                ? `<div class="om-center-watermark-wrap no-header-wm"><img src="${officialLogo1Src}" class="om-center-watermark-img" alt=""></div>`
+                : '';
 
             let html = `
                 <div class="om-slide">
@@ -3723,46 +3706,36 @@
             const slideCards = Array.from(document.querySelectorAll('#officialMatchSlidesContainer .official-slide-card'));
             slideCards.forEach((card, index) => {
                 const imgs = Array.from(card.querySelectorAll('.preview-img'));
-                let gridItemsHtml = '';
-
-                imgs.forEach(img => {
+                const gridItemsHtml = imgs.map(img => {
                     const src = img.getAttribute('src');
-                    if (src && src.trim() !== '') {
-                        gridItemsHtml += `<div class="om-photo-frame"><img src="${src}" alt="توثيق"></div>`;
-                    } else {
-                        gridItemsHtml += `<div class="om-photo-frame empty-slot"></div>`;
-                    }
-                });
+                    return (src && src.trim() !== '')
+                        ? `<div class="om-photo-frame"><img src="${src}" alt="توثيق"></div>`
+                        : `<div class="om-photo-frame empty-slot"></div>`;
+                }).join('');
 
-                if (index === 0) {
-                    html += `
+                html += index === 0
+                    ? `
                         <div class="om-slide">
                             <div class="om-photos-header-bar">
                                 ${CAMERA_OUTLINE_SVG}
                                 <div class="om-photos-header-title">قوة المهمات والواجبات الخاصة بالجوف</div>
                             </div>
                             ${centerWatermarkFirstPhotoSlide}
-                            <div class="om-photos-grid">
-                                ${gridItemsHtml}
-                            </div>
+                            <div class="om-photos-grid">${gridItemsHtml}</div>
                         </div>
-                    `;
-                } else {
-                    html += `
+                    `
+                    : `
                         <div class="om-slide">
                             ${centerWatermarkNextPhotoSlides}
-                            <div class="om-photos-grid no-header-grid">
-                                ${gridItemsHtml}
-                            </div>
+                            <div class="om-photos-grid no-header-grid">${gridItemsHtml}</div>
                         </div>
                     `;
-                }
             });
 
             html += `
                 <div class="om-slide">
                     <div class="om-closing-center">
-                        <div class="om-closing-phrase" style="color: #ffffff;">ﯙٱللـّٰـہ ﯙلـيـے ٱلتـﯙفـيـق</div>
+                        <div class="om-closing-phrase" style="color: #ffffff;">والله ولي التوفيق</div>
                     </div>
                     <div class="om-closing-footer">
                         <div class="om-closing-right-txt">قوة المهمات والواجبات الخاصة</div>
@@ -3794,12 +3767,9 @@
         let entryCount = 1;
 
         function renumberMatchEntries() {
-            const entries = document.querySelectorAll('#entries-container .match-entry');
-            entries.forEach((entry, index) => {
+            document.querySelectorAll('#entries-container .match-entry').forEach((entry, index) => {
                 const titleEl = entry.querySelector('.match-entry-title');
-                if (titleEl) {
-                    titleEl.textContent = `المباراة ${index + 1}`;
-                }
+                if (titleEl) titleEl.textContent = `المباراة ${index + 1}`;
             });
         }
 
@@ -3837,10 +3807,7 @@
             const container = document.getElementById('entries-container');
             if (container.querySelectorAll('.match-entry').length <= 1) return;
             const el = document.getElementById(entryId);
-            if (el) {
-                el.remove();
-                renumberMatchEntries();
-            }
+            if (el) { el.remove(); renumberMatchEntries(); }
         };
 
         window.generateLuxuryDisplay = function() {
@@ -3848,8 +3815,7 @@
             const globalDate = document.getElementById('matchesHijriDateDisplay').value || '---';
             const entries = document.getElementsByClassName('match-entry');
 
-            const bannerArea = document.getElementById('global-banner-area');
-            bannerArea.innerHTML = `
+            document.getElementById('global-banner-area').innerHTML = `
                 <div class="global-date-banner">
                     <span>اليوم: ${escapeHtml(globalDay)}</span>
                     <span>التاريخ: ${escapeHtml(globalDate)}</span>
@@ -3888,7 +3854,6 @@
 
             cardsArea.innerHTML = '';
             cardsArea.appendChild(fragment);
-
             renderNoteSection('matches', 'matches-note-display');
 
             document.getElementById('form-wrap').style.display = 'none';
@@ -3905,12 +3870,12 @@
            ========================================================= */
         window.adjustCount = function(category, delta) {
             const input = document.getElementById(`count-${category}`);
-            let val = parseInt(input.value, 10) || 0;
-            val += delta;
+            let val = (parseInt(input.value, 10) || 0) + delta;
             if (val < 0) val = 0;
             input.value = val;
             updateNameInputs(category);
             calculateActualStrength();
+            window.saveDraftState();
         };
 
         window.updateNameInputs = function(category) {
@@ -3922,19 +3887,17 @@
             }
 
             const container = document.getElementById(`names-${category}`);
-            const existingInputs = container.querySelectorAll('input');
-            const existingValues = Array.from(existingInputs).map(inp => inp.value);
+            const existingValues = Array.from(container.querySelectorAll('input')).map(inp => inp.value);
 
             const fragment = document.createDocumentFragment();
             for (let i = 0; i < count; i++) {
-                const val = existingValues[i] !== undefined ? existingValues[i] : '';
                 const div = document.createElement('div');
                 div.className = 'name-input-item';
                 const inp = document.createElement('input');
                 inp.type = 'text';
                 inp.className = `name-field-${category}`;
                 inp.placeholder = `أدخل اسم الفرد رقم ${i + 1}`;
-                inp.value = val;
+                inp.value = existingValues[i] !== undefined ? existingValues[i] : '';
                 div.appendChild(inp);
                 fragment.appendChild(div);
             }
@@ -3977,35 +3940,28 @@
             const supportDisplay = document.getElementById('comp-support-display');
             if (supportDisplay) supportDisplay.textContent = support;
 
-            const bannerArea = document.getElementById('comp-banner-area');
-            bannerArea.innerHTML = `
+            document.getElementById('comp-banner-area').innerHTML = `
                 <div class="global-date-banner">
                     <span>اليوم: ${escapeHtml(day)}</span>
                     <span>التاريخ: ${escapeHtml(date)}</span>
                 </div>
             `;
 
-            let rowsHtml = '';
-            categoriesData.forEach(cat => {
+            const rowsHtml = categoriesData.map(cat => {
                 const count = parseInt(document.getElementById(`count-${cat.key}`).value, 10) || 0;
-                const nameInputs = document.querySelectorAll(`.name-field-${cat.key}`);
-                const names = Array.from(nameInputs)
+                const names = Array.from(document.querySelectorAll(`.name-field-${cat.key}`))
                     .map(inp => inp.value.trim())
                     .filter(val => val !== '');
-
-                const namesText = names.length > 0 ? names.join('، ') : '---';
-
-                rowsHtml += `
+                return `
                     <tr>
                         <td>${escapeHtml(cat.label)}</td>
                         <td>${count}</td>
-                        <td>${escapeHtml(namesText)}</td>
+                        <td>${escapeHtml(names.length > 0 ? names.join('، ') : '---')}</td>
                     </tr>
                 `;
-            });
+            }).join('');
 
-            const tableArea = document.getElementById('comp-table-area');
-            tableArea.innerHTML = `
+            document.getElementById('comp-table-area').innerHTML = `
                 <div class="strength-cards-grid">
                     <div class="strength-card-primary">
                         <div class="strength-card-title">القوة الأساسية (الملاك)</div>
@@ -4029,9 +3985,7 @@
                             <th>الأسماء</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        ${rowsHtml}
-                    </tbody>
+                    <tbody>${rowsHtml}</tbody>
                 </table>
             `;
 
@@ -4054,15 +4008,14 @@
             const customName = document.getElementById('power-custom-name').value.trim();
             const customCountRaw = document.getElementById('power-custom-count').value.trim();
 
-            const bannerArea = document.getElementById('power-banner-area');
-            bannerArea.innerHTML = `
+            document.getElementById('power-banner-area').innerHTML = `
                 <div class="global-date-banner">
                     <span>اليوم: ${escapeHtml(day)}</span>
                     <span>التاريخ: ${escapeHtml(date)}</span>
                 </div>
             `;
 
-            let rows = [
+            const rows = [
                 { label: 'مخالفي نظام الإقامة والعمل', value: violators },
                 { label: 'المخالفات المرورية', value: traffic },
                 { label: 'مخالفات الذوق العام', value: publicViol }
@@ -4080,21 +4033,10 @@
 
             const customCount = parseInt(customCountRaw, 10) || 0;
             if (customName || (customCountRaw !== '' && customCount > 0)) {
-                rows.push({
-                    label: customName || 'مخالفة إضافية',
-                    value: customCount
-                });
+                rows.push({ label: customName || 'مخالفة إضافية', value: customCount });
             }
 
-            const rowsHtml = rows.map(r => `
-                <tr>
-                    <td>${escapeHtml(r.label)}</td>
-                    <td>${r.value}</td>
-                </tr>
-            `).join('');
-
-            const tableArea = document.getElementById('power-table-area');
-            tableArea.innerHTML = `
+            document.getElementById('power-table-area').innerHTML = `
                 <table class="print-table">
                     <thead>
                         <tr>
@@ -4103,7 +4045,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        ${rowsHtml}
+                        ${rows.map(r => `<tr><td>${escapeHtml(r.label)}</td><td>${r.value}</td></tr>`).join('')}
                     </tbody>
                 </table>
             `;
@@ -4123,53 +4065,17 @@
         let locationCount = 0;
 
         const HIJRI_MONTHS = [
-            { num: 1, name: 'محرم' },
-            { num: 2, name: 'صفر' },
-            { num: 3, name: 'ربيع الأول' },
-            { num: 4, name: 'ربيع الآخر' },
-            { num: 5, name: 'جمادى الأولى' },
-            { num: 6, name: 'جمادى الآخرة' },
-            { num: 7, name: 'رجب' },
-            { num: 8, name: 'شعبان' },
-            { num: 9, name: 'رمضان' },
-            { num: 10, name: 'شوال' },
-            { num: 11, name: 'ذو القعدة' },
-            { num: 12, name: 'ذو الحجة' }
+            { num: 1, name: 'محرم' }, { num: 2, name: 'صفر' }, { num: 3, name: 'ربيع الأول' },
+            { num: 4, name: 'ربيع الآخر' }, { num: 5, name: 'جمادى الأولى' }, { num: 6, name: 'جمادى الآخرة' },
+            { num: 7, name: 'رجب' }, { num: 8, name: 'شعبان' }, { num: 9, name: 'رمضان' },
+            { num: 10, name: 'شوال' }, { num: 11, name: 'ذو القعدة' }, { num: 12, name: 'ذو الحجة' }
         ];
 
         const HIJRI_SCOPES = {
-            doc: {
-                displayId: 'hijriDateDisplay',
-                popoverId: 'hijriPopover',
-                daySelId: 'hijriDaySelect',
-                monthSelId: 'hijriMonthSelect',
-                yearSelId: 'hijriYearSelect',
-                printId: 'printDateHijriText'
-            },
-            matches: {
-                displayId: 'matchesHijriDateDisplay',
-                popoverId: 'matchesHijriPopover',
-                daySelId: 'matchesHijriDaySelect',
-                monthSelId: 'matchesHijriMonthSelect',
-                yearSelId: 'matchesHijriYearSelect',
-                printId: null
-            },
-            power: {
-                displayId: 'powerHijriDateDisplay',
-                popoverId: 'powerHijriPopover',
-                daySelId: 'powerHijriDaySelect',
-                monthSelId: 'powerHijriMonthSelect',
-                yearSelId: 'powerHijriYearSelect',
-                printId: null
-            },
-            comp: {
-                displayId: 'compHijriDateDisplay',
-                popoverId: 'compHijriPopover',
-                daySelId: 'compHijriDaySelect',
-                monthSelId: 'compHijriMonthSelect',
-                yearSelId: 'compHijriYearSelect',
-                printId: null
-            }
+            doc: { displayId: 'hijriDateDisplay', popoverId: 'hijriPopover', daySelId: 'hijriDaySelect', monthSelId: 'hijriMonthSelect', yearSelId: 'hijriYearSelect', printId: 'printDateHijriText' },
+            matches: { displayId: 'matchesHijriDateDisplay', popoverId: 'matchesHijriPopover', daySelId: 'matchesHijriDaySelect', monthSelId: 'matchesHijriMonthSelect', yearSelId: 'matchesHijriYearSelect', printId: null },
+            power: { displayId: 'powerHijriDateDisplay', popoverId: 'powerHijriPopover', daySelId: 'powerHijriDaySelect', monthSelId: 'powerHijriMonthSelect', yearSelId: 'powerHijriYearSelect', printId: null },
+            comp: { displayId: 'compHijriDateDisplay', popoverId: 'compHijriPopover', daySelId: 'compHijriDaySelect', monthSelId: 'compHijriMonthSelect', yearSelId: 'compHijriYearSelect', printId: null }
         };
 
         function toArabicDigits(value) {
@@ -4177,10 +4083,7 @@
         }
 
         function formatHijriDateString(day, month, year) {
-            const d = toArabicDigits(String(day).padStart(2, '0'));
-            const m = toArabicDigits(String(month).padStart(2, '0'));
-            const y = toArabicDigits(String(year));
-            return `${y}/${m}/${d}`;
+            return `${toArabicDigits(String(year))}/${toArabicDigits(String(month).padStart(2, '0'))}/${toArabicDigits(String(day).padStart(2, '0'))}`;
         }
 
         function gregorianToHijriParts(dateObj) {
@@ -4190,9 +4093,8 @@
                 month: 'numeric',
                 day: 'numeric'
             });
-            const parts = formatter.formatToParts(dateObj);
             let year = 1448, month = 6, day = 1;
-            parts.forEach(p => {
+            formatter.formatToParts(dateObj).forEach(p => {
                 if (p.type === 'year') year = parseInt(p.value, 10);
                 if (p.type === 'month') month = parseInt(p.value, 10);
                 if (p.type === 'day') day = parseInt(p.value, 10);
@@ -4203,13 +4105,10 @@
         function hijriToGregorianDate(hYear, hMonth, hDay) {
             const approxJDN = Math.floor((11 * hYear + 3) / 30) + 354 * hYear + 30 * hMonth - Math.floor((hMonth - 1) / 2) + hDay + 1948440 - 385;
             const baseDate = new Date((approxJDN - 2440587.5) * 86400000);
-
             for (let offset = -5; offset <= 5; offset++) {
                 const candidate = new Date(baseDate.getTime() + offset * 86400000);
                 const h = gregorianToHijriParts(candidate);
-                if (h.year === hYear && h.month === hMonth && h.day === hDay) {
-                    return candidate;
-                }
+                if (h.year === hYear && h.month === hMonth && h.day === hDay) return candidate;
             }
             return baseDate;
         }
@@ -4280,9 +4179,7 @@
                 const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
                 if (!isNaN(gDate.getTime())) {
                     const dayName = days[gDate.getDay()];
-                    document.querySelectorAll('.shared-day-select').forEach(sel => {
-                        sel.value = dayName;
-                    });
+                    document.querySelectorAll('.shared-day-select').forEach(sel => { sel.value = dayName; });
                 }
             }
         }
@@ -4308,10 +4205,13 @@
         window.onHijriWheelChange = function(scopeKey = 'doc') {
             const cfg = HIJRI_SCOPES[scopeKey];
             if (!cfg) return;
-            const y = parseInt(document.getElementById(cfg.yearSelId).value, 10);
-            const m = parseInt(document.getElementById(cfg.monthSelId).value, 10);
-            const d = parseInt(document.getElementById(cfg.daySelId).value, 10);
-            syncHijriStateForScope(scopeKey, y, m, d, true);
+            syncHijriStateForScope(
+                scopeKey,
+                parseInt(document.getElementById(cfg.yearSelId).value, 10),
+                parseInt(document.getElementById(cfg.monthSelId).value, 10),
+                parseInt(document.getElementById(cfg.daySelId).value, 10),
+                true
+            );
         };
 
         window.setTodayHijri = function(scopeKey = 'doc') {
@@ -4352,8 +4252,7 @@
             let hour = parseInt(hStr, 10);
             const minute = mStr || '00';
             const period = hour >= 12 ? 'م' : 'ص';
-            hour = hour % 12;
-            if (hour === 0) hour = 12;
+            hour = hour % 12 || 12;
             return `${String(hour).padStart(2, '0')}:${minute} ${period}`;
         }
 
@@ -4362,14 +4261,10 @@
             document.documentElement.classList.add('printing-doc');
             document.body.classList.add('printing-doc');
 
-            const dayVal = document.getElementById('daySelect').value;
-            const hijriVal = document.getElementById('hijriDateDisplay').value.trim();
-
-            document.getElementById('printDayText').textContent = dayVal;
-            document.getElementById('printDateHijriText').textContent = hijriVal;
+            document.getElementById('printDayText').textContent = document.getElementById('daySelect').value;
+            document.getElementById('printDateHijriText').textContent = document.getElementById('hijriDateDisplay').value.trim();
 
             const locationCards = Array.from(document.querySelectorAll('.location-card'));
-
             locationCards.forEach((card, index) => {
                 const locInput = card.querySelector('.loc-name-input');
                 const locUnderlined = card.querySelector('.loc-name-underlined');
@@ -4401,8 +4296,7 @@
                 card.querySelectorAll('.photo-box').forEach(box => {
                     const img = box.querySelector('.preview-img');
                     const rawSrc = img ? img.getAttribute('src') : '';
-                    const hasImg = Boolean(img && rawSrc && rawSrc.trim() !== '');
-                    box.classList.toggle('empty-photo', !hasImg);
+                    box.classList.toggle('empty-photo', !(img && rawSrc && rawSrc.trim() !== ''));
                 });
             });
 
@@ -4431,9 +4325,7 @@
             });
 
             const genContainer = document.getElementById('generalNotesContainer');
-            if (genContainer) {
-                genContainer.classList.toggle('all-empty', !hasAnyGeneralNote);
-            }
+            if (genContainer) genContainer.classList.toggle('all-empty', !hasAnyGeneralNote);
         }
 
         function cleanupPrintClasses() {
@@ -4443,11 +4335,7 @@
                 el.classList.remove('empty-note', 'empty-photo', 'all-empty');
             });
             const officialMatchView = document.getElementById('view-official-match');
-            if (officialMatchView && officialMatchView.classList.contains('active')) {
-                setForcedPrintOrientation('landscape');
-            } else {
-                setForcedPrintOrientation('portrait');
-            }
+            setForcedPrintOrientation(officialMatchView && officialMatchView.classList.contains('active') ? 'landscape' : 'portrait');
         }
 
         function renderLocationPhotoSlots(locId) {
@@ -4455,9 +4343,7 @@
             if (!card) return;
 
             const activeSlots = parseInt(card.dataset.activeSlots || '1', 10);
-            const boxes = Array.from(card.querySelectorAll('.photo-box'));
-
-            boxes.forEach((box, idx) => {
+            card.querySelectorAll('.photo-box').forEach((box, idx) => {
                 box.style.display = idx < activeSlots ? 'block' : 'none';
             });
 
@@ -4473,18 +4359,12 @@
         window.changeLocationPhotoSlots = function(locId, delta) {
             const card = document.getElementById(locId);
             if (!card) return;
-
-            let current = parseInt(card.dataset.activeSlots || '1', 10);
+            const current = parseInt(card.dataset.activeSlots || '1', 10);
             const next = current + delta;
             if (next < 1 || next > PHOTOS_PER_LOCATION) return;
-
             if (delta < 0) {
-                const imgId = `${locId}_img_${current}`;
-                const inputId = `${locId}_file_${current}`;
-                const labelId = `${locId}_lbl_${current}`;
-                window.clearImage(imgId, inputId, labelId);
+                window.clearImage(`${locId}_img_${current}`, `${locId}_file_${current}`, `${locId}_lbl_${current}`);
             }
-
             card.dataset.activeSlots = String(next);
             renderLocationPhotoSlots(locId);
         };
@@ -4498,12 +4378,9 @@
             if (!p1 || !p2) return;
 
             const allCards = Array.from(document.querySelectorAll('.location-card'));
-
             allCards.forEach((card, index) => {
                 const targetParent = index < LOCATIONS_PER_PAGE ? p1 : p2;
-                if (card.parentElement !== targetParent) {
-                    targetParent.appendChild(card);
-                }
+                if (card.parentElement !== targetParent) targetParent.appendChild(card);
 
                 const title = card.querySelector('.loc-title');
                 if (title) title.textContent = `الموقع ${toArabicDigits(index + 1)}`;
@@ -4518,11 +4395,8 @@
 
             if (genNotesContainer) {
                 const pageOneWrapper = document.getElementById('docPageOne');
-                if (hasPageTwo && pageTwoWrapper) {
-                    pageTwoWrapper.appendChild(genNotesContainer);
-                } else if (pageOneWrapper) {
-                    pageOneWrapper.appendChild(genNotesContainer);
-                }
+                if (hasPageTwo && pageTwoWrapper) pageTwoWrapper.appendChild(genNotesContainer);
+                else if (pageOneWrapper) pageOneWrapper.appendChild(genNotesContainer);
             }
 
             const addLocBtn = document.getElementById('addLocationBtn');
@@ -4540,10 +4414,7 @@
 
         window.addLocation = function(defaultName = '') {
             const currentLocations = document.querySelectorAll('.location-card').length;
-            if (currentLocations >= MAX_DOC_LOCATIONS) {
-                alert(`الحد الأقصى هو ${toArabicDigits(MAX_DOC_LOCATIONS)} موقعاً (٦ في الصفحة الأولى و٦ في الصفحة الثانية).`);
-                return;
-            }
+            if (currentLocations >= MAX_DOC_LOCATIONS) return;
 
             locationCount++;
             const targetContainer = currentLocations < LOCATIONS_PER_PAGE
@@ -4561,7 +4432,6 @@
                 const imgId = `${locId}_img_${i}`;
                 const inputId = `${locId}_file_${i}`;
                 const labelId = `${locId}_lbl_${i}`;
-
                 photosHtml += `
                     <div class="photo-box" style="${i === 1 ? 'display:block;' : 'display:none;'}">
                         <div class="photo-box-header">
@@ -4600,9 +4470,7 @@
                     <div class="loc-print-label-col">
                         <span class="loc-name-underlined"></span>
                     </div>
-                    <div class="photos-grid-4" id="${locId}_photos">
-                        ${photosHtml}
-                    </div>
+                    <div class="photos-grid-4" id="${locId}_photos">${photosHtml}</div>
                 </div>
 
                 <div class="form-group notes-group" id="${locId}_noteGroup">
@@ -4622,10 +4490,7 @@
 
         window.removeLocation = function(locId) {
             const el = document.getElementById(locId);
-            if (el) {
-                el.remove();
-                redistributeLocationsAcrossPages();
-            }
+            if (el) { el.remove(); redistributeLocationsAcrossPages(); }
         };
 
         function updateGeneralNoteButtonVisibility() {
@@ -4648,17 +4513,13 @@
                 return;
             }
 
-            const container = document.getElementById('generalNotesContainer');
-            const noteId = 'gen_note_single';
-
             const card = document.createElement('div');
             card.className = 'general-note-card';
-            card.id = noteId;
-
+            card.id = 'gen_note_single';
             card.innerHTML = `
                 <div class="general-note-header">
                     <span class="general-note-title">ملاحظة</span>
-                    <button type="button" class="btn-delete" onclick="removeGeneralNote('${noteId}')">حذف</button>
+                    <button type="button" class="btn-delete" onclick="removeGeneralNote('gen_note_single')">حذف</button>
                 </div>
                 <div class="form-group">
                     <input type="text" class="general-note-input screen-only-field" placeholder="اكتب الملاحظة هنا...">
@@ -4666,40 +4527,30 @@
                 </div>
             `;
 
-            container.appendChild(card);
+            document.getElementById('generalNotesContainer').appendChild(card);
             redistributeLocationsAcrossPages();
             updateGeneralNoteButtonVisibility();
         };
 
         window.removeGeneralNote = function(noteId) {
             const el = document.getElementById(noteId);
-            if (el) {
-                el.remove();
-                updateGeneralNoteButtonVisibility();
-            }
+            if (el) { el.remove(); updateGeneralNoteButtonVisibility(); }
         };
 
         window.previewFile = function(input, imgId, labelId) {
             const file = input.files && input.files[0];
             if (!file) return;
-
             compressImageFile(file, 1000, 0.78, function(compressedUrl) {
                 const img = document.getElementById(imgId);
                 const lbl = document.getElementById(labelId);
-                if (img) {
-                    img.src = compressedUrl;
-                    img.style.display = 'block';
-                }
+                if (img) { img.src = compressedUrl; img.style.display = 'block'; }
                 if (lbl) lbl.style.display = 'none';
             });
         };
 
         window.clearImage = function(imgId, inputId, labelId) {
             const img = document.getElementById(imgId);
-            if (img) {
-                img.removeAttribute('src');
-                img.style.display = 'none';
-            }
+            if (img) { img.removeAttribute('src'); img.style.display = 'none'; }
             const inp = document.getElementById(inputId);
             if (inp) inp.value = '';
             const lbl = document.getElementById(labelId);
@@ -4714,6 +4565,7 @@
         };
 
         window.addEventListener('beforeprint', function() {
+            window.closeHijriPopover();
             const docView = document.getElementById('view-documentation');
             if (docView && docView.classList.contains('active')) {
                 setForcedPrintOrientation('portrait');
@@ -4740,6 +4592,7 @@
             window.addLocation('منتزه الديدحان');
             updateGeneralNoteButtonVisibility();
             window.addOfficialMatchSlide();
+            restoreDraftState();
         })();
     </script>
 </body>
