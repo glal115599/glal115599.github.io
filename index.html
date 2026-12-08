@@ -2126,19 +2126,22 @@
                 font-weight: 900 !important;
             }
 
+            /* تظليل طولي باللون الأصفر الخفيف لخانة اليوم والتاريخ في جميع الأقسام عند الطباعة */
             .global-date-banner {
-                background: #050505 !important;
-                background-color: #050505 !important;
-                border: none !important;
-                padding: 1mm 4mm !important;
+                background: rgba(251, 191, 36, 0.22) !important;
+                background-color: rgba(251, 191, 36, 0.22) !important;
+                border-right: 4px solid rgba(251, 191, 36, 0.85) !important;
+                border-radius: 5px !important;
+                padding: 2mm 6mm !important;
                 margin-bottom: 2.5mm !important;
                 display: flex !important;
                 justify-content: center !important;
+                align-items: center !important;
                 flex-wrap: wrap !important;
-                gap: 12mm !important;
+                gap: 14mm !important;
                 font-size: 11pt !important;
                 font-weight: 800 !important;
-                color: #fbbf24 !important;
+                color: #fef08a !important;
                 width: 100% !important;
             }
 
@@ -2404,11 +2407,12 @@
             }
 
             #view-documentation.active .doc-meta-card {
-                background: #050505 !important;
-                background-color: #050505 !important;
+                background: rgba(251, 191, 36, 0.22) !important;
+                background-color: rgba(251, 191, 36, 0.22) !important;
                 border: none !important;
-                border-radius: 0 !important;
-                padding: 1mm 4mm 2mm 4mm !important;
+                border-right: 4px solid rgba(251, 191, 36, 0.85) !important;
+                border-radius: 5px !important;
+                padding: 2mm 6mm !important;
                 margin-bottom: 2.5mm !important;
                 width: 100% !important;
             }
@@ -2417,7 +2421,7 @@
                 display: flex !important;
                 justify-content: center !important;
                 align-items: center !important;
-                gap: 12mm !important;
+                gap: 14mm !important;
                 width: 100% !important;
             }
 
@@ -2431,7 +2435,7 @@
             }
 
             #view-documentation.active .doc-meta-card .form-group label {
-                color: #fbbf24 !important;
+                color: #fef08a !important;
                 font-size: 10.5pt !important;
                 font-weight: 800 !important;
                 margin-bottom: 0 !important;
@@ -2445,7 +2449,7 @@
             #view-documentation.active .print-only-field {
                 display: inline-block !important;
                 background: transparent !important;
-                color: #ffffff !important;
+                color: #fef08a !important;
                 border: none !important;
                 padding: 0 !important;
                 font-size: 10.5pt !important;
@@ -4094,7 +4098,7 @@
                 <table class="print-table">
                     <thead>
                         <tr>
-                            <th>نوع المخالفة</th>
+                            <th>نوع المخالفة / نشاط</th>
                             <th>العدد</th>
                         </tr>
                     </thead>
