@@ -1722,7 +1722,8 @@
         }
 
         /* =========================================================
-           نظام الطباعة النظيف: لا يظهر أي عنصر إدخال أو تحكم نهائياً
+           نظام الطباعة: خلفية سوداء كاملة (#050505) لتقارير A4
+           مع إرجاع ألوان شرائح توثيق المباراة وتكبير جداول المباريات قليلاً
            ========================================================= */
         @media print {
             @page {
@@ -1730,9 +1731,23 @@
                 margin: 8mm;
             }
 
-            html, body {
+            html, body,
+            .container,
+            .view,
+            .view.active,
+            .doc-page-one,
+            .doc-page-two,
+            .doc-closing-page,
+            #display-wrap,
+            #power-display-wrap,
+            #comp-display-wrap {
                 background: #050505 !important;
                 background-color: #050505 !important;
+                background-image: none !important;
+                box-shadow: none !important;
+            }
+
+            html, body {
                 color: #f8fafc !important;
                 padding: 0 !important;
                 margin: 0 !important;
@@ -1741,10 +1756,11 @@
                 max-width: 100% !important;
                 height: auto !important;
                 overflow: visible !important;
-                zoom: 100% !important;
+                zoom: 1 !important;
+                transform: none !important;
             }
 
-            /* إخفاء صارم لكل خانات الإدخال والأزرار والشاشات غير المطبوعة */
+            /* إخفاء عناصر التحكم والشاشات غير المطبوعة مع الحفاظ على .note-print و .general-note-print */
             header.main-header,
             .no-print,
             .no-print-actions,
@@ -1769,12 +1785,10 @@
                 width: 100% !important;
                 max-width: 100% !important;
                 display: block !important;
-                background: #050505 !important;
             }
 
             .view {
                 display: none !important;
-                background: #050505 !important;
             }
 
             .view.active {
@@ -1782,16 +1796,16 @@
                 width: 100% !important;
                 max-width: 100% !important;
                 margin: 0 auto !important;
-                background: #050505 !important;
             }
 
-            /* طباعة توثيق المباراة بالعرض A4 Landscape */
+            /* طباعة توثيق المباراة بالعرض A4 Landscape مع ألوان الشرائح */
             html.printing-official-match,
             body.printing-official-match {
                 width: 297mm !important;
                 min-width: 297mm !important;
                 max-width: 297mm !important;
                 background: #050505 !important;
+                background-color: #050505 !important;
             }
 
             body.printing-official-match .container,
@@ -1803,16 +1817,16 @@
                 max-width: 297mm !important;
                 margin: 0 !important;
                 padding: 0 !important;
-                background: #050505 !important;
+                background: transparent !important;
             }
 
             .om-slide {
                 width: 297mm !important;
                 min-width: 297mm !important;
                 max-width: 297mm !important;
-                height: 210mm !important;
-                min-height: 210mm !important;
-                max-height: 210mm !important;
+                height: 206mm !important;
+                min-height: 206mm !important;
+                max-height: 206mm !important;
                 background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important;
                 position: relative !important;
                 overflow: hidden !important;
@@ -1823,7 +1837,7 @@
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: space-between !important;
-                padding: 11mm 15mm !important;
+                padding: 10mm 15mm !important;
             }
 
             .om-slide:last-child {
@@ -2074,6 +2088,7 @@
             .doc-header,
             .header-section {
                 background: #050505 !important;
+                background-color: #050505 !important;
                 border: none !important;
                 border-radius: 0 !important;
                 padding: 2mm 4mm 3mm 4mm !important;
@@ -2115,6 +2130,7 @@
 
             .global-date-banner {
                 background: #050505 !important;
+                background-color: #050505 !important;
                 border: none !important;
                 padding: 1.5mm 4mm !important;
                 margin-bottom: 3mm !important;
@@ -2129,7 +2145,8 @@
             }
 
             .print-note-box {
-                background: #0f172a !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 border: 1px solid rgba(251, 191, 36, 0.45) !important;
                 border-right: 4px solid #fbbf24 !important;
                 border-radius: 6px !important;
@@ -2153,32 +2170,37 @@
                 line-height: 1.35 !important;
             }
 
-            /* 1. طباعة سجل المباريات */
+            /* 1. طباعة سجل المباريات: تكبير الجداول/البطاقات قليلاً مع إبقاء مقاس الكتابة ثابتاً */
             #view-matches.active #display-wrap {
                 display: block !important;
                 width: 100% !important;
                 max-width: 100% !important;
                 background: #050505 !important;
+                background-color: #050505 !important;
                 border: none !important;
-                padding: 0 !important;
+                padding: 1mm 0 !important;
             }
 
             #view-matches.active #cards-area {
                 display: flex !important;
                 flex-direction: column !important;
-                gap: 3mm !important;
+                gap: 5.5mm !important;
                 width: 100% !important;
+                background: #050505 !important;
             }
 
             #view-matches.active .match-card {
                 display: flex !important;
                 flex-direction: column !important;
                 width: 100% !important;
-                background: #101622 !important;
+                min-height: 36mm !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 border: 1.5px solid #64748b !important;
-                border-right: 5px solid #fbbf24 !important;
-                border-radius: 8px !important;
-                padding: 3mm 4mm !important;
+                border-right: 6px solid #fbbf24 !important;
+                border-radius: 10px !important;
+                padding: 5mm 5.5mm !important;
+                justify-content: center !important;
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
             }
@@ -2188,8 +2210,9 @@
                 justify-content: center !important;
                 align-items: center !important;
                 font-size: 11.5pt !important;
-                margin: 0 0 2mm 0 !important;
-                gap: 4mm !important;
+                margin: 0 0 3.5mm 0 !important;
+                gap: 5mm !important;
+                background: #050505 !important;
             }
 
             #view-matches.active .team-name {
@@ -2199,13 +2222,16 @@
 
             #view-matches.active .meta-grid {
                 display: grid !important;
-                grid-template-columns: 1.05fr 1.15fr 0.78fr 1.32fr !important;
+                grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important;
                 width: 100% !important;
-                padding: 2mm 2.5mm !important;
-                margin-top: 1.5mm !important;
-                gap: 1.5mm !important;
-                border-radius: 5px !important;
-                background: #090d16 !important;
+                min-height: 15mm !important;
+                padding: 4mm 4mm !important;
+                margin-top: 2mm !important;
+                gap: 3mm !important;
+                align-items: center !important;
+                border-radius: 7px !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 border: 1px solid #475569 !important;
             }
 
@@ -2213,6 +2239,7 @@
                 font-size: 7.5pt !important;
                 color: #cbd5e1 !important;
                 font-weight: 700 !important;
+                margin-bottom: 1.5mm !important;
             }
 
             #view-matches.active .meta-value {
@@ -2233,6 +2260,7 @@
                 width: 100% !important;
                 max-width: 100% !important;
                 background: #050505 !important;
+                background-color: #050505 !important;
                 border: none !important;
                 padding: 0 !important;
             }
@@ -2258,13 +2286,15 @@
                 margin-bottom: 3.5mm !important;
                 gap: 4mm !important;
                 width: 100% !important;
+                background: #050505 !important;
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
             }
 
             #view-completion.active .strength-card-primary,
             #view-completion.active .strength-card-actual {
-                background: #101622 !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 border: 1px solid rgba(251, 191, 36, 0.5) !important;
                 padding: 2.5mm 4mm !important;
                 border-radius: 7px !important;
@@ -2288,7 +2318,8 @@
                 table-layout: fixed !important;
                 margin-top: 2mm !important;
                 border-collapse: collapse !important;
-                background: #0a0c12 !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
             }
 
             #view-completion.active .print-table col.col-label { width: 25% !important; }
@@ -2303,7 +2334,8 @@
                 font-weight: 800 !important;
                 border: 1px solid #64748b !important;
                 vertical-align: middle !important;
-                background-color: #0a0c12 !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 color: #ffffff !important;
             }
 
@@ -2314,18 +2346,22 @@
                 line-height: 1.35 !important;
                 font-weight: 800 !important;
                 border: 1px solid #64748b !important;
-                background-color: #0a0c12 !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 color: #ffffff !important;
             }
 
             #view-completion.active .print-table th,
             #view-dailypower.active .print-table th {
-                background-color: #1a1a1a !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 color: #d4af37 !important;
             }
 
             #view-completion.active .print-table tr,
             #view-dailypower.active .print-table tr {
+                background: #050505 !important;
+                background-color: #050505 !important;
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
             }
@@ -2351,6 +2387,7 @@
                 min-height: 274mm !important;
                 margin: 0 auto !important;
                 background: #050505 !important;
+                background-color: #050505 !important;
             }
 
             #view-documentation.active .doc-page-two {
@@ -2365,6 +2402,7 @@
 
             #view-documentation.active .doc-meta-card {
                 background: #050505 !important;
+                background-color: #050505 !important;
                 border: none !important;
                 border-radius: 0 !important;
                 padding: 1mm 4mm 2mm 4mm !important;
@@ -2424,10 +2462,12 @@
                 gap: 2.5mm !important;
                 margin-bottom: 0 !important;
                 width: 100% !important;
+                background: #050505 !important;
             }
 
             #view-documentation.active .location-card {
-                background: #101622 !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 border: 1.5px solid rgba(251, 191, 36, 0.55) !important;
                 border-right: 5px solid #fbbf24 !important;
                 border-radius: 9px !important;
@@ -2478,7 +2518,8 @@
                 border: 1px solid rgba(251, 191, 36, 0.55) !important;
                 padding: 1mm !important;
                 border-radius: 6px !important;
-                background: #080a0e !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 display: flex !important;
                 align-items: center !important;
                 justify-content: center !important;
@@ -2499,6 +2540,7 @@
                 margin-top: 1.5mm !important;
                 padding-top: 1.5mm !important;
                 border-top: 1px dashed rgba(251, 191, 36, 0.3) !important;
+                background: #050505 !important;
             }
 
             #view-documentation.active .notes-group label {
@@ -2511,10 +2553,12 @@
                 padding: 1mm 3mm !important;
                 line-height: 1.3 !important;
                 text-align: right !important;
-                background: #0f172a !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 border: 1px solid rgba(251, 191, 36, 0.4) !important;
                 border-right: 3px solid #fbbf24 !important;
                 border-radius: 5px !important;
+                color: #ffffff !important;
             }
 
             #view-documentation.active .note-print .note-prefix {
@@ -2528,10 +2572,12 @@
                 gap: 2.5mm !important;
                 margin-top: 3mm !important;
                 width: 100% !important;
+                background: #050505 !important;
             }
 
             #view-documentation.active .general-note-card {
-                background: #101622 !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 border: 1.5px solid rgba(251, 191, 36, 0.5) !important;
                 border-right: 5px solid #fbbf24 !important;
                 border-radius: 8px !important;
@@ -2546,6 +2592,8 @@
                 font-size: 10pt !important;
                 text-align: right !important;
                 color: #ffffff !important;
+                background: #050505 !important;
+                background-color: #050505 !important;
                 line-height: 1.35 !important;
             }
 
@@ -2565,6 +2613,7 @@
                 padding: 4mm 2mm !important;
                 margin: 0 auto !important;
                 background: #050505 !important;
+                background-color: #050505 !important;
             }
 
             #view-documentation.active .closing-center-box {
@@ -2573,6 +2622,7 @@
                 margin: auto 0 !important;
                 padding: 8mm !important;
                 width: 100% !important;
+                background: #050505 !important;
             }
 
             #view-documentation.active .footer-main {
@@ -2594,6 +2644,7 @@
                 color: #fbbf24 !important;
                 border-top: 2px solid #d4af37 !important;
                 padding-top: 3mm !important;
+                background: #050505 !important;
             }
 
             #view-documentation.active .footer-right { text-align: right !important; color: #fbbf24 !important; }
@@ -2818,7 +2869,7 @@
 
             <div class="action-buttons-grid no-print" id="actionButtonsGrid">
                 <button type="button" class="btn-add-loc" id="addLocationBtn" onclick="addLocation()">+ إضافة موقع (متبقي 11)</button>
-                <button type="button" class="btn-add-note" id="addGeneralNoteBtn" onclick="addGeneralNote()">+ إضافة ملاحظة</button>
+                <button type="button" class="btn-add-note" id="addGeneralNoteBtn" onclick="addGeneralNote()">+ إضافة تغطية</button>
             </div>
 
             <div class="doc-closing-page" id="docClosingPage">
@@ -4286,7 +4337,7 @@
                             notePrint.innerHTML = '';
                             const prefixSpan = document.createElement('span');
                             prefixSpan.className = 'note-prefix';
-                            prefixSpan.textContent = 'ملاحظة: ';
+                            prefixSpan.textContent = 'تغطية: ';
                             notePrint.appendChild(prefixSpan);
                             notePrint.appendChild(document.createTextNode(val));
                         }
@@ -4316,7 +4367,7 @@
                             notePrint.innerHTML = '';
                             const prefixSpan = document.createElement('span');
                             prefixSpan.className = 'note-prefix';
-                            prefixSpan.textContent = 'ملاحظة: ';
+                            prefixSpan.textContent = 'تغطية: ';
                             notePrint.appendChild(prefixSpan);
                             notePrint.appendChild(document.createTextNode(val));
                         }
@@ -4474,8 +4525,8 @@
                 </div>
 
                 <div class="form-group notes-group" id="${locId}_noteGroup">
-                    <label>ملاحظة الموقع (اختياري)</label>
-                    <input type="text" class="note-input screen-only-field" placeholder="أضف ملاحظة حول الموقع إن وجدت...">
+                    <label>تغطية</label>
+                    <input type="text" class="note-input screen-only-field" placeholder="أضف تغطية حول الموقع إن وجدت...">
                     <div class="note-print print-only-field"></div>
                 </div>
             `;
@@ -4518,11 +4569,11 @@
             card.id = 'gen_note_single';
             card.innerHTML = `
                 <div class="general-note-header">
-                    <span class="general-note-title">ملاحظة</span>
+                    <span class="general-note-title">تغطية</span>
                     <button type="button" class="btn-delete" onclick="removeGeneralNote('gen_note_single')">حذف</button>
                 </div>
                 <div class="form-group">
-                    <input type="text" class="general-note-input screen-only-field" placeholder="اكتب الملاحظة هنا...">
+                    <input type="text" class="general-note-input screen-only-field" placeholder="اكتب التغطية هنا...">
                     <div class="general-note-print print-only-field"></div>
                 </div>
             `;
