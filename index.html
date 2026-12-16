@@ -572,7 +572,16 @@
         }
 
         .logo-chip-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-        .logo-chip-thumb { width: 34px; height: 34px; object-fit: contain; border-radius: 6px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(251, 191, 36, 0.3); padding: 2px; display: none; flex-shrink: 0; }
+        .logo-chip-thumb {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            background: transparent;
+            border: none;
+            padding: 0;
+            display: none;
+            flex-shrink: 0;
+        }
         .logo-chip-text { font-size: 0.88rem; font-weight: 800; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .logo-chip-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
@@ -1319,9 +1328,40 @@
 
             .om-slide:last-child { page-break-after: auto !important; break-after: auto !important; }
 
-            .om-corner-logos-box { position: absolute !important; top: 9mm !important; right: 13mm !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 2mm !important; z-index: 20 !important; max-width: 60mm !important; }
-            .om-logos-row { display: flex !important; align-items: center !important; justify-content: center !important; gap: 3mm !important; }
-            .om-top-logo-img { height: 21mm !important; width: auto !important; max-width: 28mm !important; object-fit: contain !important; display: block !important; }
+            .om-corner-logos-box {
+                position: absolute !important;
+                top: 9mm !important;
+                right: 13mm !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 2mm !important;
+                z-index: 20 !important;
+                max-width: 60mm !important;
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            .om-logos-row {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 3mm !important;
+                background: transparent !important;
+                border: none !important;
+            }
+            .om-top-logo-img {
+                height: 21mm !important;
+                width: auto !important;
+                max-width: 28mm !important;
+                object-fit: contain !important;
+                display: block !important;
+                background: transparent !important;
+                border: none !important;
+                outline: none !important;
+                box-shadow: none !important;
+                mix-blend-mode: lighten !important;
+            }
             .om-top-logo-caption { color: #ffffff !important; font-size: 11.5pt !important; font-weight: 900 !important; text-align: center !important; line-height: 1.2 !important; white-space: nowrap !important; }
 
             .om-cover-center { margin: auto !important; text-align: center !important; z-index: 5 !important; width: 84% !important; }
@@ -1364,9 +1404,33 @@
             .om-photo-frame.empty-slot { visibility: hidden !important; border: none !important; }
             .om-photo-frame img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
 
-            .om-center-watermark-wrap { position: absolute !important; top: 50% !important; left: 50% !important; width: 48mm !important; height: 48mm !important; transform: translate(-50%, -44%) !important; display: flex !important; align-items: center !important; justify-content: center !important; pointer-events: none !important; z-index: 2 !important; }
+            .om-center-watermark-wrap {
+                position: absolute !important;
+                top: 50% !important;
+                left: 50% !important;
+                width: 48mm !important;
+                height: 48mm !important;
+                transform: translate(-50%, -44%) !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                pointer-events: none !important;
+                z-index: 2 !important;
+                background: transparent !important;
+                border: none !important;
+            }
             .om-center-watermark-wrap.no-header-wm { transform: translate(-50%, -50%) !important; }
-            .om-center-watermark-img { width: 46mm !important; height: 46mm !important; object-fit: contain !important; opacity: 0.22 !important; display: block !important; }
+            .om-center-watermark-img {
+                width: 46mm !important;
+                height: 46mm !important;
+                object-fit: contain !important;
+                opacity: 0.25 !important;
+                display: block !important;
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                mix-blend-mode: lighten !important;
+            }
 
             .om-closing-center { margin: auto !important; text-align: center !important; z-index: 5 !important; }
             .om-closing-phrase { font-family: 'Amiri', 'Cairo', serif !important; font-size: 46pt !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.35 !important; }
@@ -2084,8 +2148,10 @@
                     const canvas = document.createElement('canvas');
                     canvas.width = width;
                     canvas.height = height;
-                    canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-                    const outputType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+                    const ctx = canvas.getContext('2d');
+                    ctx.clearRect(0, 0, width, height);
+                    ctx.drawImage(img, 0, 0, width, height);
+                    const outputType = (file.type === 'image/png' || file.type === 'image/webp' || file.type === 'image/svg+xml') ? 'image/png' : 'image/jpeg';
                     callback(canvas.toDataURL(outputType, quality));
                 };
                 img.onerror = () => callback(event.target.result);
@@ -2387,11 +2453,14 @@
         window.handleOfficialLogoUpload = function(input) {
             const file = input.files && input.files[0];
             if (!file) return;
-            compressImageFile(file, 500, 0.85, function(dataUrl) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const dataUrl = event.target.result;
                 officialLogo1Src = dataUrl;
                 try { localStorage.setItem(OFFICIAL_MATCH_LOGO1_KEY, dataUrl); } catch (err) {}
                 syncOfficialLogoUI();
-            });
+            };
+            reader.readAsDataURL(file);
         };
 
         window.removeOfficialLogo = function() {
