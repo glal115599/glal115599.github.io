@@ -1260,19 +1260,30 @@
 
         /* ================= تنسيقات الطباعة الموحدة والنظيفة ================= */
         @media print {
-            @page { size: A4 portrait; margin: 8mm; }
+            @page {
+                size: A4 portrait;
+                margin: 0 !important;
+            }
 
-            html, body, .container, .view.active, .doc-page-one, .doc-page-two, .doc-closing-page,
+            html {
+                background-color: #050505 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            body, .container, .view.active, .doc-page-one, .doc-page-two, .doc-closing-page,
             #display-wrap, #power-display-wrap, #comp-display-wrap {
+                background-color: #050505 !important;
                 background: #050505 !important;
                 box-shadow: none !important;
             }
 
-            html, body {
+            body {
                 color: #f8fafc !important;
-                padding: 0 !important;
+                padding: 7mm !important;
                 margin: 0 !important;
                 width: 100% !important;
+                min-height: 100vh !important;
                 height: auto !important;
                 overflow: visible !important;
                 zoom: 1 !important;
@@ -1292,6 +1303,7 @@
 
             /* توثيق المباراة بالعرض (A4 Landscape) */
             html.printing-official-match, body.printing-official-match {
+                padding: 0 !important;
                 width: 297mm !important;
                 min-width: 297mm !important;
                 max-width: 297mm !important;
@@ -2126,7 +2138,7 @@
             if (!styleEl) return;
             styleEl.textContent = mode === 'landscape'
                 ? '@media print { @page { size: A4 landscape !important; margin: 0 !important; } }'
-                : '@media print { @page { size: A4 portrait !important; margin: 6mm !important; } }';
+                : '@media print { @page { size: A4 portrait !important; margin: 0 !important; } }';
         }
 
         function compressImageFile(file, maxDimension, quality, callback) {
