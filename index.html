@@ -1380,31 +1380,59 @@
                 background: #050505 !important;
                 border: none !important;
                 border-radius: 0 !important;
-                padding: 1.5mm 4mm 2mm 4mm !important;
-                margin-bottom: 2mm !important;
+                padding: 2mm 4mm 3mm 4mm !important;
+                margin-bottom: 2.5mm !important;
                 text-align: center !important;
                 width: 100% !important;
             }
 
-            .doc-header .dept-white, .header-section .dept-white { display: block !important; font-size: 20pt !important; color: #ffffff !important; font-weight: 900 !important; margin-bottom: 0.5mm !important; line-height: 1.15 !important; }
-            .doc-header .force-gold, .header-section .force-gold { display: block !important; font-size: 14pt !important; color: #ffd700 !important; font-weight: 900 !important; margin-bottom: 1.5mm !important; line-height: 1.15 !important; }
-            .report-title-main, .section-frame-badge { display: inline-block !important; border: none !important; background: transparent !important; padding: 0.5mm 6mm !important; font-size: 11.5pt !important; color: #ffffff !important; font-weight: 900 !important; }
+            .doc-header .dept-white, .header-section .dept-white {
+                display: block !important;
+                font-size: 24pt !important;
+                color: #ffffff !important;
+                font-weight: 900 !important;
+                margin-top: 1.5mm !important;
+                margin-bottom: 3.5mm !important;
+                line-height: 1.2 !important;
+            }
 
+            .doc-header .force-gold, .header-section .force-gold {
+                display: block !important;
+                font-size: 14.5pt !important;
+                color: #ffd700 !important;
+                font-weight: 900 !important;
+                margin-bottom: 2.5mm !important;
+                line-height: 1.2 !important;
+            }
+
+            .report-title-main, .section-frame-badge {
+                display: inline-block !important;
+                border: none !important;
+                background: transparent !important;
+                padding: 0.5mm 6mm !important;
+                font-size: 12pt !important;
+                color: #ffffff !important;
+                font-weight: 900 !important;
+                margin-top: 0.5mm !important;
+            }
+
+            /* تصغير شريط اليوم والتاريخ الأصفر في جميع الأقسام */
             .global-date-banner {
                 background: rgba(251, 191, 36, 0.22) !important;
                 border-right: 4px solid rgba(251, 191, 36, 0.85) !important;
                 border-radius: 5px !important;
-                padding: 2mm 6mm !important;
-                margin-bottom: 2.5mm !important;
+                padding: 1.2mm 8mm !important;
+                margin: 0 auto 3mm auto !important;
                 display: flex !important;
                 justify-content: center !important;
                 align-items: center !important;
-                flex-wrap: wrap !important;
-                gap: 14mm !important;
-                font-size: 11pt !important;
+                flex-wrap: nowrap !important;
+                gap: 8mm !important;
+                font-size: 10pt !important;
                 font-weight: 800 !important;
                 color: #fef08a !important;
-                width: 100% !important;
+                width: fit-content !important;
+                max-width: 90% !important;
             }
 
             .print-note-box { background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 4px solid #fbbf24 !important; border-radius: 6px !important; padding: 2.5mm 4.5mm !important; margin-top: 2mm !important; break-inside: avoid !important; }
@@ -1490,17 +1518,52 @@
             #view-documentation.active .general-note-header,
             #view-documentation.active .action-buttons-grid { display: none !important; }
 
-            #view-documentation.active .doc-header { padding: 0.8mm 4mm 1mm 4mm !important; margin-bottom: 1.2mm !important; }
+            #view-documentation.active .doc-header { padding: 1.5mm 4mm 2.5mm 4mm !important; margin-bottom: 2mm !important; }
             #view-documentation.active .doc-page-one, #view-documentation.active .doc-page-two { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 100% !important; min-height: 274mm !important; margin: 0 auto !important; }
             #view-documentation.active .doc-page-two { break-before: page !important; page-break-before: always !important; padding-top: 1.5mm !important; }
             #view-documentation.active .doc-page-two.empty-second-page { display: none !important; }
 
-            #view-documentation.active .doc-meta-card { background: rgba(251, 191, 36, 0.22) !important; border: none !important; border-right: 4px solid rgba(251, 191, 36, 0.85) !important; border-radius: 5px !important; padding: 1.2mm 6mm !important; margin-bottom: 1.8mm !important; }
-            #view-documentation.active .grid-2-meta { display: flex !important; justify-content: center !important; align-items: center !important; gap: 14mm !important; }
-            #view-documentation.active .doc-meta-card .form-group { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 2.5mm !important; margin-bottom: 0 !important; width: auto !important; }
-            #view-documentation.active .doc-meta-card .form-group label { color: #fef08a !important; font-size: 10.5pt !important; font-weight: 800 !important; margin-bottom: 0 !important; width: auto !important; }
+            #view-documentation.active .doc-meta-card {
+                background: rgba(251, 191, 36, 0.22) !important;
+                border: none !important;
+                border-right: 4px solid rgba(251, 191, 36, 0.85) !important;
+                border-radius: 5px !important;
+                padding: 1.2mm 8mm !important;
+                margin: 0 auto 2.5mm auto !important;
+                width: fit-content !important;
+                max-width: 90% !important;
+            }
+            #view-documentation.active .grid-2-meta {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                gap: 8mm !important;
+            }
+            #view-documentation.active .doc-meta-card .form-group {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 2mm !important;
+                margin-bottom: 0 !important;
+                width: auto !important;
+            }
+            #view-documentation.active .doc-meta-card .form-group label {
+                color: #fef08a !important;
+                font-size: 10pt !important;
+                font-weight: 800 !important;
+                margin-bottom: 0 !important;
+                width: auto !important;
+            }
             #view-documentation.active .doc-meta-card .form-group label::after { content: ':' !important; }
-            #view-documentation.active .print-only-field { display: inline-block !important; background: transparent !important; color: #fef08a !important; border: none !important; padding: 0 !important; font-size: 10.5pt !important; font-weight: 800 !important; }
+            #view-documentation.active .print-only-field {
+                display: inline-block !important;
+                background: transparent !important;
+                color: #fef08a !important;
+                border: none !important;
+                padding: 0 !important;
+                font-size: 10pt !important;
+                font-weight: 800 !important;
+            }
 
             #view-documentation.active .notes-group.empty-note,
             #view-documentation.active .general-note-card.empty-note,
@@ -1511,7 +1574,19 @@
             #view-documentation.active .location-card { background: #050505 !important; border: 1.2px solid rgba(251, 191, 36, 0.55) !important; border-right: 4px solid #fbbf24 !important; border-radius: 7px !important; padding: 1.3mm 3mm !important; margin: 0 !important; break-inside: avoid !important; }
             #view-documentation.active .loc-print-inline-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 3mm !important; width: 100% !important; }
             #view-documentation.active .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 44mm !important; max-width: 44mm !important; }
-            #view-documentation.active .loc-name-underlined { display: inline-block !important; font-size: 10pt !important; font-weight: 900 !important; color: #ffd700 !important; border-bottom: 1.5px solid #fbbf24 !important; padding-bottom: 1mm !important; line-height: 1.2 !important; word-break: break-word !important; }
+            #view-documentation.active .loc-name-underlined {
+                display: inline-block !important;
+                font-size: 10pt !important;
+                font-weight: 900 !important;
+                color: #fef08a !important;
+                background: rgba(251, 191, 36, 0.2) !important;
+                border: 1px solid rgba(251, 191, 36, 0.45) !important;
+                border-radius: 12px !important;
+                padding: 1mm 3.5mm !important;
+                line-height: 1.25 !important;
+                word-break: break-word !important;
+                width: fit-content !important;
+            }
 
             #view-documentation.active .photos-grid-4 { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 2mm !important; flex: 1 !important; min-width: 0 !important; }
             #view-documentation.active .photo-box { border: 1px solid rgba(251, 191, 36, 0.55) !important; padding: 0.6mm !important; border-radius: 5px !important; background: #050505 !important; display: flex !important; align-items: center !important; justify-content: center !important; }
@@ -1622,7 +1697,7 @@
                         </div>
                     </div>
                     <div class="form-group" style="margin-bottom: 0;">
-                        <label for="om-stadium">اسم الملعب / الموقع</label>
+                        <label for="om-stadium">الموقع</label>
                         <input type="text" id="om-stadium" placeholder="مثال: ملعب جامعة الجوف">
                     </div>
 
@@ -1797,7 +1872,7 @@
                         </div>
                         <div class="form-row time-location-row">
                             <div class="form-group"><label>الوقت</label><input type="time" class="inp-time"></div>
-                            <div class="form-group"><label>المكان</label><input type="text" class="inp-location" placeholder="اسم الملعب"></div>
+                            <div class="form-group"><label>الموقع</label><input type="text" class="inp-location" placeholder="اسم الملعب"></div>
                         </div>
                     </div>
                 </div>
@@ -2460,7 +2535,7 @@
 
             const t1 = document.getElementById('om-team1').value.trim() || 'الفريق الأول';
             const t2 = document.getElementById('om-team2').value.trim() || 'الفريق الثاني';
-            const stadium = document.getElementById('om-stadium').value.trim() || 'ملعب المباراة';
+            const stadium = document.getElementById('om-stadium').value.trim() || 'الموقع';
 
             const coverLogosHtml = `
                 <div class="om-corner-logos-box">
@@ -2562,7 +2637,7 @@
                 </div>
                 <div class="form-row time-location-row">
                     <div class="form-group"><label>الوقت</label><input type="time" class="inp-time"></div>
-                    <div class="form-group"><label>المكان</label><input type="text" class="inp-location" placeholder="اسم الملعب"></div>
+                    <div class="form-group"><label>الموقع</label><input type="text" class="inp-location" placeholder="اسم الملعب"></div>
                 </div>
             `;
             container.appendChild(div);
@@ -2612,7 +2687,7 @@
                         <div class="meta-item"><span class="meta-label">اللعبة</span><span class="meta-value">${escapeHtml(game)}</span></div>
                         <div class="meta-item"><span class="meta-label">الدرجة</span><span class="meta-value">${escapeHtml(grade)}</span></div>
                         <div class="meta-item meta-time"><span class="meta-label">الوقت</span><span class="meta-value">${escapeHtml(time)}</span></div>
-                        <div class="meta-item"><span class="meta-label">المكان</span><span class="meta-value">${escapeHtml(loc)}</span></div>
+                        <div class="meta-item"><span class="meta-label">الموقع</span><span class="meta-value">${escapeHtml(loc)}</span></div>
                     </div>
                 `;
                 fragment.appendChild(card);
