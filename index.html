@@ -38,7 +38,6 @@
             background-color: var(--midnight-black);
             color: var(--text-pure);
             min-height: 100vh;
-            width: 100%;
             overflow-x: hidden;
         }
 
@@ -51,7 +50,6 @@
             padding: 1.8rem 1rem;
             text-align: center;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
-            width: 100%;
         }
 
         header.main-header .main-dept-title {
@@ -184,13 +182,11 @@
             margin-bottom: 1.4rem;
             border-bottom: 1px solid var(--border-royal);
             padding-bottom: 0.85rem;
-            width: 100%;
         }
 
         .section-header-bar h2 {
             color: var(--gold-accent);
             font-size: 1.45rem;
-            margin: 0;
             font-weight: 900;
         }
 
@@ -214,7 +210,6 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            width: 100%;
         }
 
         .landscape-print-notice strong { color: var(--gold-bright); font-weight: 900; }
@@ -226,7 +221,6 @@
             gap: 1rem;
             margin-bottom: 1rem;
             align-items: start;
-            width: 100%;
         }
 
         .form-row.time-location-row { grid-template-columns: 155px minmax(0, 1fr); }
@@ -237,7 +231,6 @@
             flex-direction: column;
             position: relative;
             min-width: 0;
-            width: 100%;
         }
 
         .form-row .form-group { margin-bottom: 0; }
@@ -249,7 +242,6 @@
             font-size: 0.95rem;
             font-weight: 700;
             line-height: 1.35;
-            width: 100%;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -260,7 +252,6 @@
         input[type="time"],
         select {
             width: 100%;
-            max-width: 100%;
             min-width: 0;
             height: var(--input-height);
             padding: 0 0.85rem;
@@ -336,7 +327,6 @@
             border-radius: 10px;
             background: #0d1322;
             border: 1px solid var(--border-royal);
-            width: 100%;
         }
 
         .note-box-header {
@@ -347,7 +337,7 @@
             gap: 8px;
         }
 
-        .note-box-header label { margin: 0; color: var(--gold-light); font-size: 0.95rem; width: auto; }
+        .note-box-header label { margin: 0; color: var(--gold-light); font-size: 0.95rem; }
 
         .note-hide-btn {
             background: transparent;
@@ -369,7 +359,6 @@
             background: #162033;
             border: 1px solid #444;
             border-right: 4px solid var(--gold-accent);
-            width: 100%;
         }
 
         .print-note-title { color: var(--gold-accent); font-size: 0.95rem; font-weight: 800; margin-bottom: 4px; }
@@ -450,7 +439,6 @@
             border-radius: 16px;
             padding: 20px 16px;
             margin-bottom: 18px;
-            width: 100%;
         }
 
         .doc-header .dept-white { color: #ffffff; font-size: 1.9rem; font-weight: 900; margin-bottom: 4px; line-height: 1.25; }
@@ -476,7 +464,6 @@
             padding: 16px 18px;
             margin-bottom: 18px;
             position: relative;
-            width: 100%;
         }
 
         .grid-2-meta {
@@ -484,7 +471,6 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 1rem;
             align-items: start;
-            width: 100%;
         }
 
         .grid-2-meta .form-group { margin-bottom: 0; }
@@ -537,7 +523,7 @@
 
         .print-only-field { display: none; }
 
-        /* ================= إطار اليوم والتاريخ الموحد (نفس الصورة) ================= */
+        /* ================= إطار اليوم والتاريخ الموحد ================= */
         .global-date-banner {
             background: linear-gradient(180deg, rgba(64, 50, 14, 0.75) 0%, rgba(18, 14, 6, 0.95) 100%);
             border: 1px solid rgba(251, 191, 36, 0.48);
@@ -569,7 +555,6 @@
             margin-top: 14px;
             padding-top: 14px;
             border-top: 1px dashed rgba(251, 191, 36, 0.3);
-            width: 100%;
         }
 
         .logo-upload-chip {
@@ -581,7 +566,6 @@
             border: 1px solid rgba(251, 191, 36, 0.38);
             padding: 10px 12px;
             border-radius: 10px;
-            width: 100%;
         }
 
         .logo-chip-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
@@ -610,7 +594,6 @@
             border-radius: 16px;
             padding: 16px;
             margin-bottom: 16px;
-            width: 100%;
         }
 
         .official-slide-header {
@@ -634,7 +617,7 @@
             font-size: 0.96rem;
         }
 
-        .official-grid-2x2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+        .official-grid-2x2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
         .official-photo-slot {
             border: 1.5px solid rgba(251, 191, 36, 0.35);
@@ -660,7 +643,6 @@
             font-size: 0.92rem;
             font-weight: 700;
             text-align: center;
-            width: 100%;
         }
 
         .doc-page-divider-banner {
@@ -676,12 +658,11 @@
             color: var(--gold-bright);
             font-size: 0.95rem;
             font-weight: 900;
-            width: 100%;
         }
 
         .doc-page-divider-banner.visible-on-screen { display: flex; }
 
-        .doc-locations-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px; width: 100%; }
+        .doc-locations-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px; }
         .doc-locations-list:empty { display: none; margin-bottom: 0; }
         .doc-page-two.empty-second-page { display: none; }
 
@@ -693,7 +674,6 @@
             padding: 18px;
             display: flex;
             flex-direction: column;
-            width: 100%;
         }
 
         .loc-header {
@@ -772,12 +752,12 @@
 
         .btn-delete:hover { background: #991b1b; color: #ffffff; }
 
-        .loc-name-bar { margin-bottom: 12px; width: 100%; }
+        .loc-name-bar { margin-bottom: 12px; }
         .loc-name-bar label { color: var(--gold-bright); font-size: 0.94rem; margin-bottom: 5px; }
-        .loc-print-inline-row { display: block; width: 100%; }
+        .loc-print-inline-row { display: block; }
         .loc-print-label-col { display: none; }
 
-        .photos-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; }
+        .photos-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 
         .photo-box {
             border: 1.5px solid rgba(251, 191, 36, 0.35);
@@ -851,14 +831,13 @@
             border-radius: 14px;
             padding: 14px 16px;
             margin-bottom: 16px;
-            width: 100%;
         }
 
         .general-note-card .form-group { margin-bottom: 0; }
         .general-note-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
         .general-note-title { color: var(--gold-bright); font-weight: 800; font-size: 1rem; }
 
-        .action-buttons-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; width: 100%; }
+        .action-buttons-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
         .action-buttons-grid.single-col { grid-template-columns: 1fr; }
 
         .btn-add-loc {
@@ -891,19 +870,6 @@
         .btn-add-note:hover { background: rgba(255, 255, 255, 0.16); border-color: var(--gold-bright); }
         .btn-add-note.hidden-once { display: none; }
 
-        .btn-doc-print {
-            width: 100%;
-            background: linear-gradient(135deg, #f59e0b, #92400e);
-            color: #ffffff;
-            border: none;
-            height: 54px;
-            border-radius: 11px;
-            font-size: 1.18rem;
-            font-weight: 900;
-            cursor: pointer;
-            margin-bottom: 18px;
-        }
-
         .doc-closing-page .closing-center-box,
         .doc-closing-page .footer-bottom { display: none; }
 
@@ -915,14 +881,12 @@
             border: 2px solid var(--gold-accent);
             margin-top: 1.25rem;
             text-align: center;
-            width: 100%;
         }
 
         .actual-strength-box label { color: var(--gold-light); font-size: 1.1rem; margin-bottom: 0.5rem; }
         .actual-strength-box input { font-weight: 900; font-size: 1.5rem; height: 52px; color: var(--gold-light); text-align: center; background: #050505; border: 1px solid var(--gold-dark); }
 
         .luxury-container {
-            width: 100%;
             max-width: 900px;
             margin: 0 auto 18px auto;
             background: #0f172a;
@@ -940,11 +904,10 @@
             border-radius: 15px;
             padding: 16px 14px;
             margin-bottom: 18px;
-            width: 100%;
         }
 
-        .header-section .dept-white { font-size: 1.6rem; color: #ffffff; margin: 0 0 3px 0; font-weight: 900; line-height: 1.25; }
-        .header-section .force-gold { font-size: 1.12rem; color: #ffd700; margin: 0 0 10px 0; font-weight: 800; line-height: 1.3; }
+        .header-section .dept-white { font-size: 1.6rem; color: #ffffff; margin-bottom: 3px; font-weight: 900; line-height: 1.25; }
+        .header-section .force-gold { font-size: 1.12rem; color: #ffd700; margin-bottom: 10px; font-weight: 800; line-height: 1.3; }
 
         .header-section .section-frame-badge {
             display: inline-block;
@@ -969,11 +932,11 @@
             border-radius: 10px;
         }
 
-        .support-inline-box label { margin: 0; color: #fbbf24; font-size: 0.92rem; font-weight: 800; width: auto; }
+        .support-inline-box label { margin: 0; color: #fbbf24; font-size: 0.92rem; font-weight: 800; }
         .support-inline-box input { width: 64px; height: 32px; padding: 0 6px; text-align: center; font-size: 0.98rem; font-weight: 800; background-color: #050505; border: 1px solid #fbbf24; color: #ffffff; border-radius: 6px; }
         .support-print-badge { background: rgba(251, 191, 36, 0.18); border: 1px solid #fbbf24; color: #fbbf24; padding: 3px 12px; border-radius: 14px; font-size: 0.92rem; font-weight: 800; }
 
-        .comp-category-box { background: #172133; border: 1px solid var(--border-royal); border-radius: 11px; padding: 12px 14px; margin-bottom: 12px; width: 100%; }
+        .comp-category-box { background: #172133; border: 1px solid var(--border-royal); border-radius: 11px; padding: 12px 14px; margin-bottom: 12px; }
         .comp-category-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
         .comp-category-header label { font-size: 1.05rem; color: var(--gold-light); margin: 0; font-weight: 800; flex: 1; }
 
@@ -1002,11 +965,11 @@
 
         .match-entry-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed rgba(255, 255, 255, 0.2); padding-bottom: 8px; margin-bottom: 12px; }
         .match-entry:not(:first-child) .match-entry-header { margin-top: 20px; }
-        .match-entry-title { color: #fbbf24; margin: 0; font-size: 1.15rem; font-weight: 800; }
+        .match-entry-title { color: #fbbf24; font-size: 1.15rem; font-weight: 800; }
 
         .btn-delete-match { background: rgba(127, 29, 29, 0.45); color: #fecaca; border: 1px solid #ef4444; padding: 4px 12px; border-radius: 7px; cursor: pointer; font-size: 0.88rem; font-weight: 800; }
 
-        .match-card { background: #1a2436; border: 1px solid rgba(255, 255, 255, 0.12); border-right: 5px solid #fbbf24; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; width: 100%; }
+        .match-card { background: #1a2436; border: 1px solid rgba(255, 255, 255, 0.12); border-right: 5px solid #fbbf24; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
         .teams-display { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 1.05rem; font-weight: 800; margin: 4px 0 8px 0; color: #ffffff; }
         .team-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .team-name:first-child { text-align: left; }
@@ -1023,10 +986,10 @@
             background: linear-gradient(135deg, #f59e0b, #92400e);
             color: #ffffff;
             border: none;
-            border-radius: 10px;
-            height: 50px;
-            font-size: 1.08rem;
-            font-weight: 800;
+            border-radius: 11px;
+            height: 52px;
+            font-size: 1.12rem;
+            font-weight: 900;
             cursor: pointer;
             width: 100%;
             margin-top: 10px;
@@ -1087,9 +1050,6 @@
 
             html, body {
                 color: #f8fafc !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                width: 100% !important;
                 height: auto !important;
                 overflow: visible !important;
             }
@@ -1101,9 +1061,9 @@
                 display: none !important;
             }
 
-            .container { padding: 0 !important; margin: 0 auto !important; width: 100% !important; max-width: 100% !important; display: block !important; }
+            .container { padding: 0 !important; margin: 0 auto !important; max-width: 100% !important; display: block !important; }
             .view { display: none !important; }
-            .view.active { display: block !important; width: 100% !important; max-width: 100% !important; }
+            .view.active { display: block !important; }
 
             /* توثيق المباراة بالعرض (A4 Landscape) */
             html.printing-official-match, body.printing-official-match {
@@ -1186,7 +1146,7 @@
             .doc-header .force-gold, .header-section .force-gold { display: block !important; font-size: 14.5pt !important; color: #ffd700 !important; font-weight: 900 !important; margin-bottom: 2.5mm !important; }
             .report-title-main, .section-frame-badge { display: inline-block !important; border: none !important; background: transparent !important; padding: 0.5mm 6mm !important; font-size: 12pt !important; color: #ffffff !important; font-weight: 900 !important; }
 
-            /* إطار اليوم والتاريخ الموحد عند الطباعة في جميع الأقسام */
+            /* إطار اليوم والتاريخ الموحد عند الطباعة */
             .global-date-banner,
             #view-documentation.active .doc-meta-card {
                 background: linear-gradient(180deg, rgba(64, 50, 14, 0.78) 0%, rgba(18, 14, 6, 0.96) 100%) !important;
@@ -1212,7 +1172,7 @@
             .print-note-title { color: #fbbf24 !important; font-size: 10pt !important; font-weight: 900 !important; }
             .print-note-content { color: #ffffff !important; font-size: 10pt !important; font-weight: 700 !important; }
 
-            /* جدول المباريات — تكبير وتوضيح خط (اللعبة، الدرجة، الوقت، الموقع) بنفس الألوان */
+            /* جدول المباريات */
             #view-matches.active #display-wrap { border: none !important; padding: 0 !important; }
             #view-matches.active #cards-area { display: flex !important; flex-direction: column !important; gap: 1.6mm !important; }
             #view-matches.active .match-card { background: #050505 !important; border: 1.5px solid #64748b !important; border-right: 5px solid #fbbf24 !important; border-radius: 7px !important; padding: 2mm 3.5mm !important; break-inside: avoid !important; }
@@ -1228,7 +1188,6 @@
             #view-dailypower.active .print-footer, #view-completion.active .print-footer { display: none !important; }
             #view-completion.active .support-print-badge { background: transparent !important; border: none !important; font-size: 11pt !important; color: #fbbf24 !important; }
 
-            /* تصغير مربعي القوة الأساسية والفعلية مع بقاء نفس الإطار */
             #view-completion.active .strength-cards-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 4mm !important; margin-bottom: 3.5mm !important; }
             #view-completion.active .strength-card-primary,
             #view-completion.active .strength-card-actual {
@@ -1261,13 +1220,13 @@
             #view-documentation.active .general-note-header,
             #view-documentation.active .action-buttons-grid { display: none !important; }
 
-            #view-documentation.active .doc-page-one, #view-documentation.active .doc-page-two { display: flex !important; flex-direction: column !important; width: 100% !important; min-height: 274mm !important; }
+            #view-documentation.active .doc-page-one, #view-documentation.active .doc-page-two { display: flex !important; flex-direction: column !important; min-height: 274mm !important; }
             #view-documentation.active .doc-page-two { break-before: page !important; page-break-before: always !important; }
             #view-documentation.active .doc-page-two.empty-second-page { display: none !important; }
 
             #view-documentation.active .grid-2-meta { display: flex !important; justify-content: center !important; align-items: center !important; gap: 10mm !important; }
-            #view-documentation.active .doc-meta-card .form-group { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 2mm !important; margin: 0 !important; width: auto !important; }
-            #view-documentation.active .doc-meta-card .form-group label { color: #fef08a !important; font-size: 10.5pt !important; font-weight: 800 !important; margin: 0 !important; width: auto !important; }
+            #view-documentation.active .doc-meta-card .form-group { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 2mm !important; margin: 0 !important; }
+            #view-documentation.active .doc-meta-card .form-group label { color: #fef08a !important; font-size: 10.5pt !important; font-weight: 800 !important; margin: 0 !important; }
             #view-documentation.active .doc-meta-card .form-group label::after { content: ':' !important; }
             #view-documentation.active .print-only-field { display: inline-block !important; color: #ffffff !important; font-size: 10.5pt !important; font-weight: 900 !important; }
 
@@ -1276,7 +1235,7 @@
             #view-documentation.active .photo-box.empty-photo,
             #view-documentation.active #generalNotesContainer.all-empty { display: none !important; }
 
-            #view-documentation.active .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 2mm !important; width: 100% !important; }
+            #view-documentation.active .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 2mm !important; }
 
             #view-documentation.active .location-card {
                 background: #0c1220 !important;
@@ -1288,7 +1247,7 @@
                 break-inside: avoid !important;
             }
 
-            #view-documentation.active .loc-print-inline-row { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 4mm !important; width: 100% !important; }
+            #view-documentation.active .loc-print-inline-row { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 4mm !important; }
             #view-documentation.active .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 46mm !important; max-width: 46mm !important; }
 
             #view-documentation.active .loc-name-underlined {
@@ -1437,7 +1396,7 @@
                 <div id="officialMatchSlidesContainer"></div>
 
                 <button type="button" class="btn-add-loc" style="margin-bottom: 14px;" onclick="addOfficialMatchSlide()">+ إضافة صفحة صور جديدة (٤ صور)</button>
-                <button type="button" class="btn-doc-print" onclick="printOfficialMatchReport()">طباعة توثيق المباراة / حفظ PDF</button>
+                <button type="button" class="match-btn-primary" style="margin-bottom: 18px;" onclick="printOfficialMatchReport()">طباعة توثيق المباراة / حفظ PDF</button>
             </div>
 
             <div id="officialMatchPrintDeck"></div>
@@ -1461,32 +1420,13 @@
                     <div class="grid-2-meta">
                         <div class="form-group">
                             <label for="daySelect">اليوم</label>
-                            <select id="daySelect" class="screen-only-field shared-day-select">
-                                <option value="الأحد">الأحد</option>
-                                <option value="الإثنين">الإثنين</option>
-                                <option value="الثلاثاء">الثلاثاء</option>
-                                <option value="الأربعاء">الأربعاء</option>
-                                <option value="الخميس">الخميس</option>
-                                <option value="الجمعة">الجمعة</option>
-                                <option value="السبت">السبت</option>
-                            </select>
+                            <select id="daySelect" class="screen-only-field shared-day-select"></select>
                             <div id="printDayText" class="print-only-field"></div>
                         </div>
-
                         <div class="form-group" id="hijriDateGroup">
                             <label for="hijriDateDisplay">التاريخ</label>
                             <input type="text" id="hijriDateDisplay" class="hijri-picker-input screen-only-field" readonly onclick="toggleHijriPopover(event, 'doc')" aria-label="التاريخ الهجري">
-                            <div id="hijriPopover" class="hijri-popover" onclick="event.stopPropagation()">
-                                <div class="hijri-wheels">
-                                    <div><div class="hijri-col-label">اليوم</div><select id="hijriDaySelect" class="hijri-select" onchange="onHijriWheelChange('doc')"></select></div>
-                                    <div><div class="hijri-col-label">الشهر</div><select id="hijriMonthSelect" class="hijri-select" onchange="onHijriWheelChange('doc')"></select></div>
-                                    <div><div class="hijri-col-label">السنة</div><select id="hijriYearSelect" class="hijri-select" onchange="onHijriWheelChange('doc')"></select></div>
-                                </div>
-                                <div class="hijri-popover-actions">
-                                    <button type="button" class="btn-hijri-today" onclick="setTodayHijri('doc')">اليوم</button>
-                                    <button type="button" class="btn-hijri-done" onclick="closeHijriPopover()">تم</button>
-                                </div>
-                            </div>
+                            <div id="hijriPopover" class="hijri-popover" onclick="event.stopPropagation()"></div>
                             <div id="printDateHijriText" class="print-only-field"></div>
                         </div>
                     </div>
@@ -1523,7 +1463,7 @@
                 </div>
             </div>
 
-            <button type="button" class="btn-doc-print no-print" onclick="prepareAndPrint()">طباعة التقرير / حفظ PDF</button>
+            <button type="button" class="match-btn-primary no-print" style="margin-bottom: 18px;" onclick="prepareAndPrint()">طباعة التقرير / حفظ PDF</button>
         </div>
 
         <!-- ================= قسم جدول المباريات ================= -->
@@ -1546,30 +1486,12 @@
                 <div class="grid-2-meta" style="background: rgba(251, 191, 36, 0.08); padding: 14px; border-radius: 12px; margin-bottom: 20px; border: 1px solid rgba(251, 191, 36, 0.35); border-right: 4px solid #fbbf24; border-left: 4px solid #fbbf24;">
                     <div class="form-group">
                         <label for="matches-day" style="color: #fbbf24;">اليوم</label>
-                        <select id="matches-day" class="shared-day-select">
-                            <option value="الأحد">الأحد</option>
-                            <option value="الإثنين">الإثنين</option>
-                            <option value="الثلاثاء">الثلاثاء</option>
-                            <option value="الأربعاء">الأربعاء</option>
-                            <option value="الخميس">الخميس</option>
-                            <option value="الجمعة">الجمعة</option>
-                            <option value="السبت">السبت</option>
-                        </select>
+                        <select id="matches-day" class="shared-day-select"></select>
                     </div>
                     <div class="form-group" id="matchesHijriDateGroup">
                         <label for="matchesHijriDateDisplay" style="color: #fbbf24;">التاريخ</label>
                         <input type="text" id="matchesHijriDateDisplay" class="hijri-picker-input" readonly onclick="toggleHijriPopover(event, 'matches')" aria-label="التاريخ الهجري للمباريات">
-                        <div id="matchesHijriPopover" class="hijri-popover" onclick="event.stopPropagation()">
-                            <div class="hijri-wheels">
-                                <div><div class="hijri-col-label">اليوم</div><select id="matchesHijriDaySelect" class="hijri-select" onchange="onHijriWheelChange('matches')"></select></div>
-                                <div><div class="hijri-col-label">الشهر</div><select id="matchesHijriMonthSelect" class="hijri-select" onchange="onHijriWheelChange('matches')"></select></div>
-                                <div><div class="hijri-col-label">السنة</div><select id="matchesHijriYearSelect" class="hijri-select" onchange="onHijriWheelChange('matches')"></select></div>
-                            </div>
-                            <div class="hijri-popover-actions">
-                                <button type="button" class="btn-hijri-today" onclick="setTodayHijri('matches')">اليوم</button>
-                                <button type="button" class="btn-hijri-done" onclick="closeHijriPopover()">تم</button>
-                            </div>
-                        </div>
+                        <div id="matchesHijriPopover" class="hijri-popover" onclick="event.stopPropagation()"></div>
                     </div>
                 </div>
 
@@ -1637,30 +1559,12 @@
                 <div class="grid-2-meta" style="background: rgba(251, 191, 36, 0.08); padding: 14px; border-radius: 12px; margin-bottom: 1.2rem; border: 1px solid rgba(251, 191, 36, 0.35); border-right: 4px solid #fbbf24; border-left: 4px solid #fbbf24;">
                     <div class="form-group">
                         <label for="power-day" style="color: #fbbf24;">اليوم</label>
-                        <select id="power-day" class="shared-day-select">
-                            <option value="الأحد">الأحد</option>
-                            <option value="الإثنين">الإثنين</option>
-                            <option value="الثلاثاء">الثلاثاء</option>
-                            <option value="الأربعاء">الأربعاء</option>
-                            <option value="الخميس">الخميس</option>
-                            <option value="الجمعة">الجمعة</option>
-                            <option value="السبت">السبت</option>
-                        </select>
+                        <select id="power-day" class="shared-day-select"></select>
                     </div>
                     <div class="form-group" id="powerHijriDateGroup">
                         <label for="powerHijriDateDisplay" style="color: #fbbf24;">التاريخ</label>
                         <input type="text" id="powerHijriDateDisplay" class="hijri-picker-input" readonly onclick="toggleHijriPopover(event, 'power')" aria-label="التاريخ الهجري للنشاط اليومي">
-                        <div id="powerHijriPopover" class="hijri-popover" onclick="event.stopPropagation()">
-                            <div class="hijri-wheels">
-                                <div><div class="hijri-col-label">اليوم</div><select id="powerHijriDaySelect" class="hijri-select" onchange="onHijriWheelChange('power')"></select></div>
-                                <div><div class="hijri-col-label">الشهر</div><select id="powerHijriMonthSelect" class="hijri-select" onchange="onHijriWheelChange('power')"></select></div>
-                                <div><div class="hijri-col-label">السنة</div><select id="powerHijriYearSelect" class="hijri-select" onchange="onHijriWheelChange('power')"></select></div>
-                            </div>
-                            <div class="hijri-popover-actions">
-                                <button type="button" class="btn-hijri-today" onclick="setTodayHijri('power')">اليوم</button>
-                                <button type="button" class="btn-hijri-done" onclick="closeHijriPopover()">تم</button>
-                            </div>
-                        </div>
+                        <div id="powerHijriPopover" class="hijri-popover" onclick="event.stopPropagation()"></div>
                     </div>
                 </div>
                 <div class="form-row">
@@ -1726,7 +1630,7 @@
                         <div class="section-frame-badge">التكميل اليومي</div>
                         <div class="support-inline-box">
                             <label for="comp-support">الدعم</label>
-                            <input type="number" id="comp-support" value="0" min="0" oninput="calculateActualStrength(); saveDraftState();">
+                            <input type="number" id="comp-support" value="0" min="0" oninput="calculateActualStrength()">
                         </div>
                     </div>
                 </div>
@@ -1734,36 +1638,18 @@
                 <div class="grid-2-meta" style="background: rgba(251, 191, 36, 0.08); padding: 14px; border-radius: 12px; margin-bottom: 1.2rem; border: 1px solid rgba(251, 191, 36, 0.35); border-right: 4px solid #fbbf24; border-left: 4px solid #fbbf24;">
                     <div class="form-group">
                         <label for="comp-day-editable" style="color: #fbbf24;">اليوم</label>
-                        <select id="comp-day-editable" class="shared-day-select">
-                            <option value="الأحد">الأحد</option>
-                            <option value="الإثنين">الإثنين</option>
-                            <option value="الثلاثاء">الثلاثاء</option>
-                            <option value="الأربعاء">الأربعاء</option>
-                            <option value="الخميس">الخميس</option>
-                            <option value="الجمعة">الجمعة</option>
-                            <option value="السبت">السبت</option>
-                        </select>
+                        <select id="comp-day-editable" class="shared-day-select"></select>
                     </div>
                     <div class="form-group" id="compHijriDateGroup">
                         <label for="compHijriDateDisplay" style="color: #fbbf24;">التاريخ</label>
                         <input type="text" id="compHijriDateDisplay" class="hijri-picker-input" readonly onclick="toggleHijriPopover(event, 'comp')" aria-label="التاريخ الهجري للتكميل">
-                        <div id="compHijriPopover" class="hijri-popover" onclick="event.stopPropagation()">
-                            <div class="hijri-wheels">
-                                <div><div class="hijri-col-label">اليوم</div><select id="compHijriDaySelect" class="hijri-select" onchange="onHijriWheelChange('comp')"></select></div>
-                                <div><div class="hijri-col-label">الشهر</div><select id="compHijriMonthSelect" class="hijri-select" onchange="onHijriWheelChange('comp')"></select></div>
-                                <div><div class="hijri-col-label">السنة</div><select id="compHijriYearSelect" class="hijri-select" onchange="onHijriWheelChange('comp')"></select></div>
-                            </div>
-                            <div class="hijri-popover-actions">
-                                <button type="button" class="btn-hijri-today" onclick="setTodayHijri('comp')">اليوم</button>
-                                <button type="button" class="btn-hijri-done" onclick="closeHijriPopover()">تم</button>
-                            </div>
-                        </div>
+                        <div id="compHijriPopover" class="hijri-popover" onclick="event.stopPropagation()"></div>
                     </div>
                 </div>
 
                 <div class="form-group" style="margin-bottom: 20px;">
                     <label for="comp-total" style="color: var(--gold-accent); font-size: 1.1rem;">القوة الأساسية (الملاك)</label>
-                    <input type="number" id="comp-total" value="100" min="0" oninput="calculateActualStrength(); saveDraftState();" style="font-weight: 800; font-size: 1.25rem;">
+                    <input type="number" id="comp-total" value="100" min="0" oninput="calculateActualStrength()" style="font-weight: 800; font-size: 1.25rem;">
                 </div>
 
                 <div id="comp-categories-container"></div>
@@ -1809,6 +1695,7 @@
     </div>
 
     <script>
+        const WEEK_DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
         const COMP_CATEGORIES = [
             { key: 'absent', label: 'الغياب' },
             { key: 'leaves', label: 'الإجازة' },
@@ -1864,7 +1751,19 @@
             </div>`;
         }
 
-        /* ================= بناء حقول التكميل ================= */
+        /* ================= تعبئة القوائم الموحدة ================= */
+        function buildSharedDaySelects() {
+            const optionsHtml = WEEK_DAYS.map(d => `<option value="${d}">${d}</option>`).join('');
+            document.querySelectorAll('.shared-day-select').forEach(sel => {
+                sel.innerHTML = optionsHtml;
+                sel.addEventListener('change', function() {
+                    document.querySelectorAll('.shared-day-select').forEach(other => {
+                        if (other !== this) other.value = this.value;
+                    });
+                });
+            });
+        }
+
         function buildCompletionCategories() {
             const container = document.getElementById('comp-categories-container');
             if (!container) return;
@@ -1895,7 +1794,7 @@
             }));
         }
 
-        window.saveDraftState = function() {
+        function saveDraftState() {
             try {
                 const compCounts = {}, compNames = {};
                 COMP_CATEGORIES.forEach(cat => {
@@ -1925,7 +1824,7 @@
                 };
                 localStorage.setItem(DRAFT_STATE_KEY, JSON.stringify(draft));
             } catch (e) {}
-        };
+        }
 
         function restoreDraftState() {
             try {
@@ -1990,7 +1889,7 @@
 
         ['input', 'change'].forEach(evt => {
             document.addEventListener(evt, e => {
-                if (e.target && e.target.matches('input, select, textarea')) window.saveDraftState();
+                if (e.target && e.target.matches('input, select, textarea')) saveDraftState();
             });
         });
 
@@ -2005,7 +1904,7 @@
             if (btn) btn.style.display = isHidden ? 'none' : 'inline-flex';
             if (isHidden && input) input.focus();
             if (!isHidden && input) input.value = '';
-            window.saveDraftState();
+            saveDraftState();
         };
 
         function renderNoteSection(sectionKey, displayElementId) {
@@ -2153,9 +2052,6 @@
 
         window.printOfficialMatchReport = function() {
             setForcedPrintOrientation('landscape');
-            document.documentElement.classList.add('printing-official-match');
-            document.body.classList.add('printing-official-match');
-            buildOfficialMatchPrintDeck();
             window.print();
         };
 
@@ -2187,7 +2083,7 @@
             if (document.querySelectorAll('#entries-container .match-entry').length <= 1) return;
             document.getElementById(entryId)?.remove();
             renumberMatchEntries();
-            window.saveDraftState();
+            saveDraftState();
         };
 
         window.generateLuxuryDisplay = function() {
@@ -2216,7 +2112,7 @@
             const input = document.getElementById(`count-${category}`);
             input.value = Math.max(0, (parseInt(input.value, 10) || 0) + delta);
             updateNameInputs(category);
-            window.saveDraftState();
+            saveDraftState();
         };
 
         window.updateNameInputs = function(category) {
@@ -2322,20 +2218,31 @@
             if (cfg.printId) document.getElementById(cfg.printId).textContent = formatted;
             if (syncWeekday) {
                 const gDate = hijriToGregorianDate(year, month, day);
-                const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
                 if (!isNaN(gDate.getTime())) {
-                    const dayName = days[gDate.getDay()];
+                    const dayName = WEEK_DAYS[gDate.getDay()];
                     document.querySelectorAll('.shared-day-select').forEach(sel => { sel.value = dayName; });
                 }
             }
         }
 
         function initAllHijriScopes(todayH) {
+            const startYear = Math.min(1440, todayH.year - 5);
+            const endYear = Math.max(1455, todayH.year + 5);
+            const dayOpts = Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">${toArabicDigits(String(i + 1).padStart(2, '0'))}</option>`).join('');
+            const monthOpts = HIJRI_MONTHS.map(m => `<option value="${m.num}">${toArabicDigits(String(m.num).padStart(2, '0'))} - ${m.name}</option>`).join('');
+            const yearOpts = Array.from({ length: endYear - startYear + 1 }, (_, i) => `<option value="${startYear + i}">${toArabicDigits(startYear + i)}</option>`).join('');
+
             Object.entries(HIJRI_SCOPES).forEach(([scopeKey, cfg]) => {
-                document.getElementById(cfg.daySelId).innerHTML = Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">${toArabicDigits(String(i + 1).padStart(2, '0'))}</option>`).join('');
-                document.getElementById(cfg.monthSelId).innerHTML = HIJRI_MONTHS.map(m => `<option value="${m.num}">${toArabicDigits(String(m.num).padStart(2, '0'))} - ${m.name}</option>`).join('');
-                const startYear = Math.min(1440, todayH.year - 5), endYear = Math.max(1455, todayH.year + 5);
-                document.getElementById(cfg.yearSelId).innerHTML = Array.from({ length: endYear - startYear + 1 }, (_, i) => `<option value="${startYear + i}">${toArabicDigits(startYear + i)}</option>`).join('');
+                document.getElementById(cfg.popoverId).innerHTML = `
+                    <div class="hijri-wheels">
+                        <div><div class="hijri-col-label">اليوم</div><select id="${cfg.daySelId}" class="hijri-select" onchange="onHijriWheelChange('${scopeKey}')">${dayOpts}</select></div>
+                        <div><div class="hijri-col-label">الشهر</div><select id="${cfg.monthSelId}" class="hijri-select" onchange="onHijriWheelChange('${scopeKey}')">${monthOpts}</select></div>
+                        <div><div class="hijri-col-label">السنة</div><select id="${cfg.yearSelId}" class="hijri-select" onchange="onHijriWheelChange('${scopeKey}')">${yearOpts}</select></div>
+                    </div>
+                    <div class="hijri-popover-actions">
+                        <button type="button" class="btn-hijri-today" onclick="setTodayHijri('${scopeKey}')">اليوم</button>
+                        <button type="button" class="btn-hijri-done" onclick="closeHijriPopover()">تم</button>
+                    </div>`;
                 syncHijriStateForScope(scopeKey, todayH.year, todayH.month, todayH.day, true);
             });
         }
@@ -2524,8 +2431,7 @@
 
         window.prepareAndPrint = function() {
             window.closeHijriPopover();
-            redistributeLocationsAcrossPages();
-            syncPrintFields();
+            setForcedPrintOrientation('portrait');
             window.print();
         };
 
@@ -2548,16 +2454,12 @@
 
         (function initApp() {
             setForcedPrintOrientation('portrait');
+            buildSharedDaySelects();
             buildCompletionCategories();
             calculateActualStrength();
             try { officialLogo1Src = localStorage.getItem(OFFICIAL_MATCH_LOGO1_KEY) || ''; } catch (e) {}
             syncOfficialLogoUI();
             initAllHijriScopes(gregorianToHijriParts(new Date()));
-            document.querySelectorAll('.shared-day-select').forEach(sel => {
-                sel.addEventListener('change', function() {
-                    document.querySelectorAll('.shared-day-select').forEach(other => { if (other !== this) other.value = this.value; });
-                });
-            });
             window.addLocation('منتزه الديدحان');
             updateGeneralNoteButtonVisibility();
             window.addOfficialMatchSlide();
