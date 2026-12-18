@@ -990,6 +990,9 @@
             width: 100%;
         }
 
+        .date-lbl { color: #fbbf24; }
+        .date-val { color: #ffffff; }
+
         .comp-category-box { background: #172133; border: 1px solid var(--border-royal); border-radius: 11px; padding: 12px 14px; margin-bottom: 12px; width: 100%; }
         .comp-category-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; }
         .comp-category-header label { font-size: 1.05rem; color: var(--gold-light); margin: 0; font-weight: 800; flex: 1; min-width: 0; }
@@ -1106,25 +1109,29 @@
             .comp-category-header label { font-size: 0.98rem; }
         }
 
-        /* ================= تنسيقات الطباعة الموحدة والنظيفة ================= */
+        /* ================= تنسيقات الطباعة الموحدة والنظيفة (صفحة واحدة + خلفية سوداء كاملة) ================= */
         @media print {
-            @page { size: A4 portrait; margin: 8mm; }
-
-            html, body, .container, .view.active, .doc-page-one, .doc-page-two, .doc-closing-page,
-            #display-wrap, #power-display-wrap, #comp-display-wrap {
-                background: #050505 !important;
-                box-shadow: none !important;
-            }
+            @page { size: A4 portrait; margin: 0 !important; }
 
             html, body {
+                background: #050505 !important;
+                background-color: #050505 !important;
                 color: #f8fafc !important;
                 padding: 0 !important;
                 margin: 0 !important;
-                width: 100% !important;
+                width: 210mm !important;
+                min-height: 297mm !important;
                 height: auto !important;
                 overflow: visible !important;
                 zoom: 1 !important;
                 transform: none !important;
+            }
+
+            .container, .view.active, .doc-page-one, .doc-page-two, .doc-closing-page,
+            #display-wrap, #power-display-wrap, #comp-display-wrap {
+                background: #050505 !important;
+                background-color: #050505 !important;
+                box-shadow: none !important;
             }
 
             header.main-header, .no-print, .no-print-actions, .landscape-print-notice,
@@ -1143,6 +1150,7 @@
                 width: 297mm !important;
                 min-width: 297mm !important;
                 max-width: 297mm !important;
+                min-height: 210mm !important;
                 background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important;
             }
 
@@ -1237,7 +1245,7 @@
                 background: #050505 !important;
                 border: none !important;
                 border-radius: 0 !important;
-                padding: 2mm 4mm 3mm 4mm !important;
+                padding: 4mm 6mm 2.5mm 6mm !important;
                 margin-bottom: 2.5mm !important;
                 text-align: center !important;
                 width: 100% !important;
@@ -1245,20 +1253,20 @@
 
             .doc-header .dept-white, .header-section .dept-white {
                 display: block !important;
-                font-size: 24pt !important;
+                font-size: 23pt !important;
                 color: #ffffff !important;
                 font-weight: 900 !important;
-                margin-top: 8mm !important;
-                margin-bottom: 3.5mm !important;
+                margin-top: 6mm !important;
+                margin-bottom: 2.5mm !important;
                 line-height: 1.2 !important;
             }
 
             .doc-header .force-gold, .header-section .force-gold {
                 display: block !important;
-                font-size: 14.5pt !important;
+                font-size: 14pt !important;
                 color: #ffd700 !important;
                 font-weight: 900 !important;
-                margin-bottom: 2.5mm !important;
+                margin-bottom: 2mm !important;
                 line-height: 1.2 !important;
             }
 
@@ -1273,15 +1281,15 @@
                 margin-top: 0.5mm !important;
             }
 
-            /* إطار اليوم والتاريخ الفخم الموحد في جميع الأقسام */
+            /* إطار اليوم والتاريخ الفخم الموحد: (اليوم والتاريخ بالأصفر، والاسم والأرقام بالأبيض) */
             .global-date-banner,
             #view-documentation.active .doc-meta-card {
                 background: linear-gradient(180deg, #1b170b 0%, #0d0b05 100%) !important;
                 border: 1.5px solid #d4af37 !important;
-                border-right: 4.5px solid #fbbf24 !important;
-                border-left: 4.5px solid #fbbf24 !important;
+                border-right: 5px solid #fbbf24 !important;
+                border-left: 5px solid #fbbf24 !important;
                 border-radius: 9px !important;
-                padding: 1.6mm 10mm !important;
+                padding: 1.8mm 10mm !important;
                 margin: 0 auto 3.5mm auto !important;
                 display: flex !important;
                 justify-content: center !important;
@@ -1290,29 +1298,94 @@
                 gap: 9mm !important;
                 font-size: 10.5pt !important;
                 font-weight: 900 !important;
-                color: #ffffff !important;
                 width: fit-content !important;
                 max-width: 92% !important;
                 box-shadow: none !important;
             }
 
-            .print-note-box { background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 4px solid #fbbf24 !important; border-radius: 6px !important; padding: 2.5mm 4.5mm !important; margin-top: 2mm !important; break-inside: avoid !important; }
+            .date-lbl { color: #fbbf24 !important; font-weight: 900 !important; }
+            .date-val { color: #ffffff !important; font-weight: 900 !important; }
+
+            .print-note-box { background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 4px solid #fbbf24 !important; border-radius: 6px !important; padding: 2.5mm 4.5mm !important; margin-top: 2.5mm !important; break-inside: avoid !important; }
             .print-note-title { color: #fbbf24 !important; font-size: 10pt !important; font-weight: 900 !important; margin-bottom: 0.5mm !important; }
             .print-note-content { color: #ffffff !important; font-size: 10pt !important; font-weight: 700 !important; line-height: 1.3 !important; }
 
-            /* جدول المباريات عند الطباعة */
-            #view-matches.active #display-wrap { display: block !important; width: 100% !important; max-width: 100% !important; border: none !important; padding: 0 !important; }
-            #view-matches.active #cards-area { display: flex !important; flex-direction: column !important; gap: 1.4mm !important; width: 100% !important; }
-            #view-matches.active .match-card { display: flex !important; flex-direction: column !important; width: 100% !important; background: #050505 !important; border: 1.5px solid #64748b !important; border-right: 5px solid #fbbf24 !important; border-radius: 7px !important; padding: 1.8mm 3.5mm !important; break-inside: avoid !important; }
-            #view-matches.active .teams-display { display: flex !important; justify-content: center !important; align-items: center !important; font-size: 11.5pt !important; line-height: 1.2 !important; margin: 0 0 1.2mm 0 !important; gap: 4mm !important; }
-            #view-matches.active .meta-grid { display: grid !important; grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important; width: 100% !important; min-height: 9.5mm !important; padding: 1.2mm 2.5mm !important; margin-top: 0 !important; gap: 2mm !important; align-items: center !important; border-radius: 5px !important; background: #050505 !important; border: 1px solid #475569 !important; }
-            #view-matches.active .meta-label { font-size: 7.5pt !important; color: #cbd5e1 !important; font-weight: 700 !important; margin-bottom: 0.5mm !important; }
-            #view-matches.active .meta-value { font-size: 9pt !important; font-weight: 800 !important; color: #ffffff !important; }
-            #view-matches.active .meta-item.meta-time .meta-value { font-size: 8pt !important; white-space: nowrap !important; }
+            /* ================= جدول المباريات: 7 مباريات بصفحة واحدة مع مساحة سوداء كاملة ================= */
+            #view-matches.active #display-wrap {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: flex-start !important;
+                width: 210mm !important;
+                min-height: 297mm !important;
+                max-width: 210mm !important;
+                border: none !important;
+                padding: 4mm 8mm 8mm 8mm !important;
+                margin: 0 auto !important;
+                background: #050505 !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+            #view-matches.active #cards-area {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 2.2mm !important;
+                width: 100% !important;
+            }
+            #view-matches.active .match-card {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+                background: #0b0f17 !important;
+                border: 1.5px solid #64748b !important;
+                border-right: 5px solid #fbbf24 !important;
+                border-radius: 8px !important;
+                padding: 2.4mm 4mm !important;
+                margin: 0 !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            #view-matches.active .teams-display {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                font-size: 12pt !important;
+                line-height: 1.25 !important;
+                margin: 0 0 1.8mm 0 !important;
+                gap: 4mm !important;
+            }
+            #view-matches.active .meta-grid {
+                display: grid !important;
+                grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important;
+                width: 100% !important;
+                min-height: 11mm !important;
+                padding: 1.5mm 2.5mm !important;
+                margin-top: 0 !important;
+                gap: 2mm !important;
+                align-items: center !important;
+                border-radius: 5px !important;
+                background: #050505 !important;
+                border: 1px solid #475569 !important;
+            }
+            #view-matches.active .meta-label { font-size: 8pt !important; color: #cbd5e1 !important; font-weight: 700 !important; margin-bottom: 0.5mm !important; }
+            #view-matches.active .meta-value { font-size: 9.8pt !important; font-weight: 800 !important; color: #ffffff !important; }
+            #view-matches.active .meta-item.meta-time .meta-value { font-size: 8.8pt !important; white-space: nowrap !important; }
 
-            /* النشاط اليومي والتكميل عند الطباعة */
+            /* ================= النشاط اليومي والتكميل: صفحة واحدة + مساحة سوداء كاملة ================= */
             #view-dailypower.active #power-display-wrap,
-            #view-completion.active #comp-display-wrap { display: block !important; width: 100% !important; max-width: 100% !important; border: none !important; padding: 0 !important; }
+            #view-completion.active #comp-display-wrap {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: flex-start !important;
+                width: 210mm !important;
+                min-height: 297mm !important;
+                max-width: 210mm !important;
+                border: none !important;
+                padding: 4mm 8mm 8mm 8mm !important;
+                margin: 0 auto !important;
+                background: #050505 !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
             #view-dailypower.active .print-footer, #view-completion.active .print-footer,
             #view-dailypower.active .signature-line, #view-completion.active .signature-line { display: none !important; }
             #view-completion.active .support-print-badge { background: transparent !important; border: none !important; font-size: 11pt !important; padding: 1mm 3mm !important; color: #fbbf24 !important; }
@@ -1363,13 +1436,13 @@
             #view-completion.active .print-table col.col-count { width: 13% !important; }
             #view-completion.active .print-table col.col-names { width: 62% !important; }
 
-            #view-completion.active .print-table td, #view-completion.active .print-table th { padding: 2.5mm 3.5mm !important; font-size: 10.5pt !important; line-height: 1.3 !important; font-weight: 800 !important; border: 1px solid #64748b !important; }
-            #view-dailypower.active .print-table td, #view-dailypower.active .print-table th { padding: 3.5mm 5mm !important; font-size: 12pt !important; line-height: 1.35 !important; font-weight: 800 !important; border: 1px solid #64748b !important; }
+            #view-completion.active .print-table td, #view-completion.active .print-table th { padding: 3mm 3.5mm !important; font-size: 10.5pt !important; line-height: 1.3 !important; font-weight: 800 !important; border: 1px solid #64748b !important; }
+            #view-dailypower.active .print-table td, #view-dailypower.active .print-table th { padding: 4mm 5mm !important; font-size: 12.5pt !important; line-height: 1.35 !important; font-weight: 800 !important; border: 1px solid #64748b !important; }
             #view-completion.active .print-table th, #view-dailypower.active .print-table th { background: rgba(148, 163, 184, 0.22) !important; color: #d4af37 !important; }
             #view-completion.active .print-table td, #view-dailypower.active .print-table td { background: #050505 !important; color: #ffffff !important; }
             #view-completion.active .print-table tr, #view-dailypower.active .print-table tr { break-inside: avoid !important; }
 
-            /* قسم التوثيق (تقرير مصور) عند الطباعة */
+            /* ================= قسم التوثيق (تقرير مصور) عند الطباعة ================= */
             #view-documentation.active .doc-slots-hint,
             #view-documentation.active .doc-page-divider-banner,
             #view-documentation.active .loc-header,
@@ -1379,9 +1452,18 @@
             #view-documentation.active .general-note-header,
             #view-documentation.active .action-buttons-grid { display: none !important; }
 
-            #view-documentation.active .doc-header { padding: 1.5mm 4mm 2.5mm 4mm !important; margin-bottom: 2mm !important; }
-            #view-documentation.active .doc-page-one, #view-documentation.active .doc-page-two { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 100% !important; min-height: 274mm !important; margin: 0 auto !important; }
-            #view-documentation.active .doc-page-two { break-before: page !important; page-break-before: always !important; padding-top: 1.5mm !important; }
+            #view-documentation.active .doc-header { padding: 4mm 6mm 2.5mm 6mm !important; margin-bottom: 2mm !important; }
+            #view-documentation.active .doc-page-one, #view-documentation.active .doc-page-two {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: flex-start !important;
+                width: 210mm !important;
+                min-height: 297mm !important;
+                padding: 4mm 8mm 8mm 8mm !important;
+                margin: 0 auto !important;
+                background: #050505 !important;
+            }
+            #view-documentation.active .doc-page-two { break-before: page !important; page-break-before: always !important; }
             #view-documentation.active .doc-page-two.empty-second-page { display: none !important; }
 
             #view-documentation.active .grid-2-meta {
@@ -1399,7 +1481,7 @@
                 width: auto !important;
             }
             #view-documentation.active .doc-meta-card .form-group label {
-                color: #ffffff !important;
+                color: #fbbf24 !important;
                 font-size: 10.5pt !important;
                 font-weight: 900 !important;
                 margin-bottom: 0 !important;
@@ -1409,7 +1491,7 @@
             #view-documentation.active .print-only-field {
                 display: inline-block !important;
                 background: transparent !important;
-                color: #fef08a !important;
+                color: #ffffff !important;
                 border: none !important;
                 padding: 0 !important;
                 font-size: 10.5pt !important;
@@ -1514,7 +1596,20 @@
             #view-documentation.active .general-note-card { background: #0a101b !important; border: 1.2px solid rgba(251, 191, 36, 0.5) !important; border-right: 4px solid #fbbf24 !important; border-radius: 7px !important; padding: 1.6mm 3.5mm !important; margin-bottom: 0 !important; break-inside: avoid !important; }
             #view-documentation.active .general-note-print { display: block !important; font-size: 9.2pt !important; text-align: right !important; color: #ffffff !important; line-height: 1.25 !important; }
 
-            #view-documentation.active .doc-closing-page { display: flex !important; flex-direction: column !important; justify-content: space-between !important; width: 100% !important; height: 274mm !important; max-height: 274mm !important; overflow: hidden !important; break-before: page !important; page-break-before: always !important; padding: 4mm 2mm !important; margin: 0 auto !important; }
+            #view-documentation.active .doc-closing-page {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                max-height: 297mm !important;
+                overflow: hidden !important;
+                break-before: page !important;
+                page-break-before: always !important;
+                padding: 8mm !important;
+                margin: 0 auto !important;
+                background: #050505 !important;
+            }
             #view-documentation.active .closing-center-box { display: block !important; text-align: center !important; margin: auto 0 !important; padding: 8mm !important; width: 100% !important; }
             #view-documentation.active .footer-main { text-align: center !important; font-size: 32pt !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.3 !important; width: 100% !important; }
             #view-documentation.active .footer-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; font-size: 12pt !important; font-weight: 800 !important; color: #fbbf24 !important; border-top: 2px solid #d4af37 !important; padding-top: 3mm !important; }
@@ -2033,7 +2128,7 @@
             if (!styleEl) return;
             styleEl.textContent = mode === 'landscape'
                 ? '@media print { @page { size: A4 landscape !important; margin: 0 !important; } }'
-                : '@media print { @page { size: A4 portrait !important; margin: 6mm !important; } }';
+                : '@media print { @page { size: A4 portrait !important; margin: 0 !important; } }';
         }
 
         function compressImageFile(file, maxDimension, quality, callback) {
@@ -2520,8 +2615,8 @@
 
             document.getElementById('global-banner-area').innerHTML = `
                 <div class="global-date-banner">
-                    <span>اليوم: ${escapeHtml(globalDay)}</span>
-                    <span>التاريخ: ${escapeHtml(globalDate)}</span>
+                    <span><span class="date-lbl">اليوم:</span> <span class="date-val">${escapeHtml(globalDay)}</span></span>
+                    <span><span class="date-lbl">التاريخ:</span> <span class="date-val">${escapeHtml(globalDate)}</span></span>
                 </div>
             `;
 
@@ -2625,8 +2720,8 @@
 
             document.getElementById('comp-banner-area').innerHTML = `
                 <div class="global-date-banner">
-                    <span>اليوم: ${escapeHtml(day)}</span>
-                    <span>التاريخ: ${escapeHtml(date)}</span>
+                    <span><span class="date-lbl">اليوم:</span> <span class="date-val">${escapeHtml(day)}</span></span>
+                    <span><span class="date-lbl">التاريخ:</span> <span class="date-val">${escapeHtml(date)}</span></span>
                 </div>
             `;
 
@@ -2669,8 +2764,8 @@
 
             document.getElementById('power-banner-area').innerHTML = `
                 <div class="global-date-banner">
-                    <span>اليوم: ${escapeHtml(day)}</span>
-                    <span>التاريخ: ${escapeHtml(date)}</span>
+                    <span><span class="date-lbl">اليوم:</span> <span class="date-val">${escapeHtml(day)}</span></span>
+                    <span><span class="date-lbl">التاريخ:</span> <span class="date-val">${escapeHtml(date)}</span></span>
                 </div>
             `;
 
@@ -2689,7 +2784,7 @@
 
             document.getElementById('power-table-area').innerHTML = `
                 <table class="print-table">
-                    <thead><tr><th>نوع المخالفة / نشاط</th><th>العدد</th></tr></thead>
+                    <thead><tr><th>نوع المخالفة / النشاط</th><th>العدد</th></tr></thead>
                     <tbody>${rows.map(r => `<tr><td>${escapeHtml(r.label)}</td><td>${r.value}</td></tr>`).join('')}</tbody>
                 </table>
             `;
