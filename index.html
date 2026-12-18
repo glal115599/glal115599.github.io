@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>قوة المهمات والواجبات الخاصة</title>
+    <!-- مكتبات توليد وتنزيل PDF المباشر -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style id="dynamic-print-orientation"></style>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@700&display=swap');
@@ -418,6 +421,35 @@
         }
 
         .btn.nav-back:hover { background: var(--gold-accent); color: var(--midnight-black); }
+
+        .btn-pdf-download {
+            width: 100%;
+            background: linear-gradient(135deg, #047857, #064e3b);
+            color: #ffffff;
+            border: 1px solid #10b981;
+            height: 52px;
+            padding: 0 16px;
+            border-radius: 11px;
+            font-size: 1.12rem;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .btn-pdf-download:hover {
+            background: linear-gradient(135deg, #10b981, #047857);
+        }
+
+        .btn-pdf-download:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
 
         .view { display: none; }
         .view.active { display: block; }
@@ -896,7 +928,7 @@
             font-size: 1.18rem;
             font-weight: 900;
             cursor: pointer;
-            margin-bottom: 18px;
+            margin-bottom: 4px;
         }
 
         .btn-doc-print:hover { background: linear-gradient(135deg, #fbbf24, #b45309); }
@@ -1109,10 +1141,49 @@
             .comp-category-header label { font-size: 0.98rem; }
         }
 
-        /* ================= تنسيقات الطباعة الموحدة والنظيفة (صفحة واحدة + خلفية سوداء كاملة) ================= */
+        /* ================= تنسيقات الطباعة + تنزيل PDF المباشر ================= */
         @media print {
             @page { size: A4 portrait; margin: 0 !important; }
+        }
 
+        /* أنماط مشتركة تعمل أثناء الطباعة وأثناء التقاط PDF */
+        @media print, all {
+            .is-exporting-pdf,
+            .is-exporting-pdf body {
+                background: #050505 !important;
+                background-color: #050505 !important;
+                color: #f8fafc !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
+            }
+        }
+
+        /* تفعيل تنسيق الطباعة على الشاشة مؤقتاً أثناء تصدير PDF */
+        body.is-exporting-pdf header.main-header,
+        body.is-exporting-pdf .no-print,
+        body.is-exporting-pdf .no-print-actions,
+        body.is-exporting-pdf .landscape-print-notice,
+        body.is-exporting-pdf .screen-only-field,
+        body.is-exporting-pdf .hijri-popover,
+        body.is-exporting-pdf .upload-label,
+        body.is-exporting-pdf .btn-pdf-download,
+        body.is-exporting-pdf .btn-doc-print,
+        body.is-exporting-pdf #form-wrap,
+        body.is-exporting-pdf #power-form-wrap,
+        body.is-exporting-pdf #comp-form-wrap,
+        body.is-exporting-pdf #officialMatchFormWrap {
+            display: none !important;
+        }
+
+        body.is-exporting-pdf .container {
+            padding: 0 !important;
+            margin: 0 !important;
+            max-width: none !important;
+            width: auto !important;
+        }
+
+        @media print {
             html, body {
                 background: #050505 !important;
                 background-color: #050505 !important;
@@ -1144,103 +1215,107 @@
             .container { padding: 0 !important; margin: 0 auto !important; width: 100% !important; max-width: 100% !important; display: block !important; }
             .view { display: none !important; }
             .view.active { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 auto !important; }
+        }
 
-            /* توثيق المباراة بالعرض (A4 Landscape) */
-            html.printing-official-match, body.printing-official-match {
-                width: 297mm !important;
-                min-width: 297mm !important;
-                max-width: 297mm !important;
-                min-height: 210mm !important;
-                background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important;
-            }
+        /* تنسيقات توثيق المباراة الأفقي (تعمل للطباعة ولتصدير PDF) */
+        html.printing-official-match, body.printing-official-match,
+        body.is-exporting-pdf.exporting-landscape {
+            width: 297mm !important;
+            min-width: 297mm !important;
+            max-width: 297mm !important;
+            min-height: 210mm !important;
+            background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important;
+        }
 
-            body.printing-official-match .container,
-            body.printing-official-match #view-official-match.active,
-            body.printing-official-match #officialMatchPrintDeck {
-                display: block !important;
-                width: 297mm !important;
-                max-width: 297mm !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                background: transparent !important;
-            }
+        body.printing-official-match .container,
+        body.printing-official-match #view-official-match.active,
+        body.printing-official-match #officialMatchPrintDeck,
+        body.is-exporting-pdf.exporting-landscape #officialMatchPrintDeck {
+            display: block !important;
+            width: 297mm !important;
+            max-width: 297mm !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: transparent !important;
+        }
 
-            .om-slide {
-                width: 297mm !important;
-                height: 210mm !important;
-                margin: 0 !important;
-                background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important;
-                position: relative !important;
-                overflow: hidden !important;
-                page-break-after: always !important;
-                break-after: page !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: space-between !important;
-                padding: 11mm 15mm !important;
-            }
+        .om-slide {
+            width: 297mm !important;
+            height: 210mm !important;
+            margin: 0 !important;
+            background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important;
+            position: relative !important;
+            overflow: hidden !important;
+            page-break-after: always !important;
+            break-after: page !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            padding: 11mm 15mm !important;
+        }
 
-            .om-slide:last-child { page-break-after: auto !important; break-after: auto !important; }
+        .om-slide:last-child { page-break-after: auto !important; break-after: auto !important; }
 
-            .om-corner-logos-box { position: absolute !important; top: 9mm !important; right: 13mm !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 2mm !important; z-index: 20 !important; max-width: 60mm !important; }
-            .om-logos-row { display: flex !important; align-items: center !important; justify-content: center !important; gap: 3mm !important; }
-            .om-top-logo-img { height: 21mm !important; width: auto !important; max-width: 28mm !important; object-fit: contain !important; display: block !important; }
-            .om-top-logo-caption { color: #ffffff !important; font-size: 11.5pt !important; font-weight: 900 !important; text-align: center !important; line-height: 1.2 !important; white-space: nowrap !important; }
+        .om-corner-logos-box { position: absolute !important; top: 9mm !important; right: 13mm !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 2mm !important; z-index: 20 !important; max-width: 60mm !important; }
+        .om-logos-row { display: flex !important; align-items: center !important; justify-content: center !important; gap: 3mm !important; }
+        .om-top-logo-img { height: 21mm !important; width: auto !important; max-width: 28mm !important; object-fit: contain !important; display: block !important; }
+        .om-top-logo-caption { color: #ffffff !important; font-size: 11.5pt !important; font-weight: 900 !important; text-align: center !important; line-height: 1.2 !important; white-space: nowrap !important; }
 
-            .om-cover-center { margin: auto !important; text-align: center !important; z-index: 5 !important; width: 84% !important; }
-            .om-cover-main-title { font-size: 40pt !important; font-weight: 900 !important; color: #ffffff !important; margin-bottom: 3mm !important; line-height: 1.2 !important; }
-            .om-cover-sub-title { font-size: 24pt !important; font-weight: 800 !important; color: #e6d598 !important; margin-bottom: 15mm !important; }
+        .om-cover-center { margin: auto !important; text-align: center !important; z-index: 5 !important; width: 84% !important; }
+        .om-cover-main-title { font-size: 40pt !important; font-weight: 900 !important; color: #ffffff !important; margin-bottom: 3mm !important; line-height: 1.2 !important; }
+        .om-cover-sub-title { font-size: 24pt !important; font-weight: 800 !important; color: #e6d598 !important; margin-bottom: 15mm !important; }
 
-            .om-cover-teams {
-                font-size: 27pt !important;
-                font-weight: 900 !important;
-                color: #ffffff !important;
-                padding-bottom: 4mm !important;
-                border-bottom: 2.5px solid #e6d598 !important;
-                display: inline-block !important;
-                min-width: 60% !important;
-                padding-left: 12mm !important;
-                padding-right: 12mm !important;
-                margin-bottom: 4mm !important;
-            }
+        .om-cover-teams {
+            font-size: 27pt !important;
+            font-weight: 900 !important;
+            color: #ffffff !important;
+            padding-bottom: 4mm !important;
+            border-bottom: 2.5px solid #e6d598 !important;
+            display: inline-block !important;
+            min-width: 60% !important;
+            padding-left: 12mm !important;
+            padding-right: 12mm !important;
+            margin-bottom: 4mm !important;
+        }
 
-            .om-cover-teams .vs-badge {
-                color: #fbbf24 !important;
-                margin: 0 5mm !important;
-                font-style: italic !important;
-                font-weight: 900 !important;
-                letter-spacing: 1px !important;
-            }
+        .om-cover-teams .vs-badge {
+            color: #fbbf24 !important;
+            margin: 0 5mm !important;
+            font-style: italic !important;
+            font-weight: 900 !important;
+            letter-spacing: 1px !important;
+        }
 
-            .om-cover-stadium { font-size: 20pt !important; font-weight: 800 !important; color: #f3e5ab !important; }
-            .om-cover-bottom-bar { width: 100% !important; border-bottom: 2px solid #aa8c2c !important; padding-bottom: 2mm !important; display: flex !important; justify-content: flex-end !important; z-index: 5 !important; }
-            .om-cover-effort-label { color: #a89968 !important; font-size: 15pt !important; font-weight: 800 !important; }
+        .om-cover-stadium { font-size: 20pt !important; font-weight: 800 !important; color: #f3e5ab !important; }
+        .om-cover-bottom-bar { width: 100% !important; border-bottom: 2px solid #aa8c2c !important; padding-bottom: 2mm !important; display: flex !important; justify-content: flex-end !important; z-index: 5 !important; }
+        .om-cover-effort-label { color: #a89968 !important; font-size: 15pt !important; font-weight: 800 !important; }
 
-            .om-photos-header-bar { width: 100% !important; border-bottom: 2px solid #aa8c2c !important; padding-bottom: 2.5mm !important; margin-bottom: 5mm !important; display: flex !important; align-items: center !important; justify-content: center !important; position: relative !important; min-height: 15mm !important; z-index: 5 !important; }
-            .om-camera-icon { position: absolute !important; left: 0 !important; top: 0 !important; width: 15mm !important; height: 12mm !important; color: #8c7a48 !important; }
-            .om-photos-header-title { color: #d4af37 !important; font-size: 20pt !important; font-weight: 900 !important; }
+        .om-photos-header-bar { width: 100% !important; border-bottom: 2px solid #aa8c2c !important; padding-bottom: 2.5mm !important; margin-bottom: 5mm !important; display: flex !important; align-items: center !important; justify-content: center !important; position: relative !important; min-height: 15mm !important; z-index: 5 !important; }
+        .om-camera-icon { position: absolute !important; left: 0 !important; top: 0 !important; width: 15mm !important; height: 12mm !important; color: #8c7a48 !important; }
+        .om-photos-header-title { color: #d4af37 !important; font-size: 20pt !important; font-weight: 900 !important; }
 
-            .om-photos-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(2, minmax(0, 1fr)) !important; gap: 7mm 24mm !important; flex: 1 !important; width: 94% !important; margin: 0 auto !important; z-index: 5 !important; min-height: 0 !important; }
-            .om-photos-grid.no-header-grid { margin-top: 4mm !important; margin-bottom: 4mm !important; }
+        .om-photos-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(2, minmax(0, 1fr)) !important; gap: 7mm 24mm !important; flex: 1 !important; width: 94% !important; margin: 0 auto !important; z-index: 5 !important; min-height: 0 !important; }
+        .om-photos-grid.no-header-grid { margin-top: 4mm !important; margin-bottom: 4mm !important; }
 
-            .om-photo-frame { width: 100% !important; height: 100% !important; border-radius: 4px !important; overflow: hidden !important; background: rgba(0, 0, 0, 0.3) !important; border: 1px solid rgba(212, 175, 55, 0.35) !important; display: flex !important; align-items: center !important; justify-content: center !important; }
-            .om-photo-frame.empty-slot { visibility: hidden !important; border: none !important; }
-            .om-photo-frame img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+        .om-photo-frame { width: 100% !important; height: 100% !important; border-radius: 4px !important; overflow: hidden !important; background: rgba(0, 0, 0, 0.3) !important; border: 1px solid rgba(212, 175, 55, 0.35) !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+        .om-photo-frame.empty-slot { visibility: hidden !important; border: none !important; }
+        .om-photo-frame img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
 
-            .om-center-watermark-wrap { position: absolute !important; top: 50% !important; left: 50% !important; width: 48mm !important; height: 48mm !important; transform: translate(-50%, -44%) !important; display: flex !important; align-items: center !important; justify-content: center !important; pointer-events: none !important; z-index: 2 !important; }
-            .om-center-watermark-wrap.no-header-wm { transform: translate(-50%, -50%) !important; }
-            .om-center-watermark-img { width: 46mm !important; height: 46mm !important; object-fit: contain !important; opacity: 0.22 !important; display: block !important; }
+        .om-center-watermark-wrap { position: absolute !important; top: 50% !important; left: 50% !important; width: 48mm !important; height: 48mm !important; transform: translate(-50%, -44%) !important; display: flex !important; align-items: center !important; justify-content: center !important; pointer-events: none !important; z-index: 2 !important; }
+        .om-center-watermark-wrap.no-header-wm { transform: translate(-50%, -50%) !important; }
+        .om-center-watermark-img { width: 46mm !important; height: 46mm !important; object-fit: contain !important; opacity: 0.22 !important; display: block !important; }
 
-            .om-closing-center { margin: auto !important; text-align: center !important; z-index: 5 !important; }
-            .om-closing-phrase { font-family: 'Amiri', 'Cairo', serif !important; font-size: 46pt !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.35 !important; }
-            .om-closing-footer { width: 100% !important; display: flex !important; justify-content: space-between !important; align-items: flex-end !important; z-index: 5 !important; gap: 8mm !important; }
-            .om-closing-right-txt { color: #f3e5ab !important; font-size: 14pt !important; font-weight: 800 !important; white-space: nowrap !important; }
-            .om-closing-line { flex: 1 !important; height: 2px !important; background: #aa8c2c !important; margin-bottom: 3mm !important; }
-            .om-closing-left-txt { color: #ffffff !important; font-size: 15pt !important; font-weight: 900 !important; white-space: nowrap !important; }
+        .om-closing-center { margin: auto !important; text-align: center !important; z-index: 5 !important; }
+        .om-closing-phrase { font-family: 'Amiri', 'Cairo', serif !important; font-size: 46pt !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.35 !important; }
+        .om-closing-footer { width: 100% !important; display: flex !important; justify-content: space-between !important; align-items: flex-end !important; z-index: 5 !important; gap: 8mm !important; }
+        .om-closing-right-txt { color: #f3e5ab !important; font-size: 14pt !important; font-weight: 800 !important; white-space: nowrap !important; }
+        .om-closing-line { flex: 1 !important; height: 2px !important; background: #aa8c2c !important; margin-bottom: 3mm !important; }
+        .om-closing-left-txt { color: #ffffff !important; font-size: 15pt !important; font-weight: 900 !important; white-space: nowrap !important; }
 
-            /* الترويسات الموحدة للطباعة الطولية وتنزيل سطر شرطة منطقة الجوف في جميع الأقسام */
+        /* تنسيقات الطباعة الطولية (مطبقة للطباعة ولتصدير PDF) */
+        @media print {
             .doc-header, .header-section {
                 background: #050505 !important;
                 border: none !important;
@@ -1250,7 +1325,6 @@
                 text-align: center !important;
                 width: 100% !important;
             }
-
             .doc-header .dept-white, .header-section .dept-white {
                 display: block !important;
                 font-size: 23pt !important;
@@ -1260,7 +1334,6 @@
                 margin-bottom: 2.5mm !important;
                 line-height: 1.2 !important;
             }
-
             .doc-header .force-gold, .header-section .force-gold {
                 display: block !important;
                 font-size: 14pt !important;
@@ -1269,7 +1342,6 @@
                 margin-bottom: 2mm !important;
                 line-height: 1.2 !important;
             }
-
             .report-title-main, .section-frame-badge {
                 display: inline-block !important;
                 border: none !important;
@@ -1280,10 +1352,7 @@
                 font-weight: 900 !important;
                 margin-top: 0.5mm !important;
             }
-
-            /* إطار اليوم والتاريخ الفخم الموحد: (اليوم والتاريخ بالأصفر، والاسم والأرقام بالأبيض) */
-            .global-date-banner,
-            #view-documentation.active .doc-meta-card {
+            .global-date-banner, #view-documentation.active .doc-meta-card {
                 background: linear-gradient(180deg, #1b170b 0%, #0d0b05 100%) !important;
                 border: 1.5px solid #d4af37 !important;
                 border-right: 5px solid #fbbf24 !important;
@@ -1302,318 +1371,234 @@
                 max-width: 92% !important;
                 box-shadow: none !important;
             }
-
             .date-lbl { color: #fbbf24 !important; font-weight: 900 !important; }
             .date-val { color: #ffffff !important; font-weight: 900 !important; }
-
             .print-note-box { background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 4px solid #fbbf24 !important; border-radius: 6px !important; padding: 2.5mm 4.5mm !important; margin-top: 2.5mm !important; break-inside: avoid !important; }
             .print-note-title { color: #fbbf24 !important; font-size: 10pt !important; font-weight: 900 !important; margin-bottom: 0.5mm !important; }
             .print-note-content { color: #ffffff !important; font-size: 10pt !important; font-weight: 700 !important; line-height: 1.3 !important; }
-
-            /* ================= جدول المباريات: 7 مباريات بصفحة واحدة مع مساحة سوداء كاملة ================= */
             #view-matches.active #display-wrap {
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: flex-start !important;
-                width: 210mm !important;
-                min-height: 297mm !important;
-                max-width: 210mm !important;
-                border: none !important;
-                padding: 4mm 8mm 8mm 8mm !important;
-                margin: 0 auto !important;
-                background: #050505 !important;
-                page-break-after: avoid !important;
-                break-after: avoid !important;
+                display: flex !important; flex-direction: column !important; justify-content: flex-start !important;
+                width: 210mm !important; min-height: 297mm !important; max-width: 210mm !important;
+                border: none !important; padding: 4mm 8mm 8mm 8mm !important; margin: 0 auto !important;
+                background: #050505 !important; page-break-after: avoid !important; break-after: avoid !important;
             }
-            #view-matches.active #cards-area {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 2.2mm !important;
-                width: 100% !important;
-            }
-            #view-matches.active .match-card {
-                display: flex !important;
-                flex-direction: column !important;
-                width: 100% !important;
-                background: #0b0f17 !important;
-                border: 1.5px solid #64748b !important;
-                border-right: 5px solid #fbbf24 !important;
-                border-radius: 8px !important;
-                padding: 2.4mm 4mm !important;
-                margin: 0 !important;
-                break-inside: avoid !important;
-                page-break-inside: avoid !important;
-            }
-            #view-matches.active .teams-display {
-                display: flex !important;
-                justify-content: center !important;
-                align-items: center !important;
-                font-size: 12pt !important;
-                line-height: 1.25 !important;
-                margin: 0 0 1.8mm 0 !important;
-                gap: 4mm !important;
-            }
-            #view-matches.active .meta-grid {
-                display: grid !important;
-                grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important;
-                width: 100% !important;
-                min-height: 11mm !important;
-                padding: 1.5mm 2.5mm !important;
-                margin-top: 0 !important;
-                gap: 2mm !important;
-                align-items: center !important;
-                border-radius: 5px !important;
-                background: #050505 !important;
-                border: 1px solid #475569 !important;
-            }
+            #view-matches.active #cards-area { display: flex !important; flex-direction: column !important; gap: 2.2mm !important; width: 100% !important; }
+            #view-matches.active .match-card { display: flex !important; flex-direction: column !important; width: 100% !important; background: #0b0f17 !important; border: 1.5px solid #64748b !important; border-right: 5px solid #fbbf24 !important; border-radius: 8px !important; padding: 2.4mm 4mm !important; margin: 0 !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+            #view-matches.active .teams-display { display: flex !important; justify-content: center !important; align-items: center !important; font-size: 12pt !important; line-height: 1.25 !important; margin: 0 0 1.8mm 0 !important; gap: 4mm !important; }
+            #view-matches.active .meta-grid { display: grid !important; grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important; width: 100% !important; min-height: 11mm !important; padding: 1.5mm 2.5mm !important; margin-top: 0 !important; gap: 2mm !important; align-items: center !important; border-radius: 5px !important; background: #050505 !important; border: 1px solid #475569 !important; }
             #view-matches.active .meta-label { font-size: 8pt !important; color: #cbd5e1 !important; font-weight: 700 !important; margin-bottom: 0.5mm !important; }
             #view-matches.active .meta-value { font-size: 9.8pt !important; font-weight: 800 !important; color: #ffffff !important; }
             #view-matches.active .meta-item.meta-time .meta-value { font-size: 8.8pt !important; white-space: nowrap !important; }
-
-            /* ================= النشاط اليومي والتكميل: صفحة واحدة + مساحة سوداء كاملة ================= */
-            #view-dailypower.active #power-display-wrap,
-            #view-completion.active #comp-display-wrap {
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: flex-start !important;
-                width: 210mm !important;
-                min-height: 297mm !important;
-                max-width: 210mm !important;
-                border: none !important;
-                padding: 4mm 8mm 8mm 8mm !important;
-                margin: 0 auto !important;
-                background: #050505 !important;
-                page-break-after: avoid !important;
-                break-after: avoid !important;
+            #view-dailypower.active #power-display-wrap, #view-completion.active #comp-display-wrap {
+                display: flex !important; flex-direction: column !important; justify-content: flex-start !important;
+                width: 210mm !important; min-height: 297mm !important; max-width: 210mm !important;
+                border: none !important; padding: 4mm 8mm 8mm 8mm !important; margin: 0 auto !important;
+                background: #050505 !important; page-break-after: avoid !important; break-after: avoid !important;
             }
             #view-dailypower.active .print-footer, #view-completion.active .print-footer,
             #view-dailypower.active .signature-line, #view-completion.active .signature-line { display: none !important; }
             #view-completion.active .support-print-badge { background: transparent !important; border: none !important; font-size: 11pt !important; padding: 1mm 3mm !important; color: #fbbf24 !important; }
-
-            /* تنسيق موحد ومتطابق لبطاقتي القوة الأساسية والفعلية عند الطباعة */
-            #view-completion.active .strength-cards-grid {
-                display: grid !important;
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                gap: 5mm !important;
-                margin-bottom: 4mm !important;
-                width: 100% !important;
-                align-items: stretch !important;
-                break-inside: avoid !important;
-            }
-
-            #view-completion.active .strength-card-primary,
-            #view-completion.active .strength-card-actual {
-                background: #08080a !important;
-                border: 2px solid #d4af37 !important;
-                border-top: 4px solid #fbbf24 !important;
-                border-radius: 9px !important;
-                padding: 3mm 4mm !important;
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: center !important;
-                align-items: center !important;
-                text-align: center !important;
-                min-height: 18mm !important;
-                box-shadow: none !important;
-            }
-
-            #view-completion.active .strength-card-title {
-                color: #fbbf24 !important;
-                font-size: 10.5pt !important;
-                font-weight: 800 !important;
-                margin-bottom: 1.5mm !important;
-                line-height: 1.2 !important;
-            }
-
-            #view-completion.active .strength-card-value {
-                color: #ffffff !important;
-                font-size: 17pt !important;
-                font-weight: 900 !important;
-                line-height: 1.1 !important;
-            }
-
+            #view-completion.active .strength-cards-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5mm !important; margin-bottom: 4mm !important; width: 100% !important; align-items: stretch !important; break-inside: avoid !important; }
+            #view-completion.active .strength-card-primary, #view-completion.active .strength-card-actual { background: #08080a !important; border: 2px solid #d4af37 !important; border-top: 4px solid #fbbf24 !important; border-radius: 9px !important; padding: 3mm 4mm !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; text-align: center !important; min-height: 18mm !important; box-shadow: none !important; }
+            #view-completion.active .strength-card-title { color: #fbbf24 !important; font-size: 10.5pt !important; font-weight: 800 !important; margin-bottom: 1.5mm !important; line-height: 1.2 !important; }
+            #view-completion.active .strength-card-value { color: #ffffff !important; font-size: 17pt !important; font-weight: 900 !important; line-height: 1.1 !important; }
             #view-completion.active .print-table col.col-label { width: 25% !important; }
             #view-completion.active .print-table col.col-count { width: 13% !important; }
             #view-completion.active .print-table col.col-names { width: 62% !important; }
-
             #view-completion.active .print-table td, #view-completion.active .print-table th { padding: 3mm 3.5mm !important; font-size: 10.5pt !important; line-height: 1.3 !important; font-weight: 800 !important; border: 1px solid #64748b !important; }
             #view-dailypower.active .print-table td, #view-dailypower.active .print-table th { padding: 4mm 5mm !important; font-size: 12.5pt !important; line-height: 1.35 !important; font-weight: 800 !important; border: 1px solid #64748b !important; }
             #view-completion.active .print-table th, #view-dailypower.active .print-table th { background: rgba(148, 163, 184, 0.22) !important; color: #d4af37 !important; }
             #view-completion.active .print-table td, #view-dailypower.active .print-table td { background: #050505 !important; color: #ffffff !important; }
             #view-completion.active .print-table tr, #view-dailypower.active .print-table tr { break-inside: avoid !important; }
-
-            /* ================= قسم التوثيق (تقرير مصور) عند الطباعة ================= */
-            #view-documentation.active .doc-slots-hint,
-            #view-documentation.active .doc-page-divider-banner,
-            #view-documentation.active .loc-header,
-            #view-documentation.active .loc-name-bar,
-            #view-documentation.active .loc-page-badge,
-            #view-documentation.active .photo-box-header,
-            #view-documentation.active .general-note-header,
-            #view-documentation.active .action-buttons-grid { display: none !important; }
-
+            #view-documentation.active .doc-slots-hint, #view-documentation.active .doc-page-divider-banner,
+            #view-documentation.active .loc-header, #view-documentation.active .loc-name-bar,
+            #view-documentation.active .loc-page-badge, #view-documentation.active .photo-box-header,
+            #view-documentation.active .general-note-header, #view-documentation.active .action-buttons-grid { display: none !important; }
             #view-documentation.active .doc-header { padding: 4mm 6mm 2.5mm 6mm !important; margin-bottom: 2mm !important; }
-            #view-documentation.active .doc-page-one, #view-documentation.active .doc-page-two {
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: flex-start !important;
-                width: 210mm !important;
-                min-height: 297mm !important;
-                padding: 4mm 8mm 8mm 8mm !important;
-                margin: 0 auto !important;
-                background: #050505 !important;
-            }
+            #view-documentation.active .doc-page-one, #view-documentation.active .doc-page-two { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 210mm !important; min-height: 297mm !important; padding: 4mm 8mm 8mm 8mm !important; margin: 0 auto !important; background: #050505 !important; }
             #view-documentation.active .doc-page-two { break-before: page !important; page-break-before: always !important; }
             #view-documentation.active .doc-page-two.empty-second-page { display: none !important; }
-
-            #view-documentation.active .grid-2-meta {
-                display: flex !important;
-                justify-content: center !important;
-                align-items: center !important;
-                gap: 9mm !important;
-            }
-            #view-documentation.active .doc-meta-card .form-group {
-                display: flex !important;
-                flex-direction: row !important;
-                align-items: center !important;
-                gap: 2mm !important;
-                margin-bottom: 0 !important;
-                width: auto !important;
-            }
-            #view-documentation.active .doc-meta-card .form-group label {
-                color: #fbbf24 !important;
-                font-size: 10.5pt !important;
-                font-weight: 900 !important;
-                margin-bottom: 0 !important;
-                width: auto !important;
-            }
+            #view-documentation.active .grid-2-meta { display: flex !important; justify-content: center !important; align-items: center !important; gap: 9mm !important; }
+            #view-documentation.active .doc-meta-card .form-group { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 2mm !important; margin-bottom: 0 !important; width: auto !important; }
+            #view-documentation.active .doc-meta-card .form-group label { color: #fbbf24 !important; font-size: 10.5pt !important; font-weight: 900 !important; margin-bottom: 0 !important; width: auto !important; }
             #view-documentation.active .doc-meta-card .form-group label::after { content: ':' !important; }
-            #view-documentation.active .print-only-field {
-                display: inline-block !important;
-                background: transparent !important;
-                color: #ffffff !important;
-                border: none !important;
-                padding: 0 !important;
-                font-size: 10.5pt !important;
-                font-weight: 900 !important;
-            }
-
-            #view-documentation.active .notes-group.empty-note,
-            #view-documentation.active .general-note-card.empty-note,
-            #view-documentation.active .photo-box.empty-photo,
-            #view-documentation.active #generalNotesContainer.all-empty { display: none !important; }
-
+            #view-documentation.active .print-only-field { display: inline-block !important; background: transparent !important; color: #ffffff !important; border: none !important; padding: 0 !important; font-size: 10.5pt !important; font-weight: 900 !important; }
+            #view-documentation.active .notes-group.empty-note, #view-documentation.active .general-note-card.empty-note, #view-documentation.active .photo-box.empty-photo, #view-documentation.active #generalNotesContainer.all-empty { display: none !important; }
             #view-documentation.active .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 2mm !important; margin-bottom: 0 !important; width: 100% !important; }
-            #view-documentation.active .location-card {
-                background: linear-gradient(180deg, #1b2436 0%, #0d1421 100%) !important;
-                border: 1px solid rgba(212, 175, 55, 0.55) !important;
-                border-right: 4px solid #fbbf24 !important;
-                border-radius: 8px !important;
-                padding: 2mm 3.5mm !important;
-                margin: 0 !important;
-                break-inside: avoid !important;
-            }
-            #view-documentation.active .loc-print-inline-row {
-                display: flex !important;
-                flex-direction: row !important;
-                align-items: center !important;
-                justify-content: flex-start !important;
-                gap: 4mm !important;
-                width: 100% !important;
-            }
-            #view-documentation.active .loc-print-label-col {
-                display: flex !important;
-                align-items: center !important;
-                justify-content: flex-start !important;
-                flex: 0 0 42mm !important;
-                max-width: 42mm !important;
-            }
-            #view-documentation.active .loc-name-underlined {
-                display: inline-block !important;
-                font-size: 10pt !important;
-                font-weight: 900 !important;
-                color: #fef08a !important;
-                background: rgba(212, 175, 55, 0.22) !important;
-                border: 1px solid rgba(251, 191, 36, 0.55) !important;
-                border-radius: 14px !important;
-                padding: 1mm 4mm !important;
-                line-height: 1.25 !important;
-                word-break: break-word !important;
-                width: fit-content !important;
-            }
-
-            #view-documentation.active .photos-grid-4 {
-                display: flex !important;
-                flex-wrap: nowrap !important;
-                align-items: center !important;
-                justify-content: center !important;
-                gap: 3mm !important;
-                flex: 1 !important;
-                min-width: 0 !important;
-            }
-
-            /* إطار الصورة الفخم بالحواف البيضاء عند الطباعة */
-            #view-documentation.active .photo-box {
-                border: 1.5px solid #ffffff !important;
-                padding: 0.7mm !important;
-                border-radius: 6px !important;
-                background: #ffffff !important;
-                display: flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-                width: 28mm !important;
-                height: 22mm !important;
-                flex: 0 0 auto !important;
-                overflow: hidden !important;
-            }
-            #view-documentation.active .preview-img {
-                width: 100% !important;
-                height: 100% !important;
-                aspect-ratio: auto !important;
-                object-fit: cover !important;
-                border-radius: 4px !important;
-                border: none !important;
-                display: block !important;
-            }
-
+            #view-documentation.active .location-card { background: linear-gradient(180deg, #1b2436 0%, #0d1421 100%) !important; border: 1px solid rgba(212, 175, 55, 0.55) !important; border-right: 4px solid #fbbf24 !important; border-radius: 8px !important; padding: 2mm 3.5mm !important; margin: 0 !important; break-inside: avoid !important; }
+            #view-documentation.active .loc-print-inline-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 4mm !important; width: 100% !important; }
+            #view-documentation.active .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 42mm !important; max-width: 42mm !important; }
+            #view-documentation.active .loc-name-underlined { display: inline-block !important; font-size: 10pt !important; font-weight: 900 !important; color: #fef08a !important; background: rgba(212, 175, 55, 0.22) !important; border: 1px solid rgba(251, 191, 36, 0.55) !important; border-radius: 14px !important; padding: 1mm 4mm !important; line-height: 1.25 !important; word-break: break-word !important; width: fit-content !important; }
+            #view-documentation.active .photos-grid-4 { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 3mm !important; flex: 1 !important; min-width: 0 !important; }
+            #view-documentation.active .photo-box { border: 1.5px solid #ffffff !important; padding: 0.7mm !important; border-radius: 6px !important; background: #ffffff !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 28mm !important; height: 22mm !important; flex: 0 0 auto !important; overflow: hidden !important; }
+            #view-documentation.active .preview-img { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; object-fit: cover !important; border-radius: 4px !important; border: none !important; display: block !important; }
             #view-documentation.active .notes-group { margin-top: 1.4mm !important; padding-top: 1.4mm !important; border-top: 1px dashed rgba(212, 175, 55, 0.35) !important; }
             #view-documentation.active .notes-group label { display: none !important; }
-            #view-documentation.active .note-print {
-                display: block !important;
-                font-size: 9pt !important;
-                padding: 1mm 3mm !important;
-                line-height: 1.25 !important;
-                text-align: right !important;
-                background: #0a101b !important;
-                border: 1px solid rgba(251, 191, 36, 0.45) !important;
-                border-right: 3.5px solid #fbbf24 !important;
-                border-radius: 5px !important;
-                color: #ffffff !important;
-            }
+            #view-documentation.active .note-print { display: block !important; font-size: 9pt !important; padding: 1mm 3mm !important; line-height: 1.25 !important; text-align: right !important; background: #0a101b !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 3.5px solid #fbbf24 !important; border-radius: 5px !important; color: #ffffff !important; }
             #view-documentation.active .note-print .note-prefix, #view-documentation.active .general-note-print .note-prefix { color: #fbbf24 !important; font-weight: 900 !important; }
-
             #view-documentation.active #generalNotesContainer { display: flex !important; flex-direction: column !important; gap: 1.6mm !important; margin-top: 1.8mm !important; width: 100% !important; }
             #view-documentation.active .general-note-card { background: #0a101b !important; border: 1.2px solid rgba(251, 191, 36, 0.5) !important; border-right: 4px solid #fbbf24 !important; border-radius: 7px !important; padding: 1.6mm 3.5mm !important; margin-bottom: 0 !important; break-inside: avoid !important; }
             #view-documentation.active .general-note-print { display: block !important; font-size: 9.2pt !important; text-align: right !important; color: #ffffff !important; line-height: 1.25 !important; }
-
-            #view-documentation.active .doc-closing-page {
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: space-between !important;
-                width: 210mm !important;
-                height: 297mm !important;
-                max-height: 297mm !important;
-                overflow: hidden !important;
-                break-before: page !important;
-                page-break-before: always !important;
-                padding: 8mm !important;
-                margin: 0 auto !important;
-                background: #050505 !important;
-            }
+            #view-documentation.active .doc-closing-page { display: flex !important; flex-direction: column !important; justify-content: space-between !important; width: 210mm !important; height: 297mm !important; max-height: 297mm !important; overflow: hidden !important; break-before: page !important; page-break-before: always !important; padding: 8mm !important; margin: 0 auto !important; background: #050505 !important; }
             #view-documentation.active .closing-center-box { display: block !important; text-align: center !important; margin: auto 0 !important; padding: 8mm !important; width: 100% !important; }
             #view-documentation.active .footer-main { text-align: center !important; font-size: 32pt !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.3 !important; width: 100% !important; }
             #view-documentation.active .footer-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; font-size: 12pt !important; font-weight: 800 !important; color: #fbbf24 !important; border-top: 2px solid #d4af37 !important; padding-top: 3mm !important; }
         }
+
+        /* تنسيق التصدير المباشر PDF العمودي ليطابق الطباعة بدقة */
+        body.is-exporting-pdf.exporting-portrait .doc-header,
+        body.is-exporting-pdf.exporting-portrait .header-section {
+            background: #050505 !important;
+            border: none !important;
+            border-radius: 0 !important;
+            padding: 4mm 6mm 2.5mm 6mm !important;
+            margin-bottom: 2.5mm !important;
+            text-align: center !important;
+            width: 100% !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .doc-header .dept-white,
+        body.is-exporting-pdf.exporting-portrait .header-section .dept-white {
+            display: block !important;
+            font-size: 23pt !important;
+            color: #ffffff !important;
+            font-weight: 900 !important;
+            margin-top: 6mm !important;
+            margin-bottom: 2.5mm !important;
+            line-height: 1.2 !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .doc-header .force-gold,
+        body.is-exporting-pdf.exporting-portrait .header-section .force-gold {
+            display: block !important;
+            font-size: 14pt !important;
+            color: #ffd700 !important;
+            font-weight: 900 !important;
+            margin-bottom: 2mm !important;
+            line-height: 1.2 !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .report-title-main,
+        body.is-exporting-pdf.exporting-portrait .section-frame-badge {
+            display: inline-block !important;
+            border: none !important;
+            background: transparent !important;
+            padding: 0.5mm 6mm !important;
+            font-size: 12pt !important;
+            color: #ffffff !important;
+            font-weight: 900 !important;
+            margin-top: 0.5mm !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .global-date-banner,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-meta-card {
+            background: linear-gradient(180deg, #1b170b 0%, #0d0b05 100%) !important;
+            border: 1.5px solid #d4af37 !important;
+            border-right: 5px solid #fbbf24 !important;
+            border-left: 5px solid #fbbf24 !important;
+            border-radius: 9px !important;
+            padding: 1.8mm 10mm !important;
+            margin: 0 auto 3.5mm auto !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            flex-wrap: nowrap !important;
+            gap: 9mm !important;
+            font-size: 10.5pt !important;
+            font-weight: 900 !important;
+            width: fit-content !important;
+            max-width: 92% !important;
+            box-shadow: none !important;
+        }
+        body.is-exporting-pdf.exporting-portrait #display-wrap,
+        body.is-exporting-pdf.exporting-portrait #power-display-wrap,
+        body.is-exporting-pdf.exporting-portrait #comp-display-wrap,
+        body.is-exporting-pdf.exporting-portrait .doc-page-one,
+        body.is-exporting-pdf.exporting-portrait .doc-page-two,
+        body.is-exporting-pdf.exporting-portrait .doc-closing-page {
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: flex-start !important;
+            width: 210mm !important;
+            min-height: 297mm !important;
+            max-width: 210mm !important;
+            border: none !important;
+            border-radius: 0 !important;
+            padding: 4mm 8mm 8mm 8mm !important;
+            margin: 0 !important;
+            background: #050505 !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .doc-closing-page {
+            height: 297mm !important;
+            justify-content: space-between !important;
+            padding: 8mm !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .closing-center-box {
+            display: block !important;
+            text-align: center !important;
+            margin: auto 0 !important;
+            padding: 8mm !important;
+            width: 100% !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .footer-main {
+            text-align: center !important;
+            font-size: 32pt !important;
+            font-weight: 700 !important;
+            color: #ffffff !important;
+            line-height: 1.3 !important;
+            width: 100% !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .footer-bottom {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            width: 100% !important;
+            font-size: 12pt !important;
+            font-weight: 800 !important;
+            color: #fbbf24 !important;
+            border-top: 2px solid #d4af37 !important;
+            padding-top: 3mm !important;
+        }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-slots-hint,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-page-divider-banner,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-header,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-name-bar,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-page-badge,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .photo-box-header,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .general-note-header,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .action-buttons-grid,
+        body.is-exporting-pdf.exporting-portrait #view-dailypower.active .print-footer,
+        body.is-exporting-pdf.exporting-portrait #view-completion.active .print-footer { display: none !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .grid-2-meta { display: flex !important; justify-content: center !important; align-items: center !important; gap: 9mm !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-meta-card .form-group { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 2mm !important; margin-bottom: 0 !important; width: auto !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-meta-card .form-group label { color: #fbbf24 !important; font-size: 10.5pt !important; font-weight: 900 !important; margin-bottom: 0 !important; width: auto !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-meta-card .form-group label::after { content: ':' !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .print-only-field { display: inline-block !important; background: transparent !important; color: #ffffff !important; border: none !important; padding: 0 !important; font-size: 10.5pt !important; font-weight: 900 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .notes-group.empty-note,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .general-note-card.empty-note,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .photo-box.empty-photo,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active #generalNotesContainer.all-empty { display: none !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 2mm !important; margin-bottom: 0 !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .location-card { background: linear-gradient(180deg, #1b2436 0%, #0d1421 100%) !important; border: 1px solid rgba(212, 175, 55, 0.55) !important; border-right: 4px solid #fbbf24 !important; border-radius: 8px !important; padding: 2mm 3.5mm !important; margin: 0 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-print-inline-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 4mm !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 42mm !important; max-width: 42mm !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-name-underlined { display: inline-block !important; font-size: 10pt !important; font-weight: 900 !important; color: #fef08a !important; background: rgba(212, 175, 55, 0.22) !important; border: 1px solid rgba(251, 191, 36, 0.55) !important; border-radius: 14px !important; padding: 1mm 4mm !important; line-height: 1.25 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .photos-grid-4 { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 3mm !important; flex: 1 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .photo-box { border: 1.5px solid #ffffff !important; padding: 0.7mm !important; border-radius: 6px !important; background: #ffffff !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 28mm !important; height: 22mm !important; flex: 0 0 auto !important; overflow: hidden !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .preview-img { width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 4px !important; border: none !important; display: block !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .notes-group { margin-top: 1.4mm !important; padding-top: 1.4mm !important; border-top: 1px dashed rgba(212, 175, 55, 0.35) !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .notes-group label { display: none !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .note-print { display: block !important; font-size: 9pt !important; padding: 1mm 3mm !important; line-height: 1.25 !important; text-align: right !important; background: #0a101b !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 3.5px solid #fbbf24 !important; border-radius: 5px !important; color: #ffffff !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .note-print .note-prefix,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .general-note-print .note-prefix { color: #fbbf24 !important; font-weight: 900 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active #generalNotesContainer { display: flex !important; flex-direction: column !important; gap: 1.6mm !important; margin-top: 1.8mm !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .general-note-card { background: #0a101b !important; border: 1.2px solid rgba(251, 191, 36, 0.5) !important; border-right: 4px solid #fbbf24 !important; border-radius: 7px !important; padding: 1.6mm 3.5mm !important; margin-bottom: 0 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .general-note-print { display: block !important; font-size: 9.2pt !important; text-align: right !important; color: #ffffff !important; line-height: 1.25 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-matches.active #cards-area { display: flex !important; flex-direction: column !important; gap: 2.2mm !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-matches.active .match-card { display: flex !important; flex-direction: column !important; width: 100% !important; background: #0b0f17 !important; border: 1.5px solid #64748b !important; border-right: 5px solid #fbbf24 !important; border-radius: 8px !important; padding: 2.4mm 4mm !important; margin: 0 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-matches.active .teams-display { display: flex !important; justify-content: center !important; align-items: center !important; font-size: 12pt !important; line-height: 1.25 !important; margin: 0 0 1.8mm 0 !important; gap: 4mm !important; }
+        body.is-exporting-pdf.exporting-portrait #view-matches.active .meta-grid { display: grid !important; grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important; width: 100% !important; min-height: 11mm !important; padding: 1.5mm 2.5mm !important; margin-top: 0 !important; gap: 2mm !important; align-items: center !important; border-radius: 5px !important; background: #050505 !important; border: 1px solid #475569 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-completion.active .strength-cards-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5mm !important; margin-bottom: 4mm !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-completion.active .strength-card-primary,
+        body.is-exporting-pdf.exporting-portrait #view-completion.active .strength-card-actual { background: #08080a !important; border: 2px solid #d4af37 !important; border-top: 4px solid #fbbf24 !important; border-radius: 9px !important; padding: 3mm 4mm !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; text-align: center !important; min-height: 18mm !important; }
+        body.is-exporting-pdf.exporting-portrait #view-completion.active .strength-card-title { color: #fbbf24 !important; font-size: 10.5pt !important; font-weight: 800 !important; margin-bottom: 1.5mm !important; }
+        body.is-exporting-pdf.exporting-portrait #view-completion.active .strength-card-value { color: #ffffff !important; font-size: 17pt !important; font-weight: 900 !important; }
     </style>
 </head>
 <body>
@@ -1672,7 +1657,7 @@
         <!-- ================= قسم توثيق المباراة ================= -->
         <div id="view-official-match" class="view">
             <div class="landscape-print-notice no-print">
-                <span>⚠️ <strong>ملاحظة:</strong> عند الطباعة يرجى الطباعة أفقي لكي يتوافق الصفحة.</span>
+                <span>⚠️ <strong>ملاحظة:</strong> عند الطباعة يرجى الطباعة أفقي (أو استخدم زر <strong>PDF</strong> للتنزيل الأفقي الإجباري مباشرة).</span>
             </div>
 
             <div class="section-header-bar no-print">
@@ -1728,7 +1713,8 @@
                 <div id="officialMatchSlidesContainer"></div>
 
                 <button type="button" class="btn-add-loc" style="margin-bottom: 14px;" onclick="addOfficialMatchSlide()">+ إضافة صفحة صور جديدة (٤ صور)</button>
-                <button type="button" class="btn-doc-print" onclick="printOfficialMatchReport()">طباعة توثيق المباراة / حفظ PDF</button>
+                <button type="button" class="btn-doc-print" onclick="printOfficialMatchReport()">طباعة توثيق المباراة</button>
+                <button type="button" class="btn-pdf-download" onclick="downloadOfficialMatchPDF(this)">PDF (تنزيل ملف أفقي مباشر)</button>
             </div>
 
             <div id="officialMatchPrintDeck"></div>
@@ -1814,7 +1800,8 @@
                 </div>
             </div>
 
-            <button type="button" class="btn-doc-print no-print" onclick="prepareAndPrint()">طباعة التقرير / حفظ PDF</button>
+            <button type="button" class="btn-doc-print no-print" onclick="prepareAndPrint()">طباعة التقرير</button>
+            <button type="button" class="btn-pdf-download no-print" onclick="downloadDocumentationPDF(this)">PDF (تنزيل ملف عمودي مباشر)</button>
         </div>
 
         <!-- ================= قسم جدول المباريات ================= -->
@@ -1909,6 +1896,7 @@
                     <button type="button" class="match-btn-primary" onclick="printStandardReport()">طباعة السجل</button>
                     <button type="button" class="match-btn-secondary" onclick="resetView('form-wrap', 'display-wrap')">تعديل البيانات</button>
                 </div>
+                <button type="button" class="btn-pdf-download no-print" onclick="downloadSingleSectionPDF('display-wrap', 'جدول_المباريات.pdf', this)">PDF (تنزيل ملف عمودي مباشر)</button>
             </div>
         </div>
 
@@ -1999,6 +1987,7 @@
                     <button type="button" class="match-btn-primary" onclick="printStandardReport()">طباعة التقرير</button>
                     <button type="button" class="match-btn-secondary" onclick="resetView('power-form-wrap', 'power-display-wrap')">تعديل البيانات</button>
                 </div>
+                <button type="button" class="btn-pdf-download no-print" onclick="downloadSingleSectionPDF('power-display-wrap', 'النشاط_اليومي.pdf', this)">PDF (تنزيل ملف عمودي مباشر)</button>
             </div>
         </div>
 
@@ -2095,6 +2084,7 @@
                     <button type="button" class="match-btn-primary" onclick="printStandardReport()">طباعة التقرير</button>
                     <button type="button" class="match-btn-secondary" onclick="resetView('comp-form-wrap', 'comp-display-wrap')">تعديل البيانات</button>
                 </div>
+                <button type="button" class="btn-pdf-download no-print" onclick="downloadSingleSectionPDF('comp-display-wrap', 'التكميل_اليومي.pdf', this)">PDF (تنزيل ملف عمودي مباشر)</button>
             </div>
         </div>
     </div>
@@ -2159,6 +2149,135 @@
             };
             reader.readAsDataURL(file);
         }
+
+        /* ================= دوال توليد وتنزيل PDF المباشر ================= */
+        function ensurePdfLibrariesLoaded() {
+            if (typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') {
+                alert('تعذّر تحميل مكتبة PDF، تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.');
+                return false;
+            }
+            return true;
+        }
+
+        // تنزيل قسم عمودي واحد (جدول المباريات / النشاط اليومي / التكميل)
+        window.downloadSingleSectionPDF = async function(elementId, filename, btnEl) {
+            if (!ensurePdfLibrariesLoaded()) return;
+            const target = document.getElementById(elementId);
+            if (!target) return;
+
+            const originalText = btnEl ? btnEl.textContent : '';
+            if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'جارٍ تجهيز ملف PDF...'; }
+
+            document.body.classList.add('is-exporting-pdf', 'exporting-portrait');
+            try {
+                await document.fonts.ready;
+                const canvas = await html2canvas(target, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#050505',
+                    windowWidth: target.scrollWidth
+                });
+                const imgData = canvas.toDataURL('image/jpeg', 0.95);
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                const pdfW = 210;
+                const pdfH = (canvas.height * pdfW) / canvas.width;
+                pdf.setFillColor(5, 5, 5);
+                pdf.rect(0, 0, 210, 297, 'F');
+                pdf.addImage(imgData, 'JPEG', 0, 0, pdfW, Math.min(pdfH, 297));
+                pdf.save(filename);
+            } catch (err) {
+                console.error(err);
+                alert('حدث خطأ أثناء إنشاء ملف PDF.');
+            } finally {
+                document.body.classList.remove('is-exporting-pdf', 'exporting-portrait');
+                if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText; }
+            }
+        };
+
+        // تنزيل قسم التوثيق (عمودي: الصفحة 1 + الصفحة 2 إن وجدت + الختامية)
+        window.downloadDocumentationPDF = async function(btnEl) {
+            if (!ensurePdfLibrariesLoaded()) return;
+            window.closeHijriPopover();
+            redistributeLocationsAcrossPages();
+            syncPrintFields();
+
+            const originalText = btnEl ? btnEl.textContent : '';
+            if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'جارٍ تجهيز ملف PDF...'; }
+
+            document.body.classList.add('is-exporting-pdf', 'exporting-portrait');
+            try {
+                await document.fonts.ready;
+                const pages = [document.getElementById('docPageOne')];
+                const p2 = document.getElementById('docPageTwo');
+                if (p2 && !p2.classList.contains('empty-second-page')) pages.push(p2);
+                pages.push(document.getElementById('docClosingPage'));
+
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+                for (let i = 0; i < pages.length; i++) {
+                    const pageEl = pages[i];
+                    if (!pageEl) continue;
+                    const canvas = await html2canvas(pageEl, {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: '#050505'
+                    });
+                    const imgData = canvas.toDataURL('image/jpeg', 0.94);
+                    if (i > 0) pdf.addPage('a4', 'portrait');
+                    pdf.setFillColor(5, 5, 5);
+                    pdf.rect(0, 0, 210, 297, 'F');
+                    pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+                }
+
+                pdf.save('تقرير_التوثيق_المصور.pdf');
+            } catch (err) {
+                console.error(err);
+                alert('حدث خطأ أثناء إنشاء ملف PDF للتوثيق.');
+            } finally {
+                document.body.classList.remove('is-exporting-pdf', 'exporting-portrait');
+                cleanupPrintClasses();
+                if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText; }
+            }
+        };
+
+        // تنزيل قسم توثيق المباراة (أفقي إجباري A4 Landscape)
+        window.downloadOfficialMatchPDF = async function(btnEl) {
+            if (!ensurePdfLibrariesLoaded()) return;
+            buildOfficialMatchPrintDeck();
+
+            const originalText = btnEl ? btnEl.textContent : '';
+            if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'جارٍ تجهيز PDF أفقي...'; }
+
+            document.body.classList.add('is-exporting-pdf', 'exporting-landscape');
+            try {
+                await document.fonts.ready;
+                const slides = Array.from(document.querySelectorAll('#officialMatchPrintDeck .om-slide'));
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+
+                for (let i = 0; i < slides.length; i++) {
+                    const slide = slides[i];
+                    const canvas = await html2canvas(slide, {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: '#050505'
+                    });
+                    const imgData = canvas.toDataURL('image/jpeg', 0.94);
+                    if (i > 0) pdf.addPage('a4', 'landscape');
+                    pdf.addImage(imgData, 'JPEG', 0, 0, 297, 210);
+                }
+
+                pdf.save('توثيق_المباراة_أفقي.pdf');
+            } catch (err) {
+                console.error(err);
+                alert('حدث خطأ أثناء إنشاء ملف PDF لتوثيق المباراة.');
+            } finally {
+                document.body.classList.remove('is-exporting-pdf', 'exporting-landscape');
+                if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText; }
+            }
+        };
 
         /* ================= بناء حقول التكميل ديناميكياً ================= */
         function buildCompletionCategories() {
