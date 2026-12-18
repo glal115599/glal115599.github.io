@@ -667,15 +667,6 @@
         .official-photo-slot .upload-label,
         .official-photo-slot .preview-img { aspect-ratio: 16 / 9; }
 
-        /* تعديل 1: إطار أنيق وواضح على الصورة عند إضافتها في قسم توثيق المباراة */
-        .official-photo-slot .preview-img {
-            border: 2.5px solid var(--gold-bright);
-            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 6px 16px rgba(0, 0, 0, 0.55);
-            padding: 2px;
-            background: #ffffff;
-            object-fit: cover;
-        }
-
         #officialMatchPrintDeck { display: none; }
 
         /* ================= التوثيق (تقرير مصور) ================= */
@@ -1224,7 +1215,7 @@
             .view.active { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 auto !important; }
         }
 
-        /* تنسيقات توثيق المباراة الأفقي (تعمل للطباعة ولتصدير PDF) */
+        /* تنسيقات توثيق المباراة الأفقي */
         html.printing-official-match, body.printing-official-match,
         body.is-exporting-pdf.exporting-landscape {
             width: 297mm !important;
@@ -1306,26 +1297,33 @@
         .om-photos-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(2, minmax(0, 1fr)) !important; gap: 7mm 24mm !important; flex: 1 !important; width: 94% !important; margin: 0 auto !important; z-index: 5 !important; min-height: 0 !important; }
         .om-photos-grid.no-header-grid { margin-top: 4mm !important; margin-bottom: 4mm !important; }
 
-        /* تعديل 1: إطار أنيق وواضح على صور توثيق المباراة في الطباعة و PDF */
+        /* إطار الصور المنسق لتوثيق المباراة (طباعة + PDF) */
         .om-photo-frame {
             width: 100% !important;
             height: 100% !important;
-            border-radius: 6px !important;
+            border-radius: 10px !important;
             overflow: hidden !important;
-            background: #ffffff !important;
-            padding: 1.5mm !important;
-            border: 2.2px solid #fbbf24 !important;
-            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9) !important;
+            background: #0a0a0a !important;
+            border: 2.5px solid #d4af37 !important;
+            box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.25) inset !important;
+            padding: 3px !important;
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
         }
-        .om-photo-frame.empty-slot { visibility: hidden !important; border: none !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; }
-        .om-photo-frame img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; border-radius: 3px !important; }
-
-        .om-center-watermark-wrap { position: absolute !important; top: 50% !important; left: 50% !important; width: 48mm !important; height: 48mm !important; transform: translate(-50%, -44%) !important; display: flex !important; align-items: center !important; justify-content: center !important; pointer-events: none !important; z-index: 2 !important; }
-        .om-center-watermark-wrap.no-header-wm { transform: translate(-50%, -50%) !important; }
-        .om-center-watermark-img { width: 46mm !important; height: 46mm !important; object-fit: contain !important; opacity: 0.22 !important; display: block !important; }
+        .om-photo-frame.empty-slot {
+            visibility: hidden !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+        .om-photo-frame img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            border-radius: 7px !important;
+            display: block !important;
+        }
 
         .om-closing-center { margin: auto !important; text-align: center !important; z-index: 5 !important; }
         .om-closing-phrase { font-family: 'Amiri', 'Cairo', serif !important; font-size: 46pt !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.35 !important; }
@@ -1464,6 +1462,161 @@
             #view-documentation.active .footer-main { text-align: center !important; font-size: 32pt !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.3 !important; width: 100% !important; }
             #view-documentation.active .footer-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; font-size: 12pt !important; font-weight: 800 !important; color: #fbbf24 !important; border-top: 2px solid #d4af37 !important; padding-top: 3mm !important; }
         }
+
+        /* تنسيق التصدير المباشر PDF العمودي */
+        body.is-exporting-pdf.exporting-portrait .doc-header,
+        body.is-exporting-pdf.exporting-portrait .header-section {
+            background: #050505 !important;
+            border: none !important;
+            border-radius: 0 !important;
+            padding: 4mm 6mm 2.5mm 6mm !important;
+            margin-bottom: 2.5mm !important;
+            text-align: center !important;
+            width: 100% !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .doc-header .dept-white,
+        body.is-exporting-pdf.exporting-portrait .header-section .dept-white {
+            display: block !important;
+            font-size: 23pt !important;
+            color: #ffffff !important;
+            font-weight: 900 !important;
+            margin-top: 6mm !important;
+            margin-bottom: 2.5mm !important;
+            line-height: 1.2 !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .doc-header .force-gold,
+        body.is-exporting-pdf.exporting-portrait .header-section .force-gold {
+            display: block !important;
+            font-size: 14pt !important;
+            color: #ffd700 !important;
+            font-weight: 900 !important;
+            margin-bottom: 2mm !important;
+            line-height: 1.2 !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .report-title-main,
+        body.is-exporting-pdf.exporting-portrait .section-frame-badge {
+            display: inline-block !important;
+            border: none !important;
+            background: transparent !important;
+            padding: 0.5mm 6mm !important;
+            font-size: 12pt !important;
+            color: #ffffff !important;
+            font-weight: 900 !important;
+            margin-top: 0.5mm !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .global-date-banner,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-meta-card {
+            background: linear-gradient(180deg, #1b170b 0%, #0d0b05 100%) !important;
+            border: 1.5px solid #d4af37 !important;
+            border-right: 5px solid #fbbf24 !important;
+            border-left: 5px solid #fbbf24 !important;
+            border-radius: 9px !important;
+            padding: 1.8mm 10mm !important;
+            margin: 0 auto 3.5mm auto !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            flex-wrap: nowrap !important;
+            gap: 9mm !important;
+            font-size: 10.5pt !important;
+            font-weight: 900 !important;
+            width: fit-content !important;
+            max-width: 92% !important;
+            box-shadow: none !important;
+        }
+        body.is-exporting-pdf.exporting-portrait #display-wrap,
+        body.is-exporting-pdf.exporting-portrait #power-display-wrap,
+        body.is-exporting-pdf.exporting-portrait #comp-display-wrap,
+        body.is-exporting-pdf.exporting-portrait .doc-page-one,
+        body.is-exporting-pdf.exporting-portrait .doc-page-two,
+        body.is-exporting-pdf.exporting-portrait .doc-closing-page {
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: flex-start !important;
+            width: 210mm !important;
+            min-height: 297mm !important;
+            max-width: 210mm !important;
+            border: none !important;
+            border-radius: 0 !important;
+            padding: 4mm 8mm 8mm 8mm !important;
+            margin: 0 !important;
+            background: #050505 !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .doc-closing-page {
+            height: 297mm !important;
+            justify-content: space-between !important;
+            padding: 8mm !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .closing-center-box {
+            display: block !important;
+            text-align: center !important;
+            margin: auto 0 !important;
+            padding: 8mm !important;
+            width: 100% !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .footer-main {
+            text-align: center !important;
+            font-size: 32pt !important;
+            font-weight: 700 !important;
+            color: #ffffff !important;
+            line-height: 1.3 !important;
+            width: 100% !important;
+        }
+        body.is-exporting-pdf.exporting-portrait .footer-bottom {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            width: 100% !important;
+            font-size: 12pt !important;
+            font-weight: 800 !important;
+            color: #fbbf24 !important;
+            border-top: 2px solid #d4af37 !important;
+            padding-top: 3mm !important;
+        }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-slots-hint,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-page-divider-banner,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-header,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-name-bar,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-page-badge,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .photo-box-header,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .general-note-header,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .action-buttons-grid,
+        body.is-exporting-pdf.exporting-portrait #view-dailypower.active .print-footer,
+        body.is-exporting-pdf.exporting-portrait #view-completion.active .print-footer { display: none !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .grid-2-meta { display: flex !important; justify-content: center !important; align-items: center !important; gap: 9mm !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-meta-card .form-group { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 2mm !important; margin-bottom: 0 !important; width: auto !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-meta-card .form-group label { color: #fbbf24 !important; font-size: 10.5pt !important; font-weight: 900 !important; margin-bottom: 0 !important; width: auto !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-meta-card .form-group label::after { content: ':' !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .print-only-field { display: inline-block !important; background: transparent !important; color: #ffffff !important; border: none !important; padding: 0 !important; font-size: 10.5pt !important; font-weight: 900 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .notes-group.empty-note,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .general-note-card.empty-note,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .photo-box.empty-photo,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active #generalNotesContainer.all-empty { display: none !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 2mm !important; margin-bottom: 0 !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .location-card { background: linear-gradient(180deg, #1b2436 0%, #0d1421 100%) !important; border: 1px solid rgba(212, 175, 55, 0.55) !important; border-right: 4px solid #fbbf24 !important; border-radius: 8px !important; padding: 2mm 3.5mm !important; margin: 0 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-print-inline-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 4mm !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 42mm !important; max-width: 42mm !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-name-underlined { display: inline-block !important; font-size: 10pt !important; font-weight: 900 !important; color: #fef08a !important; background: rgba(212, 175, 55, 0.22) !important; border: 1px solid rgba(251, 191, 36, 0.55) !important; border-radius: 14px !important; padding: 1mm 4mm !important; line-height: 1.25 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .photos-grid-4 { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 3mm !important; flex: 1 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .photo-box { border: 1.5px solid #ffffff !important; padding: 0.7mm !important; border-radius: 6px !important; background: #ffffff !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 28mm !important; height: 22mm !important; flex: 0 0 auto !important; overflow: hidden !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .preview-img { width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 4px !important; border: none !important; display: block !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .notes-group { margin-top: 1.4mm !important; padding-top: 1.4mm !important; border-top: 1px dashed rgba(212, 175, 55, 0.35) !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .notes-group label { display: none !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .note-print { display: block !important; font-size: 9pt !important; padding: 1mm 3mm !important; line-height: 1.25 !important; text-align: right !important; background: #0a101b !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 3.5px solid #fbbf24 !important; border-radius: 5px !important; color: #ffffff !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .note-print .note-prefix,
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .general-note-print .note-prefix { color: #fbbf24 !important; font-weight: 900 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active #generalNotesContainer { display: flex !important; flex-direction: column !important; gap: 1.6mm !important; margin-top: 1.8mm !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .general-note-card { background: #0a101b !important; border: 1.2px solid rgba(251, 191, 36, 0.5) !important; border-right: 4px solid #fbbf24 !important; border-radius: 7px !important; padding: 1.6mm 3.5mm !important; margin-bottom: 0 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .general-note-print { display: block !important; font-size: 9.2pt !important; text-align: right !important; color: #ffffff !important; line-height: 1.25 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-matches.active #cards-area { display: flex !important; flex-direction: column !important; gap: 2.2mm !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-matches.active .match-card { display: flex !important; flex-direction: column !important; width: 100% !important; background: #0b0f17 !important; border: 1.5px solid #64748b !important; border-right: 5px solid #fbbf24 !important; border-radius: 8px !important; padding: 2.4mm 4mm !important; margin: 0 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-matches.active .teams-display { display: flex !important; justify-content: center !important; align-items: center !important; font-size: 12pt !important; line-height: 1.25 !important; margin: 0 0 1.8mm 0 !important; gap: 4mm !important; }
+        body.is-exporting-pdf.exporting-portrait #view-matches.active .meta-grid { display: grid !important; grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important; width: 100% !important; min-height: 11mm !important; padding: 1.5mm 2.5mm !important; margin-top: 0 !important; gap: 2mm !important; align-items: center !important; border-radius: 5px !important; background: #050505 !important; border: 1px solid #475569 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-completion.active .strength-cards-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5mm !important; margin-bottom: 4mm !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-completion.active .strength-card-primary,
+        body.is-exporting-pdf.exporting-portrait #view-completion.active .strength-card-actual { background: #08080a !important; border: 2px solid #d4af37 !important; border-top: 4px solid #fbbf24 !important; border-radius: 9px !important; padding: 3mm 4mm !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; text-align: center !important; min-height: 18mm !important; }
+        body.is-exporting-pdf.exporting-portrait #view-completion.active .strength-card-title { color: #fbbf24 !important; font-size: 10.5pt !important; font-weight: 800 !important; margin-bottom: 1.5mm !important; }
+        body.is-exporting-pdf.exporting-portrait #view-completion.active .strength-card-value { color: #ffffff !important; font-size: 17pt !important; font-weight: 900 !important; }
     </style>
 </head>
 <body>
@@ -1560,7 +1713,7 @@
                         <div class="logo-upload-chip">
                             <div class="logo-chip-info">
                                 <img id="om-logo1-thumb" class="logo-chip-thumb" alt="معاينة الشعار">
-                                <span id="om-logo1-status" class="logo-chip-text">شعار الأمن العام (يظهر في الصفحة الأولى فقط في الطباعة و PDF)</span>
+                                <span id="om-logo1-status" class="logo-chip-text">شعار القسم (يظهر في الصفحة الأولى فقط)</span>
                             </div>
                             <div class="logo-chip-actions">
                                 <input type="file" id="om-logo1-input" accept="image/*" style="display:none" onchange="handleOfficialLogoUpload(this)">
@@ -1572,7 +1725,7 @@
                 </section>
 
                 <div class="doc-slots-hint">
-                    تُطبع الشرائح بالعرض (A4 Landscape): صفحة الغلاف (بشعار الأمن العام) + صفحات الصور (بدون شعار الأمن العام — ٤ صور في كل صفحة) + الصفحة الختامية
+                    تُطبع الشرائح بالعرض (A4 Landscape): صفحة الغلاف + صفحات الصور (٤ صور في كل صفحة بتوزيع ٢×٢) + الصفحة الختامية
                 </div>
 
                 <div id="officialMatchSlidesContainer"></div>
@@ -2418,12 +2571,12 @@
 
             if (officialLogo1Src) {
                 if (thumb) { thumb.src = officialLogo1Src; thumb.style.display = 'block'; }
-                if (status) status.textContent = 'تم إضافة شعار الأمن العام (الصفحة الأولى فقط) ✓';
+                if (status) status.textContent = 'تم إضافة شعار القسم بنجاح ✓';
                 if (addBtn) addBtn.textContent = 'تغيير الشعار';
                 if (delBtn) delBtn.style.display = 'inline-block';
             } else {
                 if (thumb) { thumb.removeAttribute('src'); thumb.style.display = 'none'; }
-                if (status) status.textContent = 'شعار الأمن العام (يظهر في الصفحة الأولى فقط في الطباعة و PDF)';
+                if (status) status.textContent = 'شعار القسم (يظهر في الصفحة الأولى فقط)';
                 if (addBtn) addBtn.textContent = '+ إضافة شعار';
                 if (delBtn) delBtn.style.display = 'none';
             }
@@ -2512,17 +2665,12 @@
             const t2 = document.getElementById('om-team2').value.trim() || 'الفريق الثاني';
             const stadium = document.getElementById('om-stadium').value.trim() || 'الموقع';
 
-            // شعار الأمن العام في الصفحة الأولى (الغلاف) فقط
             const coverLogosHtml = `
                 <div class="om-corner-logos-box">
-                    ${officialLogo1Src ? `<div class="om-logos-row"><img src="${officialLogo1Src}" class="om-top-logo-img" alt="شعار الأمن العام"></div>` : ''}
+                    ${officialLogo1Src ? `<div class="om-logos-row"><img src="${officialLogo1Src}" class="om-top-logo-img" alt="الشعار"></div>` : ''}
                     <div class="om-top-logo-caption">شرطة منطقة الجوف</div>
                 </div>
             `;
-
-            // حذف شعار الأمن العام من الصفحة الثانية والثالثة (وكل صفحات الصور)، مع الإبقاء على العلامة المائية الخفيفة في المنتصف
-            const wmFirst = officialLogo1Src ? `<div class="om-center-watermark-wrap"><img src="${officialLogo1Src}" class="om-center-watermark-img" alt=""></div>` : '';
-            const wmNext = officialLogo1Src ? `<div class="om-center-watermark-wrap no-header-wm"><img src="${officialLogo1Src}" class="om-center-watermark-img" alt=""></div>` : '';
 
             let html = `
                 <div class="om-slide">
@@ -2550,8 +2698,8 @@
                 }).join('');
 
                 html += index === 0
-                    ? `<div class="om-slide"><div class="om-photos-header-bar">${CAMERA_OUTLINE_SVG}<div class="om-photos-header-title">قوة المهمات والواجبات الخاصة بالجوف</div></div>${wmFirst}<div class="om-photos-grid">${gridItemsHtml}</div></div>`
-                    : `<div class="om-slide">${wmNext}<div class="om-photos-grid no-header-grid">${gridItemsHtml}</div></div>`;
+                    ? `<div class="om-slide"><div class="om-photos-header-bar">${CAMERA_OUTLINE_SVG}<div class="om-photos-header-title">قوة المهمات والواجبات الخاصة بالجوف</div></div><div class="om-photos-grid">${gridItemsHtml}</div></div>`
+                    : `<div class="om-slide"><div class="om-photos-grid no-header-grid">${gridItemsHtml}</div></div>`;
             });
 
             html += `
