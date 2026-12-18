@@ -1146,7 +1146,6 @@
             @page { size: A4 portrait; margin: 0 !important; }
         }
 
-        /* أنماط مشتركة تعمل أثناء الطباعة وأثناء التقاط PDF */
         @media print, all {
             .is-exporting-pdf,
             .is-exporting-pdf body {
@@ -1159,7 +1158,6 @@
             }
         }
 
-        /* تفعيل تنسيق الطباعة على الشاشة مؤقتاً أثناء تصدير PDF */
         body.is-exporting-pdf header.main-header,
         body.is-exporting-pdf .no-print,
         body.is-exporting-pdf .no-print-actions,
@@ -1314,7 +1312,7 @@
         .om-closing-line { flex: 1 !important; height: 2px !important; background: #aa8c2c !important; margin-bottom: 3mm !important; }
         .om-closing-left-txt { color: #ffffff !important; font-size: 15pt !important; font-weight: 900 !important; white-space: nowrap !important; }
 
-        /* تنسيقات الطباعة الطولية (مطبقة للطباعة ولتصدير PDF) */
+        /* تنسيقات الطباعة الطولية */
         @media print {
             .doc-header, .header-section {
                 background: #050505 !important;
@@ -1445,7 +1443,7 @@
             #view-documentation.active .footer-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; font-size: 12pt !important; font-weight: 800 !important; color: #fbbf24 !important; border-top: 2px solid #d4af37 !important; padding-top: 3mm !important; }
         }
 
-        /* تنسيق التصدير المباشر PDF العمودي ليطابق الطباعة بدقة */
+        /* تنسيق التصدير المباشر PDF العمودي */
         body.is-exporting-pdf.exporting-portrait .doc-header,
         body.is-exporting-pdf.exporting-portrait .header-section {
             background: #050505 !important;
@@ -2242,7 +2240,7 @@
             }
         };
 
-        // تنزيل قسم توثيق المباراة (أفقي إجباري A4 Landscape)
+        // تنزيل قسم توثيق المباراة (أفقي إجباري A4 Landscape - نسخة مصححة تعمل على الآيفون والجالكسي)
         window.downloadOfficialMatchPDF = async function(btnEl) {
             if (!ensurePdfLibrariesLoaded()) return;
             buildOfficialMatchPrintDeck();
@@ -2250,20 +2248,60 @@
             const originalText = btnEl ? btnEl.textContent : '';
             if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'جارٍ تجهيز PDF أفقي...'; }
 
-            document.body.classList.add('is-exporting-pdf', 'exporting-landscape');
+            // إنشاء حاوية مؤقتة بمقاس A4 Landscape دقيق بالبكسل (1122x794)
+            const tempWrapper = document.createElement('div');
+            tempWrapper.style.position = 'fixed';
+            tempWrapper.style.left = '-9999px';
+            tempWrapper.style.top = '0';
+            tempWrapper.style.width = '1122px';
+            tempWrapper.style.zIndex = '-1';
+            tempWrapper.style.direction = 'rtl';
+            tempWrapper.style.background = '#050505';
+            document.body.appendChild(tempWrapper);
+
             try {
                 await document.fonts.ready;
-                const slides = Array.from(document.querySelectorAll('#officialMatchPrintDeck .om-slide'));
+                const originalSlides = Array.from(document.querySelectorAll('#officialMatchPrintDeck .om-slide'));
+                if (originalSlides.length === 0) {
+                    alert('لا توجد شرائح لتصديرها.');
+                    return;
+                }
+
                 const { jsPDF } = window.jspdf;
                 const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
 
-                for (let i = 0; i < slides.length; i++) {
-                    const slide = slides[i];
-                    const canvas = await html2canvas(slide, {
+                for (let i = 0; i < originalSlides.length; i++) {
+                    // نسخ الشريحة إلى الحاوية المؤقتة وضبط مقاسها بالبكسل
+                    tempWrapper.innerHTML = '';
+                    const clone = originalSlides[i].cloneNode(true);
+                    clone.style.setProperty('width', '1122px', 'important');
+                    clone.style.setProperty('height', '794px', 'important');
+                    clone.style.setProperty('min-width', '1122px', 'important');
+                    clone.style.setProperty('min-height', '794px', 'important');
+                    clone.style.setProperty('margin', '0', 'important');
+                    clone.style.setProperty('display', 'flex', 'important');
+                    clone.style.setProperty('flex-direction', 'column', 'important');
+                    clone.style.setProperty('justify-content', 'space-between', 'important');
+                    clone.style.setProperty('padding', '42px 56px', 'important');
+                    clone.style.setProperty('position', 'relative', 'important');
+                    clone.style.setProperty('overflow', 'hidden', 'important');
+                    clone.style.setProperty('box-sizing', 'border-box', 'important');
+                    tempWrapper.appendChild(clone);
+
+                    // انتظار قصير لضمان رسم الصور داخل النسخة
+                    await new Promise(r => setTimeout(r, 120));
+
+                    const canvas = await html2canvas(clone, {
                         scale: 2,
                         useCORS: true,
-                        backgroundColor: '#050505'
+                        allowTaint: true,
+                        backgroundColor: '#050505',
+                        width: 1122,
+                        height: 794,
+                        windowWidth: 1122,
+                        windowHeight: 794
                     });
+
                     const imgData = canvas.toDataURL('image/jpeg', 0.94);
                     if (i > 0) pdf.addPage('a4', 'landscape');
                     pdf.addImage(imgData, 'JPEG', 0, 0, 297, 210);
@@ -2274,7 +2312,7 @@
                 console.error(err);
                 alert('حدث خطأ أثناء إنشاء ملف PDF لتوثيق المباراة.');
             } finally {
-                document.body.classList.remove('is-exporting-pdf', 'exporting-landscape');
+                if (tempWrapper && tempWrapper.parentNode) tempWrapper.parentNode.removeChild(tempWrapper);
                 if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText; }
             }
         };
