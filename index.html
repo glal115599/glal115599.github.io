@@ -62,7 +62,6 @@
                 linear-gradient(180deg, #070e1a 0%, #050505 100%);
         }
 
-        /* ستارة انتقال احترافية خفيفة ومتناسقة مع الآيفون */
         .nav-transition-curtain {
             position: fixed;
             inset: 0;
@@ -144,7 +143,6 @@
         .btn-pdf-download:hover { background: linear-gradient(135deg, #137a62 0%, #0a4c3d 100%); }
         .btn-pdf-download:disabled { opacity: 0.6; cursor: wait; }
 
-        /* انتقال احترافي ناعم وسريع (بدون blur ثقيل لتفادي تقطيع Safari/iPhone) */
         @keyframes proPageEnterForward {
             0% { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.988); }
             100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
@@ -295,7 +293,6 @@
         .match-entry-title { color: var(--gold-light); margin: 0; font-size: 1.15rem; font-weight: 800; }
         .btn-delete-match { background: rgba(153, 27, 27, 0.35); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.65); padding: 4px 12px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 800; flex-shrink: 0; }
         .match-card { background: #15243c; border: 1px solid var(--gold-accent); border-right: 5px solid var(--gold-bright); border-radius: 13px; padding: 12px 14px; margin-bottom: 10px; width: 100%; overflow: hidden; }
-        /* شريط أسماء الفرق: خلفية سوداء بالكامل + VS مربعة بسيطة بدون دوائر */
         .teams-display { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 0.98rem; font-weight: 900; margin: 2px 0 9px 0; color: #ffffff; width: 100%; background: #050505; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 8px 12px; }
         .team-name { flex: 1 1 0; min-width: 0; white-space: normal; word-break: break-word; overflow-wrap: anywhere; color: #ffffff; font-weight: 900; line-height: 1.3; }
         .team-name:first-child { text-align: left; }
@@ -360,6 +357,29 @@
             background: #050505 !important;
             box-shadow: none !important;
         }
+
+        /* تثبيت دقيق لقسم المباريات في PDF ليطابق الطباعة دون مطّ */
+        body.is-exporting-pdf.exporting-portrait.exporting-matches #display-wrap {
+            min-height: 0 !important;
+            height: auto !important;
+            padding: 14px 28px 22px 28px !important;
+            gap: 6px !important;
+        }
+        body.is-exporting-pdf.exporting-portrait.exporting-matches #cards-area {
+            gap: 8px !important;
+        }
+        body.is-exporting-pdf.exporting-portrait.exporting-matches .match-card {
+            padding: 8px 13px !important;
+        }
+        body.is-exporting-pdf.exporting-portrait.exporting-matches .teams-display {
+            margin: 0 0 6px 0 !important;
+            padding: 6px 12px !important;
+        }
+        body.is-exporting-pdf.exporting-portrait.exporting-matches .meta-grid {
+            min-height: 38px !important;
+            padding: 5px 8px !important;
+        }
+
         body.is-exporting-pdf.exporting-portrait .doc-header,
         body.is-exporting-pdf.exporting-portrait .header-section {
             background: #050505 !important;
@@ -427,14 +447,14 @@
         body.is-exporting-pdf.exporting-portrait .print-note-title { color: #ffffff !important; font-size: 13.5px !important; font-weight: 900 !important; margin-bottom: 2px !important; }
         body.is-exporting-pdf.exporting-portrait .print-note-content { color: rgba(226, 232, 240, 0.62) !important; }
 
-        body.is-exporting-pdf.exporting-portrait #cards-area { display: flex !important; flex-direction: column !important; gap: 11px !important; width: 100% !important; }
-        body.is-exporting-pdf.exporting-portrait .match-card { display: flex !important; flex-direction: column !important; width: 100% !important; background: #0a111d !important; border: 1.5px solid #c8a24a !important; border-right: 6px solid #fbbf24 !important; border-radius: 10px !important; padding: 12px 16px !important; margin: 0 !important; box-shadow: none !important; }
-        body.is-exporting-pdf.exporting-portrait .teams-display { display: flex !important; justify-content: center !important; align-items: center !important; flex-wrap: nowrap !important; font-size: 13.5px !important; line-height: 1.28 !important; margin: 0 0 9px 0 !important; gap: 10px !important; padding: 8px 14px !important; border-radius: 6px !important; background: #050505 !important; border: 1px solid rgba(255, 255, 255, 0.22) !important; color: #ffffff !important; }
+        body.is-exporting-pdf.exporting-portrait #cards-area { display: flex !important; flex-direction: column !important; gap: 10px !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait .match-card { display: flex !important; flex-direction: column !important; width: 100% !important; background: #0a111d !important; border: 1.5px solid #c8a24a !important; border-right: 6px solid #fbbf24 !important; border-radius: 10px !important; padding: 10px 14px !important; margin: 0 !important; box-shadow: none !important; }
+        body.is-exporting-pdf.exporting-portrait .teams-display { display: flex !important; justify-content: center !important; align-items: center !important; flex-wrap: nowrap !important; font-size: 13.5px !important; line-height: 1.28 !important; margin: 0 0 8px 0 !important; gap: 10px !important; padding: 7px 14px !important; border-radius: 6px !important; background: #050505 !important; border: 1px solid rgba(255, 255, 255, 0.22) !important; color: #ffffff !important; }
         body.is-exporting-pdf.exporting-portrait .team-name { flex: 1 1 0 !important; min-width: 0 !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; word-break: break-word !important; overflow-wrap: anywhere !important; color: #ffffff !important; font-size: 13px !important; font-weight: 800 !important; letter-spacing: 0 !important; }
         body.is-exporting-pdf.exporting-portrait .team-name:first-child { text-align: left !important; }
         body.is-exporting-pdf.exporting-portrait .team-name:last-child { text-align: right !important; }
         body.is-exporting-pdf.exporting-portrait .team-vs { color: #fbbf24 !important; background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.65) !important; padding: 2px 8px !important; border-radius: 5px !important; font-size: 10.5px !important; font-style: normal !important; font-weight: 900 !important; flex-shrink: 0 !important; }
-        body.is-exporting-pdf.exporting-portrait .meta-grid { display: grid !important; grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important; width: 100% !important; min-height: 42px !important; padding: 6px 10px !important; margin-top: 0 !important; gap: 8px !important; align-items: center !important; border-radius: 5px !important; background: #050505 !important; border: 1px solid rgba(255, 255, 255, 0.16) !important; }
+        body.is-exporting-pdf.exporting-portrait .meta-grid { display: grid !important; grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important; width: 100% !important; min-height: 40px !important; padding: 6px 10px !important; margin-top: 0 !important; gap: 8px !important; align-items: center !important; border-radius: 5px !important; background: #050505 !important; border: 1px solid rgba(255, 255, 255, 0.16) !important; }
         body.is-exporting-pdf.exporting-portrait .meta-label { font-size: 11px !important; color: #ffffff !important; font-weight: 800 !important; margin-bottom: 2px !important; }
         body.is-exporting-pdf.exporting-portrait .meta-value,
         body.is-exporting-pdf.exporting-portrait .meta-item.meta-time .meta-value { color: rgba(226, 232, 240, 0.62) !important; }
@@ -1314,12 +1334,15 @@
             const target = document.getElementById(elementId);
             if (!target) return;
 
+            const isMatches = elementId === 'display-wrap';
             const originalText = btnEl ? btnEl.textContent : '';
             if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'جارٍ تجهيز ملف PDF...'; }
 
             const tempWrapper = document.createElement('div');
-            tempWrapper.className = 'view active is-exporting-pdf exporting-portrait';
-            if (elementId === 'display-wrap') tempWrapper.id = 'view-matches';
+            tempWrapper.className = isMatches
+                ? 'view active is-exporting-pdf exporting-portrait exporting-matches'
+                : 'view active is-exporting-pdf exporting-portrait';
+            if (isMatches) tempWrapper.id = 'view-matches';
             tempWrapper.style.position = 'fixed';
             tempWrapper.style.left = '-9999px';
             tempWrapper.style.top = '0';
@@ -1331,6 +1354,7 @@
             try {
                 await document.fonts.ready;
                 document.body.classList.add('is-exporting-pdf', 'exporting-portrait');
+                if (isMatches) document.body.classList.add('exporting-matches');
 
                 const clone = target.cloneNode(true);
                 clone.querySelectorAll('.no-print, .no-print-actions, .btn-pdf-download').forEach(n => n.remove());
@@ -1341,28 +1365,60 @@
                 await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
                 const canvas = await html2canvas(clone, {
-                    scale: getPdfScale(),
+                    scale: isMatches ? (isIOSDevice() ? 1.25 : 1.75) : getPdfScale(),
                     useCORS: true,
                     backgroundColor: '#050505',
                     width: 794,
-                    windowWidth: 794
+                    windowWidth: 794,
+                    logging: false
                 });
 
-                const imgData = canvas.toDataURL('image/jpeg', 0.94);
                 const { jsPDF } = window.jspdf;
                 const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-                const pdfW = 210;
-                const pdfH = (canvas.height * pdfW) / canvas.width;
+                const pageWidthMm = 210;
+                const pageHeightMm = 297;
+                const renderedHeightMm = (canvas.height * pageWidthMm) / canvas.width;
+
                 pdf.setFillColor(5, 5, 5);
-                pdf.rect(0, 0, 210, 297, 'F');
-                pdf.addImage(imgData, 'JPEG', 0, 0, pdfW, Math.min(pdfH, 297));
+                pdf.rect(0, 0, pageWidthMm, pageHeightMm, 'F');
+
+                if (!isMatches || renderedHeightMm <= pageHeightMm) {
+                    const imgData = canvas.toDataURL('image/jpeg', 0.96);
+                    pdf.addImage(imgData, 'JPEG', 0, 0, pageWidthMm, isMatches ? renderedHeightMm : Math.min(renderedHeightMm, pageHeightMm));
+                } else {
+                    const pageHeightPx = Math.floor((canvas.width * pageHeightMm) / pageWidthMm);
+                    let offsetY = 0;
+                    let pageIndex = 0;
+                    while (offsetY < canvas.height) {
+                        const sliceH = Math.min(pageHeightPx, canvas.height - offsetY);
+                        const sliceCanvas = document.createElement('canvas');
+                        sliceCanvas.width = canvas.width;
+                        sliceCanvas.height = sliceH;
+                        const ctx = sliceCanvas.getContext('2d');
+                        ctx.fillStyle = '#050505';
+                        ctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+                        ctx.drawImage(canvas, 0, offsetY, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
+
+                        if (pageIndex > 0) {
+                            pdf.addPage('a4', 'portrait');
+                            pdf.setFillColor(5, 5, 5);
+                            pdf.rect(0, 0, pageWidthMm, pageHeightMm, 'F');
+                        }
+                        const sliceHeightMm = (sliceH * pageWidthMm) / canvas.width;
+                        pdf.addImage(sliceCanvas.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, pageWidthMm, sliceHeightMm);
+
+                        offsetY += sliceH;
+                        pageIndex++;
+                    }
+                }
+
                 pdf.save(filename);
             } catch (err) {
                 console.error(err);
                 alert('حدث خطأ أثناء إنشاء ملف PDF.');
             } finally {
                 tempWrapper.remove();
-                document.body.classList.remove('is-exporting-pdf', 'exporting-portrait');
+                document.body.classList.remove('is-exporting-pdf', 'exporting-portrait', 'exporting-matches');
                 if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText; }
             }
         };
