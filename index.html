@@ -429,7 +429,7 @@
             #view-documentation.active .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 42mm !important; max-width: 42mm !important; }
             #view-documentation.active .loc-name-underlined { display: inline-block !important; font-size: 10pt !important; font-weight: 900 !important; color: #fef08a !important; background: rgba(212, 175, 55, 0.22) !important; border: 1px solid rgba(251, 191, 36, 0.55) !important; border-radius: 14px !important; padding: 1mm 4mm !important; line-height: 1.25 !important; word-break: break-word !important; width: fit-content !important; }
             #view-documentation.active .photos-grid-4 { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 3mm !important; flex: 1 !important; min-width: 0 !important; }
-            #view-documentation.active .photo-box { border: 1.5px solid #ffffff !important; padding: 0.7mm !important; border-radius: 6px !important; background: #ffffff !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 28mm !important; height: 22mm !important; flex: 0 0 auto !important; overflow: hidden !important; }
+            #view-documentation.active .photo-box { border: 1.5px solid #ffffff !important; padding: 0.7mm !important; border-radius: 6px !important; background: #ffffff !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 28mm !important; height: 22mm !important; min-width: 28mm !important; max-width: 28mm !important; flex: 0 0 28mm !important; overflow: hidden !important; }
             #view-documentation.active .preview-img { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; object-fit: cover !important; border-radius: 4px !important; border: none !important; display: block !important; }
             #view-documentation.active .notes-group { margin-top: 1.4mm !important; padding-top: 1.4mm !important; border-top: 1px dashed rgba(212, 175, 55, 0.35) !important; }
             #view-documentation.active .notes-group label { display: none !important; }
@@ -466,7 +466,7 @@
         body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 42mm !important; max-width: 42mm !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-name-underlined { display: inline-block !important; font-size: 10pt !important; font-weight: 900 !important; color: #fef08a !important; background: rgba(212, 175, 55, 0.22) !important; border: 1px solid rgba(251, 191, 36, 0.55) !important; border-radius: 14px !important; padding: 1mm 4mm !important; line-height: 1.25 !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation.active .photos-grid-4 { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 3mm !important; flex: 1 !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation.active .photo-box { border: 1.5px solid #ffffff !important; padding: 0.7mm !important; border-radius: 6px !important; background: #ffffff !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 28mm !important; height: 22mm !important; flex: 0 0 auto !important; overflow: hidden !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .photo-box { border: 1.5px solid #ffffff !important; padding: 0.7mm !important; border-radius: 6px !important; background: #ffffff !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 28mm !important; height: 22mm !important; min-width: 28mm !important; max-width: 28mm !important; flex: 0 0 28mm !important; overflow: hidden !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation.active .preview-img { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; object-fit: cover !important; border-radius: 4px !important; border: none !important; display: block !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation.active .notes-group { margin-top: 1.4mm !important; padding-top: 1.4mm !important; border-top: 1px dashed rgba(212, 175, 55, 0.35) !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation.active .notes-group label { display: none !important; }
@@ -1077,33 +1077,67 @@
         }
 
         function normalizeDocumentationPhotosForExport() {
-            document.querySelectorAll('#view-documentation .photo-box').forEach(box => {
-                const img = box.querySelector('.preview-img');
-                const hasImg = img && img.getAttribute('src') && img.getAttribute('src').trim() !== '';
-                box.classList.toggle('empty-photo', !hasImg);
-                box.style.setProperty('width', '28mm', 'important');
-                box.style.setProperty('height', '22mm', 'important');
-                box.style.setProperty('min-width', '28mm', 'important');
-                box.style.setProperty('max-width', '28mm', 'important');
-                box.style.setProperty('overflow', 'hidden', 'important');
-                if (img && hasImg) {
+            document.querySelectorAll('#view-documentation .location-card').forEach(card => {
+                const boxes = Array.from(card.querySelectorAll('.photo-box'));
+                const filledBoxes = boxes.filter(box => {
+                    const img = box.querySelector('.preview-img');
+                    return img && img.getAttribute('src') && img.getAttribute('src').trim() !== '';
+                });
+                const grid = card.querySelector('.photos-grid-4');
+                if (grid) {
+                    grid.style.setProperty('display', 'flex', 'important');
+                    grid.style.setProperty('flex-wrap', 'nowrap', 'important');
+                    grid.style.setProperty('align-items', 'center', 'important');
+                    grid.style.setProperty('justify-content', 'center', 'important');
+                    grid.style.setProperty('gap', '3mm', 'important');
+                }
+                boxes.forEach(box => {
+                    const img = box.querySelector('.preview-img');
+                    const hasImg = img && img.getAttribute('src') && img.getAttribute('src').trim() !== '';
+                    box.classList.toggle('empty-photo', !hasImg);
+                    if (!hasImg) {
+                        box.style.setProperty('display', 'none', 'important');
+                        return;
+                    }
+                    box.style.setProperty('display', 'flex', 'important');
+                    box.style.setProperty('width', '28mm', 'important');
+                    box.style.setProperty('height', '22mm', 'important');
+                    box.style.setProperty('min-width', '28mm', 'important');
+                    box.style.setProperty('max-width', '28mm', 'important');
+                    box.style.setProperty('flex', '0 0 28mm', 'important');
+                    box.style.setProperty('overflow', 'hidden', 'important');
                     img.style.setProperty('display', 'block', 'important');
                     img.style.setProperty('width', '100%', 'important');
                     img.style.setProperty('height', '100%', 'important');
                     img.style.setProperty('object-fit', 'cover', 'important');
                     img.style.setProperty('object-position', 'center', 'important');
+                });
+                const labelCol = card.querySelector('.loc-print-label-col');
+                if (labelCol) {
+                    if (filledBoxes.length === 1) {
+                        labelCol.style.setProperty('flex', '0 0 38mm', 'important');
+                        labelCol.style.setProperty('max-width', '38mm', 'important');
+                    } else {
+                        labelCol.style.setProperty('flex', '0 0 42mm', 'important');
+                        labelCol.style.setProperty('max-width', '42mm', 'important');
+                    }
                 }
             });
         }
 
         function clearDocumentationExportInlineStyles() {
-            document.querySelectorAll('#view-documentation .photo-box, #view-documentation .preview-img').forEach(el => {
+            document.querySelectorAll('#view-documentation .photos-grid-4, #view-documentation .loc-print-label-col, #view-documentation .photo-box, #view-documentation .preview-img').forEach(el => {
+                el.style.removeProperty('display');
+                el.style.removeProperty('flex-wrap');
+                el.style.removeProperty('align-items');
+                el.style.removeProperty('justify-content');
+                el.style.removeProperty('gap');
+                el.style.removeProperty('flex');
                 el.style.removeProperty('width');
                 el.style.removeProperty('height');
                 el.style.removeProperty('min-width');
                 el.style.removeProperty('max-width');
                 el.style.removeProperty('overflow');
-                el.style.removeProperty('display');
                 el.style.removeProperty('object-fit');
                 el.style.removeProperty('object-position');
             });
