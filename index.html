@@ -816,11 +816,11 @@
             #view-documentation.active .notes-group.empty-note, #view-documentation.active .general-note-card.empty-note, #view-documentation.active .photo-box.empty-photo, #view-documentation.active #generalNotesContainer.all-empty { display: none !important; }
             #view-documentation.active .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 2mm !important; margin-bottom: 0 !important; width: 100% !important; }
             #view-documentation.active .location-card { background: linear-gradient(180deg, #1b2436 0%, #0d1421 100%) !important; border: 1px solid rgba(212, 175, 55, 0.55) !important; border-right: 4px solid #fbbf24 !important; border-radius: 8px !important; padding: 2mm 3.5mm !important; margin: 0 !important; break-inside: avoid !important; }
-            #view-documentation.active .loc-print-inline-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 4mm !important; width: 100% !important; }
-            #view-documentation.active .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 42mm !important; max-width: 42mm !important; }
+            #view-documentation.active .loc-print-inline-row { display: grid !important; grid-template-columns: 42mm minmax(0, 1fr) !important; align-items: center !important; gap: 4mm !important; width: 100% !important; }
+            #view-documentation.active .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; width: 42mm !important; max-width: 42mm !important; }
             #view-documentation.active .loc-name-underlined { display: inline-block !important; font-size: 10pt !important; font-weight: 900 !important; color: #fef08a !important; background: rgba(212, 175, 55, 0.22) !important; border: 1px solid rgba(251, 191, 36, 0.55) !important; border-radius: 14px !important; padding: 1mm 4mm !important; line-height: 1.25 !important; word-break: break-word !important; width: fit-content !important; }
-            #view-documentation.active .photos-grid-4 { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: flex-start !important; gap: 3mm !important; flex: 1 !important; min-width: 0 !important; }
-            #view-documentation.active .photo-box { border: 1.5px solid #ffffff !important; padding: 0.7mm !important; border-radius: 6px !important; background: #ffffff !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 28mm !important; height: 22mm !important; flex: 0 0 auto !important; overflow: hidden !important; }
+            #view-documentation.active .photos-grid-4 { display: grid !important; grid-template-columns: repeat(4, 28mm) !important; grid-auto-rows: 22mm !important; align-items: stretch !important; justify-content: start !important; gap: 3mm !important; width: 100% !important; min-width: 0 !important; }
+            #view-documentation.active .photo-box { border: 1.5px solid #ffffff !important; padding: 0.7mm !important; border-radius: 6px !important; background: #ffffff !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 28mm !important; height: 22mm !important; min-width: 28mm !important; max-width: 28mm !important; flex-shrink: 0 !important; overflow: hidden !important; }
             #view-documentation.active .preview-img { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; object-fit: cover !important; object-position: center !important; border-radius: 4px !important; border: none !important; display: block !important; }
             #view-documentation.active .notes-group { margin-top: 1.4mm !important; padding-top: 1.4mm !important; border-top: 1px dashed rgba(212, 175, 55, 0.35) !important; }
             #view-documentation.active .notes-group label { display: none !important; }
@@ -853,11 +853,11 @@
         body.is-exporting-pdf.exporting-portrait #view-documentation.active .notes-group.empty-note, body.is-exporting-pdf.exporting-portrait #view-documentation.active .general-note-card.empty-note, body.is-exporting-pdf.exporting-portrait #view-documentation.active .photo-box.empty-photo, body.is-exporting-pdf.exporting-portrait #view-documentation.active #generalNotesContainer.all-empty { display: none !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation.active .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 2mm !important; margin-bottom: 0 !important; width: 100% !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation.active .location-card { background: linear-gradient(180deg, #1b2436 0%, #0d1421 100%) !important; border: 1px solid rgba(212, 175, 55, 0.55) !important; border-right: 4px solid #fbbf24 !important; border-radius: 8px !important; padding: 2mm 3.5mm !important; margin: 0 !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-print-inline-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 4mm !important; width: 100% !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 42mm !important; max-width: 42mm !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-print-inline-row { display: grid !important; grid-template-columns: 42mm minmax(0, 1fr) !important; align-items: center !important; gap: 4mm !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; width: 42mm !important; max-width: 42mm !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation.active .loc-name-underlined { display: inline-block !important; font-size: 10pt !important; font-weight: 900 !important; color: #fef08a !important; background: rgba(212, 175, 55, 0.22) !important; border: 1px solid rgba(251, 191, 36, 0.55) !important; border-radius: 14px !important; padding: 1mm 4mm !important; line-height: 1.25 !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation.active .photos-grid-4 { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: flex-start !important; gap: 3mm !important; flex: 1 1 auto !important; min-width: 0 !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation.active .photo-box { border: 1.5px solid #ffffff !important; padding: 0.7mm !important; border-radius: 6px !important; background: #ffffff !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 28mm !important; height: 22mm !important; flex: 0 0 28mm !important; overflow: hidden !important; box-sizing: border-box !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .photos-grid-4 { display: grid !important; grid-template-columns: repeat(4, 28mm) !important; grid-auto-rows: 22mm !important; align-items: stretch !important; justify-content: start !important; gap: 3mm !important; width: 100% !important; min-width: 0 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation.active .photo-box { border: 1.5px solid #ffffff !important; padding: 0.7mm !important; border-radius: 6px !important; background: #ffffff !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 28mm !important; height: 22mm !important; min-width: 28mm !important; max-width: 28mm !important; flex-shrink: 0 !important; overflow: hidden !important; box-sizing: border-box !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation.active .preview-img { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; object-fit: cover !important; object-position: center !important; border-radius: 4px !important; border: none !important; display: block !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation.active .notes-group { margin-top: 1.4mm !important; padding-top: 1.4mm !important; border-top: 1px dashed rgba(212, 175, 55, 0.35) !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation.active .notes-group label { display: none !important; }
@@ -1416,6 +1416,7 @@
 
         const OFFICIAL_MATCH_LOGO1_KEY = 'aljawf_official_match_logo1_v1';
         const DRAFT_STATE_KEY = 'aljawf_field_draft_v2';
+        let isExportingPdfLock = false;
 
         function escapeHtml(text) {
             return String(text)
@@ -1502,10 +1503,38 @@
         window.logoutToGate = function(event) {
             const input = document.getElementById('passcodeInput');
             const err = document.getElementById('passcodeError');
-            if (input) input.value = '';
+            if (input) {
+                input.value = '';
+                input.type = 'password';
+            }
+            const toggleBtn = document.getElementById('togglePassBtn');
+            if (toggleBtn) toggleBtn.textContent = 'إظهار';
             if (err) err.textContent = '';
             window.switchView('view-welcome', event, true);
         };
+
+        function lockGateAfterExport() {
+            const input = document.getElementById('passcodeInput');
+            const err = document.getElementById('passcodeError');
+            const toggleBtn = document.getElementById('togglePassBtn');
+            if (input) {
+                input.value = '';
+                input.type = 'password';
+            }
+            if (toggleBtn) toggleBtn.textContent = 'إظهار';
+            if (err) err.textContent = '';
+
+            document.querySelectorAll('.view').forEach(v => {
+                v.classList.remove('active', 'leaving', 'nav-back-anim');
+            });
+            const welcome = document.getElementById('view-welcome');
+            if (welcome) welcome.classList.add('active');
+            setForcedPrintOrientation('portrait');
+            try {
+                window.history.replaceState(null, '', '#gate');
+            } catch (e) {}
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
 
         /* ================= دوال توليد وتنزيل PDF المباشر ================= */
         function ensurePdfLibrariesLoaded() {
@@ -1524,6 +1553,7 @@
             const originalText = btnEl ? btnEl.textContent : '';
             if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'جارٍ تجهيز ملف PDF...'; }
 
+            isExportingPdfLock = true;
             document.body.classList.add('is-exporting-pdf', 'exporting-portrait');
             try {
                 await document.fonts.ready;
@@ -1543,6 +1573,8 @@
             } finally {
                 document.body.classList.remove('is-exporting-pdf', 'exporting-portrait');
                 if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText; }
+                lockGateAfterExport();
+                isExportingPdfLock = false;
             }
         };
 
@@ -1555,6 +1587,7 @@
             const originalText = btnEl ? btnEl.textContent : '';
             if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'جارٍ تجهيز ملف PDF...'; }
 
+            isExportingPdfLock = true;
             document.body.classList.add('is-exporting-pdf', 'exporting-portrait');
             try {
                 await document.fonts.ready;
@@ -1572,7 +1605,14 @@
                 for (let i = 0; i < pages.length; i++) {
                     const pageEl = pages[i];
                     if (!pageEl) continue;
-                    const canvas = await html2canvas(pageEl, { scale: 2, useCORS: true, backgroundColor: '#050505' });
+                    const canvas = await html2canvas(pageEl, {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: '#050505',
+                        width: pageEl.scrollWidth,
+                        height: pageEl.scrollHeight,
+                        windowWidth: pageEl.scrollWidth
+                    });
                     const imgData = canvas.toDataURL('image/jpeg', 0.94);
                     if (i > 0) pdf.addPage('a4', 'portrait');
                     pdf.setFillColor(5, 5, 5);
@@ -1588,6 +1628,8 @@
                 document.body.classList.remove('is-exporting-pdf', 'exporting-portrait');
                 cleanupPrintClasses();
                 if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText; }
+                lockGateAfterExport();
+                isExportingPdfLock = false;
             }
         };
 
@@ -1598,6 +1640,7 @@
             const originalText = btnEl ? btnEl.textContent : '';
             if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'جارٍ تجهيز PDF أفقي...'; }
 
+            isExportingPdfLock = true;
             const tempWrapper = document.createElement('div');
             tempWrapper.style.position = 'fixed';
             tempWrapper.style.left = '-9999px';
@@ -1648,6 +1691,8 @@
             } finally {
                 if (tempWrapper && tempWrapper.parentNode) tempWrapper.parentNode.removeChild(tempWrapper);
                 if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText; }
+                lockGateAfterExport();
+                isExportingPdfLock = false;
             }
         };
 
@@ -2538,7 +2583,10 @@
             if (officialMatchView && officialMatchView.classList.contains('active')) { setForcedPrintOrientation('landscape'); document.documentElement.classList.add('printing-official-match'); document.body.classList.add('printing-official-match'); buildOfficialMatchPrintDeck(); }
         });
 
-        window.addEventListener('afterprint', cleanupPrintClasses);
+        window.addEventListener('afterprint', function() {
+            cleanupPrintClasses();
+            if (!isExportingPdfLock) lockGateAfterExport();
+        });
 
         (function initApp() {
             setForcedPrintOrientation('portrait');
