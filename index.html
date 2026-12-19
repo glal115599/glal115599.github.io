@@ -273,13 +273,13 @@
         .match-entry:not(:first-child) .match-entry-header { margin-top: 20px; }
         .match-entry-title { color: var(--gold-light); margin: 0; font-size: 1.15rem; font-weight: 800; }
         .btn-delete-match { background: rgba(153, 27, 27, 0.35); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.65); padding: 4px 12px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 800; flex-shrink: 0; }
-        .match-card { background: #15243c; border: 1px solid var(--border-royal); border-right: 5px solid var(--gold-bright); border-radius: 13px; padding: 12px 14px; margin-bottom: 10px; width: 100%; overflow: hidden; }
-        .teams-display { display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 1.14rem; font-weight: 900; margin: 2px 0 9px 0; color: #ffffff; width: 100%; background: linear-gradient(90deg, rgba(200, 162, 74, 0.12), rgba(10, 21, 38, 0.88), rgba(200, 162, 74, 0.12)); border: 1px solid rgba(229, 193, 99, 0.34); border-radius: 10px; padding: 7px 12px; }
+        .match-card { background: #15243c; border: 1px solid var(--gold-accent); border-right: 5px solid var(--gold-bright); border-radius: 13px; padding: 12px 14px; margin-bottom: 10px; width: 100%; overflow: hidden; }
+        .teams-display { display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 1.14rem; font-weight: 900; margin: 2px 0 9px 0; color: #ffffff; width: 100%; background: linear-gradient(90deg, rgba(200, 162, 74, 0.14), rgba(10, 21, 38, 0.92), rgba(200, 162, 74, 0.14)); border: 1px solid rgba(229, 193, 99, 0.45); border-radius: 10px; padding: 8px 12px; }
         .team-name { flex: 1; min-width: 0; white-space: normal; word-break: break-word; overflow-wrap: anywhere; color: #ffffff; font-weight: 900; line-height: 1.3; }
         .team-name:first-child { text-align: left; }
         .team-name:last-child { text-align: right; }
         .team-vs { color: #060a12; background: linear-gradient(135deg, #f5e6ba, #e5c163); padding: 2px 10px; border-radius: 999px; margin: 0 2px; font-size: 0.92rem; font-style: italic; font-weight: 900; flex-shrink: 0; letter-spacing: 0.5px; }
-        .meta-grid { display: grid; grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr; gap: 5px; margin-top: 8px; background: #0a101d; padding: 7px; border-radius: 9px; width: 100%; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); }
+        .meta-grid { display: grid; grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr; gap: 5px; margin-top: 8px; background: #0a101d; padding: 7px; border-radius: 9px; width: 100%; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); }
         .meta-item { text-align: center; min-width: 0; padding: 0 2px; }
         .meta-label { display: block; color: #ffffff; font-size: 0.76rem; font-weight: 800; margin-bottom: 2px; }
         .meta-value { display: block; color: rgba(226, 232, 240, 0.56) !important; font-weight: 700; font-size: 0.84rem; word-break: break-word; line-height: 1.25; }
@@ -293,10 +293,10 @@
         .strength-card-title { font-size: 0.94rem; font-weight: 800; margin-bottom: 4px; }
         .strength-card-value { font-size: 1.5rem; font-weight: 900; line-height: 1.2; }
 
-        /* جداول التكميل والنشاط */
-        .print-table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.95rem; table-layout: fixed; border: 1px solid rgba(255, 255, 255, 0.22); }
-        .print-table th, .print-table td { border: 1px solid rgba(255, 255, 255, 0.20); padding: 0.55rem 0.7rem; text-align: center; word-break: break-word; overflow-wrap: break-word; }
-        .print-table thead tr:first-child th, .print-table th { background-color: rgba(148, 163, 184, 0.20); color: #f8fafc; font-weight: 900; border-bottom: 1px solid rgba(255, 255, 255, 0.28); }
+        /* جداول التكميل والنشاط — خطوط ذهبية في الإطار وبيضاء خفيفة رفيعة داخل الجدول */
+        .print-table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.95rem; table-layout: fixed; border: 1.5px solid var(--gold-accent); }
+        .print-table th, .print-table td { border: 0.75px solid rgba(255, 255, 255, 0.22); padding: 0.55rem 0.7rem; text-align: center; word-break: break-word; overflow-wrap: break-word; }
+        .print-table thead tr:first-child th, .print-table th { background-color: #2c3542; color: #f8fafc; font-weight: 900; border-bottom: 1.2px solid var(--gold-bright); }
         .print-table td { background-color: #050505; color: #ffffff; }
         .print-footer { margin-top: 1.5rem; display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: bold; }
         .signature-line { width: auto; min-width: 200px; margin-top: 1.5rem; text-align: center; padding-top: 0.4rem; font-size: 1.2rem; font-weight: 900; color: var(--gold-light); }
@@ -446,15 +446,17 @@
             background: #050505 !important;
             background-color: #050505 !important;
             color: #ffffff !important;
-            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            border: 0.75px solid rgba(255, 255, 255, 0.22) !important;
             box-shadow: none !important;
         }
+        body.is-exporting-pdf .print-table { border: 1.5px solid #d4af37 !important; }
         body.is-exporting-pdf .print-table thead tr:first-child th,
         body.is-exporting-pdf .print-table th {
             background: #2c3542 !important;
             background-color: #2c3542 !important;
             color: #fef08a !important;
-            border: 1px solid rgba(255, 255, 255, 0.28) !important;
+            border: 0.75px solid rgba(255, 255, 255, 0.28) !important;
+            border-bottom: 1.5px solid #fbbf24 !important;
         }
 
         /* PDF التقرير المصور (التوثيق) */
@@ -588,9 +590,10 @@
             #view-completion.active .print-table col.col-label { width: 25% !important; }
             #view-completion.active .print-table col.col-count { width: 13% !important; }
             #view-completion.active .print-table col.col-names { width: 62% !important; }
-            #view-completion.active .print-table td, #view-completion.active .print-table th { padding: 3mm 3.5mm !important; font-size: 10.5pt !important; line-height: 1.3 !important; font-weight: 800 !important; border: 1px solid rgba(255, 255, 255, 0.22) !important; }
-            #view-dailypower.active .print-table td, #view-dailypower.active .print-table th { padding: 4mm 5mm !important; font-size: 12.5pt !important; line-height: 1.35 !important; font-weight: 800 !important; border: 1px solid rgba(255, 255, 255, 0.22) !important; }
-            #view-completion.active .print-table thead tr:first-child th, #view-dailypower.active .print-table thead tr:first-child th, #view-completion.active .print-table th, #view-dailypower.active .print-table th { background: #2c3542 !important; color: #fef08a !important; border-color: rgba(255, 255, 255, 0.28) !important; }
+            #view-completion.active .print-table td, #view-completion.active .print-table th { padding: 3mm 3.5mm !important; font-size: 10.5pt !important; line-height: 1.3 !important; font-weight: 800 !important; border: 0.75px solid rgba(255, 255, 255, 0.22) !important; }
+            #view-dailypower.active .print-table td, #view-dailypower.active .print-table th { padding: 4mm 5mm !important; font-size: 12.5pt !important; line-height: 1.35 !important; font-weight: 800 !important; border: 0.75px solid rgba(255, 255, 255, 0.22) !important; }
+            #view-completion.active .print-table, #view-dailypower.active .print-table { border: 1.5px solid #d4af37 !important; }
+            #view-completion.active .print-table thead tr:first-child th, #view-dailypower.active .print-table thead tr:first-child th, #view-completion.active .print-table th, #view-dailypower.active .print-table th { background: #2c3542 !important; color: #fef08a !important; border-color: rgba(255, 255, 255, 0.28) !important; border-bottom: 1.5px solid #fbbf24 !important; }
             #view-completion.active .print-table td, #view-dailypower.active .print-table td { background: #050505 !important; color: #ffffff !important; }
             #view-completion.active .print-table tr, #view-dailypower.active .print-table tr { break-inside: avoid !important; }
             #view-documentation.active .doc-slots-hint, #view-documentation.active .doc-page-divider-banner, #view-documentation.active .loc-header, #view-documentation.active .loc-name-bar, #view-documentation.active .loc-page-badge, #view-documentation.active .photo-box-header, #view-documentation.active .general-note-header, #view-documentation.active .action-buttons-grid { display: none !important; }
