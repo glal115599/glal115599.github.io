@@ -141,6 +141,20 @@
         .landscape-print-notice { background: linear-gradient(90deg, rgba(200, 162, 74, 0.16), rgba(11, 45, 43, 0.65)); border: 1px solid rgba(229, 193, 99, 0.45); border-right: 5px solid var(--gold-bright); color: var(--text-pure); border-radius: 14px; padding: 13px 16px; margin-bottom: 16px; font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 10px; width: 100%; }
         .landscape-print-notice strong { color: var(--gold-light); font-weight: 900; }
 
+        .doc-fixed-notice {
+            background: linear-gradient(90deg, rgba(200, 162, 74, 0.16), rgba(11, 45, 43, 0.62));
+            border: 1px solid rgba(229, 193, 99, 0.48);
+            border-right: 5px solid var(--gold-bright);
+            color: var(--gold-light);
+            border-radius: 13px;
+            padding: 11px 15px;
+            margin-bottom: 14px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            line-height: 1.55;
+            width: 100%;
+        }
+
         .hub-topbar-exit { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 1rem; }
         .btn-exit-only { background: rgba(15, 25, 40, 0.92); border: 1.5px solid rgba(229, 193, 99, 0.55); color: var(--gold-light); border-radius: 13px; padding: 0.55rem 1.45rem; font-size: 1rem; font-weight: 800; cursor: pointer; transition: all 0.3s var(--ease-pro); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
         .btn-exit-only:hover { background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark)); color: #060a12; transform: translateY(-1px); }
@@ -392,10 +406,9 @@
 
         @media print { @page { size: A4 portrait; margin: 0 !important; } }
         @media print, all { .is-exporting-pdf, .is-exporting-pdf body { background: #050505 !important; background-color: #050505 !important; color: #f8fafc !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; } }
-        body.is-exporting-pdf .no-print, body.is-exporting-pdf .no-print-actions, body.is-exporting-pdf .landscape-print-notice, body.is-exporting-pdf .screen-only-field, body.is-exporting-pdf .hijri-popover, body.is-exporting-pdf .upload-label, body.is-exporting-pdf .btn-pdf-download, body.is-exporting-pdf .btn-doc-print, body.is-exporting-pdf #form-wrap, body.is-exporting-pdf #power-form-wrap, body.is-exporting-pdf #comp-form-wrap, body.is-exporting-pdf #officialMatchFormWrap { display: none !important; }
+        body.is-exporting-pdf .no-print, body.is-exporting-pdf .no-print-actions, body.is-exporting-pdf .landscape-print-notice, body.is-exporting-pdf .doc-fixed-notice, body.is-exporting-pdf .screen-only-field, body.is-exporting-pdf .hijri-popover, body.is-exporting-pdf .upload-label, body.is-exporting-pdf .btn-pdf-download, body.is-exporting-pdf .btn-doc-print, body.is-exporting-pdf #form-wrap, body.is-exporting-pdf #power-form-wrap, body.is-exporting-pdf #comp-form-wrap, body.is-exporting-pdf #officialMatchFormWrap { display: none !important; }
         body.is-exporting-pdf .container { padding: 0 !important; margin: 0 !important; max-width: none !important; width: auto !important; }
 
-        /* PDF Portrait (+15% تكبير منضبط للجداول والخطوط والحواف) */
         body.is-exporting-pdf.exporting-portrait #display-wrap,
         body.is-exporting-pdf.exporting-portrait #power-display-wrap,
         body.is-exporting-pdf.exporting-portrait #comp-display-wrap {
@@ -521,7 +534,6 @@
         body.is-exporting-pdf .print-table thead tr:first-child th,
         body.is-exporting-pdf .print-table th { background: #2c3542 !important; color: #fef08a !important; border: 0.85px solid rgba(255, 255, 255, 0.22) !important; border-bottom: 1.3px solid rgba(255, 255, 255, 0.34) !important; }
 
-        /* PDF التقرير المصور (+15% تكبير منضبط للصور والعناوين والحواف) */
         body.is-exporting-pdf.exporting-portrait #view-documentation .doc-slots-hint,
         body.is-exporting-pdf.exporting-portrait #view-documentation .doc-page-divider-banner,
         body.is-exporting-pdf.exporting-portrait #view-documentation .loc-header,
@@ -562,11 +574,10 @@
         body.is-exporting-pdf.exporting-portrait #view-documentation .footer-main { text-align: center !important; font-size: 52px !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.3 !important; width: 100% !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .footer-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; font-size: 20px !important; font-weight: 800 !important; color: #fbbf24 !important; border-top: 2.5px solid #d4af37 !important; padding-top: 12px !important; }
 
-        /* الطباعة الرسمية A4 Portrait (+15% تكبير منضبط للجداول والخطوط والحواف) */
         @media print {
             html, body { background: #050505 !important; color: #f8fafc !important; padding: 0 !important; margin: 0 !important; width: 210mm !important; min-height: 297mm !important; height: auto !important; overflow: visible !important; zoom: 1 !important; transform: none !important; }
             .container, .view.active, .doc-page-one, .doc-page-two, .doc-closing-page, #display-wrap, #power-display-wrap, #comp-display-wrap { background: #050505 !important; box-shadow: none !important; animation: none !important; filter: none !important; }
-            .no-print, .no-print-actions, .landscape-print-notice, .screen-only-field, .hijri-popover, .upload-label, input, select, textarea, button, #form-wrap, #power-form-wrap, #comp-form-wrap, #officialMatchFormWrap, .pdf-progress-overlay { display: none !important; }
+            .no-print, .no-print-actions, .landscape-print-notice, .doc-fixed-notice, .screen-only-field, .hijri-popover, .upload-label, input, select, textarea, button, #form-wrap, #power-form-wrap, #comp-form-wrap, #officialMatchFormWrap, .pdf-progress-overlay { display: none !important; }
             .container { padding: 0 !important; margin: 0 auto !important; width: 100% !important; max-width: 100% !important; display: block !important; }
             .view { display: none !important; }
             .view.active { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 auto !important; }
@@ -642,7 +653,6 @@
             #view-documentation.active .footer-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; font-size: 15.5pt !important; font-weight: 800 !important; color: #fbbf24 !important; border-top: 2.5px solid #d4af37 !important; padding-top: 3mm !important; }
         }
 
-        /* توثيق المباراة الأفقي: دون تكبير إضافي */
         html.printing-official-match, body.printing-official-match, body.is-exporting-pdf.exporting-landscape { width: 297mm !important; min-width: 297mm !important; max-width: 297mm !important; min-height: 210mm !important; background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important; }
         body.printing-official-match .container, body.printing-official-match #view-official-match.active, body.printing-official-match #officialMatchPrintDeck, body.is-exporting-pdf.exporting-landscape #officialMatchPrintDeck { display: block !important; width: 297mm !important; max-width: 297mm !important; margin: 0 !important; padding: 0 !important; background: transparent !important; }
         .om-slide { width: 297mm !important; height: 210mm !important; margin: 0 !important; background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important; position: relative !important; overflow: hidden !important; page-break-after: always !important; break-after: page !important; page-break-inside: avoid !important; break-inside: avoid !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; padding: 11mm 15mm !important; }
@@ -846,6 +856,10 @@
                 </div>
             </div>
 
+            <div class="doc-fixed-notice no-print">
+                يُرجى العلم بأنه عند اختيار صيغة PDF يمكن إضافة ٦ مواقع، بينما تتيح خيارات الطباعة إضافة ١٢ موقعاً.
+            </div>
+
             <div class="doc-page-one" id="docPageOne">
                 <header class="doc-header">
                     <div class="dept-white">شرطة منطقة الجوف</div>
@@ -887,10 +901,6 @@
                         </div>
                     </div>
                 </section>
-
-                <div class="doc-slots-hint no-print">
-                    يمكنك إضافة حتى ١٢ موقعاً (١٠ مواقع في الصفحة الأولى + ٢ موقع في الصفحة الثانية) — حتى ٤ صور وتغطية لكل موقع
-                </div>
 
                 <div id="locationsContainerPage1" class="doc-locations-list"></div>
             </div>
