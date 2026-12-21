@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>قوة المهمات والواجبات الخاصة — شرطة منطقة الجوف</title>
+    <title>قوة المهمات والواجبات الخاصة</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style id="dynamic-print-orientation"></style>
@@ -77,6 +77,60 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        .pdf-progress-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(3, 6, 12, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            transition: opacity 0.28s var(--ease-pro);
+            pointer-events: none;
+        }
+        .pdf-progress-overlay.active {
+            display: flex;
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .pdf-progress-card {
+            width: min(90vw, 310px);
+            padding: 26px 22px 22px;
+            border-radius: 26px;
+            background: linear-gradient(165deg, #122540 0%, #08111f 68%, #050911 100%);
+            border: 1.8px solid rgba(229, 193, 99, 0.72);
+            box-shadow: 0 26px 65px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(245, 230, 186, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+            transform: scale(0.94);
+            transition: transform 0.32s var(--ease-pro);
+        }
+        .pdf-progress-overlay.active .pdf-progress-card { transform: scale(1); }
+        .pdf-ring-wrap { position: relative; width: 116px; height: 116px; display: flex; align-items: center; justify-content: center; }
+        .pdf-ring-svg { width: 116px; height: 116px; transform: rotate(-90deg); filter: drop-shadow(0 0 12px rgba(229, 193, 99, 0.25)); }
+        .pdf-ring-track { fill: none; stroke: rgba(245, 230, 186, 0.14); stroke-width: 8; }
+        .pdf-ring-fill { fill: none; stroke: url(#pdfGoldGrad); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 301.59; stroke-dashoffset: 301.59; transition: stroke-dashoffset 0.25s var(--ease-pro), stroke 0.35s ease; }
+        .pdf-progress-overlay.done .pdf-ring-fill { stroke: #34d399; }
+        .pdf-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .pdf-counter-num { font-size: 1.72rem; font-weight: 900; color: var(--gold-light); line-height: 1.1; font-variant-numeric: tabular-nums; }
+        .pdf-check-mark { display: none; font-size: 2.3rem; font-weight: 900; color: #34d399; line-height: 1; animation: pdfPop 0.38s var(--ease-pro) both; }
+        .pdf-progress-overlay.done .pdf-counter-num { display: none; }
+        .pdf-progress-overlay.done .pdf-check-mark { display: block; }
+        @keyframes pdfPop {
+            0% { transform: scale(0.45); opacity: 0; }
+            70% { transform: scale(1.14); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pdf-status-title { font-size: 1.16rem; font-weight: 900; color: #ffffff; }
+        .pdf-progress-overlay.done .pdf-status-title { color: #6ee7b7; }
+        .pdf-status-sub { font-size: 0.9rem; font-weight: 700; color: var(--text-dim); }
 
         .container { flex: 1; padding: 1.35rem 1.2rem 2.4rem; max-width: 960px; margin: 0 auto; width: 100%; }
         .card { background: linear-gradient(160deg, var(--royal-elevated) 0%, var(--royal-surface) 100%); border: 1px solid var(--border-royal); border-radius: 18px; padding: 1.65rem; margin-bottom: 1.25rem; position: relative; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48); }
@@ -166,7 +220,7 @@
         .view.leaving.nav-back-anim { animation: proPageExitBack var(--nav-exit-dur) var(--ease-pro) both; }
 
         @media (prefers-reduced-motion: reduce) {
-            .view, .view.active, .view.leaving, .nav-transition-curtain { animation: none !important; transition: none !important; }
+            .view, .view.active, .view.leaving, .nav-transition-curtain, .pdf-progress-overlay, .pdf-progress-card { animation: none !important; transition: none !important; }
         }
 
         .welcome-screen { display: none; flex-direction: column; align-items: center; justify-content: center; min-height: 88vh; text-align: center; padding: 1.25rem 0.75rem; }
@@ -341,6 +395,7 @@
         body.is-exporting-pdf .no-print, body.is-exporting-pdf .no-print-actions, body.is-exporting-pdf .landscape-print-notice, body.is-exporting-pdf .screen-only-field, body.is-exporting-pdf .hijri-popover, body.is-exporting-pdf .upload-label, body.is-exporting-pdf .btn-pdf-download, body.is-exporting-pdf .btn-doc-print, body.is-exporting-pdf #form-wrap, body.is-exporting-pdf #power-form-wrap, body.is-exporting-pdf #comp-form-wrap, body.is-exporting-pdf #officialMatchFormWrap { display: none !important; }
         body.is-exporting-pdf .container { padding: 0 !important; margin: 0 !important; max-width: none !important; width: auto !important; }
 
+        /* PDF Portrait (+15% تكبير منضبط للجداول والخطوط والحواف) */
         body.is-exporting-pdf.exporting-portrait #display-wrap,
         body.is-exporting-pdf.exporting-portrait #power-display-wrap,
         body.is-exporting-pdf.exporting-portrait #comp-display-wrap {
@@ -352,150 +407,121 @@
             max-width: 794px !important;
             border: none !important;
             border-radius: 0 !important;
-            padding: 16px 32px 32px 32px !important;
+            padding: 14px 20px 24px 20px !important;
             margin: 0 auto !important;
             background: #050505 !important;
             box-shadow: none !important;
         }
-
-        /* تثبيت وتكبير معتدل لقسم المباريات في PDF ليطابق الطباعة دون مطّ */
         body.is-exporting-pdf.exporting-portrait.exporting-matches #display-wrap {
             min-height: 0 !important;
             height: auto !important;
-            padding: 15px 24px 24px 24px !important;
-            gap: 8px !important;
+            padding: 14px 18px 22px 18px !important;
+            gap: 9px !important;
         }
-        body.is-exporting-pdf.exporting-portrait.exporting-matches #cards-area {
-            gap: 11px !important;
-        }
-        body.is-exporting-pdf.exporting-portrait.exporting-matches .match-card {
-            padding: 11px 16px !important;
-        }
-        body.is-exporting-pdf.exporting-portrait.exporting-matches .teams-display {
-            margin: 0 0 8px 0 !important;
-            padding: 8px 15px !important;
-        }
-        body.is-exporting-pdf.exporting-portrait.exporting-matches .meta-grid {
-            min-height: 46px !important;
-            padding: 7px 11px !important;
-        }
-
         body.is-exporting-pdf.exporting-portrait .doc-header,
         body.is-exporting-pdf.exporting-portrait .header-section {
             background: #050505 !important;
             border: none !important;
             border-radius: 0 !important;
-            padding: 12px 24px 6px 24px !important;
-            margin-bottom: 6px !important;
+            padding: 10px 14px 6px 14px !important;
+            margin-bottom: 7px !important;
             text-align: center !important;
             width: 100% !important;
             box-shadow: none !important;
         }
         body.is-exporting-pdf.exporting-portrait .doc-header .dept-white,
         body.is-exporting-pdf.exporting-portrait .header-section .dept-white {
-            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
-            font-size: 31px !important;
+            font-size: 40px !important;
             color: #ffffff !important;
             font-weight: 900 !important;
-            margin-bottom: 6px !important;
-            line-height: 1.2 !important;
+            margin-bottom: 5px !important;
+            line-height: 1.18 !important;
         }
         body.is-exporting-pdf.exporting-portrait .doc-header .force-gold,
         body.is-exporting-pdf.exporting-portrait .header-section .force-gold {
-            font-size: 19px !important;
+            font-size: 25px !important;
             color: #ffd700 !important;
             font-weight: 900 !important;
-            margin-bottom: 6px !important;
-            line-height: 1.2 !important;
+            margin-bottom: 5px !important;
+            line-height: 1.18 !important;
         }
         body.is-exporting-pdf.exporting-portrait .report-title-main,
         body.is-exporting-pdf.exporting-portrait .section-frame-badge {
             border: none !important;
             background: transparent !important;
-            padding: 2px 24px !important;
-            font-size: 16px !important;
+            padding: 2px 22px !important;
+            font-size: 21px !important;
             color: #ffffff !important;
             font-weight: 900 !important;
         }
         body.is-exporting-pdf.exporting-portrait .global-date-banner,
         body.is-exporting-pdf.exporting-portrait .doc-meta-card {
             background: #050505 !important;
-            border: 1.5px solid #d4af37 !important;
-            border-right: 5px solid #fbbf24 !important;
-            border-left: 5px solid #fbbf24 !important;
-            border-radius: 9px !important;
-            padding: 6px 34px !important;
-            margin: 0 auto 10px auto !important;
+            border: 2px solid #d4af37 !important;
+            border-right: 6px solid #fbbf24 !important;
+            border-left: 6px solid #fbbf24 !important;
+            border-radius: 10px !important;
+            padding: 9px 36px !important;
+            margin: 0 auto 12px auto !important;
             display: flex !important;
             justify-content: center !important;
             align-items: center !important;
             flex-wrap: nowrap !important;
-            gap: 34px !important;
-            font-size: 14px !important;
+            gap: 36px !important;
+            font-size: 17.2px !important;
             font-weight: 900 !important;
             width: fit-content !important;
             box-shadow: none !important;
         }
         body.is-exporting-pdf.exporting-portrait .print-note-box {
             background: #050505 !important;
-            border: 1px solid rgba(251, 191, 36, 0.45) !important;
-            border-right: 4px solid #fbbf24 !important;
-            border-radius: 6px !important;
-            padding: 10px 18px !important;
-            margin-top: 10px !important;
+            border: 1.5px solid rgba(251, 191, 36, 0.55) !important;
+            border-right: 5px solid #fbbf24 !important;
+            border-radius: 7px !important;
+            padding: 12px 20px !important;
+            margin-top: 12px !important;
         }
-        body.is-exporting-pdf.exporting-portrait .print-note-title { color: #ffffff !important; font-size: 13.5px !important; font-weight: 900 !important; margin-bottom: 2px !important; }
-        body.is-exporting-pdf.exporting-portrait .print-note-content { color: rgba(226, 232, 240, 0.62) !important; }
+        body.is-exporting-pdf.exporting-portrait .print-note-title { color: #ffffff !important; font-size: 16.5px !important; font-weight: 900 !important; margin-bottom: 3px !important; }
+        body.is-exporting-pdf.exporting-portrait .print-note-content { color: rgba(226, 232, 240, 0.72) !important; font-size: 15.5px !important; }
 
-        body.is-exporting-pdf.exporting-portrait #cards-area { display: flex !important; flex-direction: column !important; gap: 11px !important; width: 100% !important; }
-        body.is-exporting-pdf.exporting-portrait .match-card { display: flex !important; flex-direction: column !important; width: 100% !important; background: #0a111d !important; border: 1.5px solid #c8a24a !important; border-right: 6px solid #fbbf24 !important; border-radius: 10px !important; padding: 11px 16px !important; margin: 0 !important; box-shadow: none !important; }
-        body.is-exporting-pdf.exporting-portrait .teams-display { display: flex !important; justify-content: center !important; align-items: center !important; flex-wrap: nowrap !important; font-size: 15.5px !important; line-height: 1.3 !important; margin: 0 0 8px 0 !important; gap: 12px !important; padding: 8px 15px !important; border-radius: 6px !important; background: #050505 !important; border: 1px solid rgba(255, 255, 255, 0.22) !important; color: #ffffff !important; }
-        body.is-exporting-pdf.exporting-portrait .team-name { flex: 1 1 0 !important; min-width: 0 !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; word-break: break-word !important; overflow-wrap: anywhere !important; color: #ffffff !important; font-size: 15px !important; font-weight: 800 !important; letter-spacing: 0 !important; }
+        body.is-exporting-pdf.exporting-portrait #cards-area { display: flex !important; flex-direction: column !important; gap: 12px !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait .match-card { display: flex !important; flex-direction: column !important; width: 100% !important; background: #0a111d !important; border: 2px solid #c8a24a !important; border-right: 7px solid #fbbf24 !important; border-radius: 11px !important; padding: 13px 18px !important; margin: 0 !important; box-shadow: none !important; }
+        body.is-exporting-pdf.exporting-portrait .teams-display { display: flex !important; justify-content: center !important; align-items: center !important; flex-wrap: nowrap !important; font-size: 19.5px !important; line-height: 1.3 !important; margin: 0 0 9px 0 !important; gap: 13px !important; padding: 10px 16px !important; border-radius: 7px !important; background: #050505 !important; border: 1.2px solid rgba(255, 255, 255, 0.25) !important; color: #ffffff !important; }
+        body.is-exporting-pdf.exporting-portrait .team-name { flex: 1 1 0 !important; min-width: 0 !important; white-space: normal !important; word-break: break-word !important; color: #ffffff !important; font-size: 19px !important; font-weight: 800 !important; }
         body.is-exporting-pdf.exporting-portrait .team-name:first-child { text-align: left !important; }
         body.is-exporting-pdf.exporting-portrait .team-name:last-child { text-align: right !important; }
-        body.is-exporting-pdf.exporting-portrait .team-vs { color: #fbbf24 !important; background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.65) !important; padding: 2px 10px !important; border-radius: 5px !important; font-size: 11.5px !important; font-style: normal !important; font-weight: 900 !important; flex-shrink: 0 !important; }
-        body.is-exporting-pdf.exporting-portrait .meta-grid { display: grid !important; grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important; width: 100% !important; min-height: 46px !important; padding: 7px 11px !important; margin-top: 0 !important; gap: 9px !important; align-items: center !important; border-radius: 5px !important; background: #050505 !important; border: 1px solid rgba(255, 255, 255, 0.16) !important; }
-        body.is-exporting-pdf.exporting-portrait .meta-label { font-size: 12.5px !important; color: #ffffff !important; font-weight: 800 !important; margin-bottom: 2px !important; }
+        body.is-exporting-pdf.exporting-portrait .team-vs { color: #fbbf24 !important; background: #050505 !important; border: 1.2px solid rgba(251, 191, 36, 0.7) !important; padding: 2px 11px !important; border-radius: 5px !important; font-size: 14px !important; font-weight: 900 !important; flex-shrink: 0 !important; }
+        body.is-exporting-pdf.exporting-portrait .meta-grid { display: grid !important; grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important; width: 100% !important; min-height: 56px !important; padding: 9px 13px !important; margin-top: 0 !important; gap: 10px !important; align-items: center !important; border-radius: 6px !important; background: #050505 !important; border: 1.2px solid rgba(255, 255, 255, 0.2) !important; }
+        body.is-exporting-pdf.exporting-portrait .meta-label { font-size: 15.5px !important; color: #ffffff !important; font-weight: 800 !important; margin-bottom: 2px !important; }
         body.is-exporting-pdf.exporting-portrait .meta-value,
-        body.is-exporting-pdf.exporting-portrait .meta-item.meta-time .meta-value { color: rgba(226, 232, 240, 0.68) !important; }
-        body.is-exporting-pdf.exporting-portrait .meta-value { font-size: 14.5px !important; font-weight: 700 !important; }
-        body.is-exporting-pdf.exporting-portrait .meta-item.meta-time .meta-value { font-size: 13.5px !important; white-space: nowrap !important; }
+        body.is-exporting-pdf.exporting-portrait .meta-item.meta-time .meta-value { color: rgba(226, 232, 240, 0.76) !important; }
+        body.is-exporting-pdf.exporting-portrait .meta-value { font-size: 17.8px !important; font-weight: 700 !important; }
+        body.is-exporting-pdf.exporting-portrait .meta-item.meta-time .meta-value { font-size: 16.5px !important; white-space: nowrap !important; }
 
         body.is-exporting-pdf.exporting-portrait #comp-display-wrap .print-footer,
         body.is-exporting-pdf.exporting-portrait #power-display-wrap .print-footer,
         body.is-exporting-pdf.exporting-portrait #comp-display-wrap .signature-line,
         body.is-exporting-pdf.exporting-portrait #power-display-wrap .signature-line { display: none !important; }
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .support-print-badge { background: transparent !important; border: none !important; font-size: 14.5px !important; padding: 4px 12px !important; color: #fbbf24 !important; }
+        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .support-print-badge { background: transparent !important; border: none !important; font-size: 19px !important; padding: 4px 12px !important; color: #fbbf24 !important; }
         body.is-exporting-pdf.exporting-portrait #comp-display-wrap .strength-cards-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 18px !important; margin-bottom: 16px !important; width: 100% !important; align-items: stretch !important; }
         body.is-exporting-pdf.exporting-portrait #comp-display-wrap .strength-card-primary,
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .strength-card-actual { background: #050505 !important; border: 2px solid #d4af37 !important; border-top: 4px solid #fbbf24 !important; border-radius: 9px !important; padding: 12px 16px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; text-align: center !important; min-height: 68px !important; box-shadow: none !important; }
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .strength-card-title { color: #fbbf24 !important; font-size: 14px !important; font-weight: 800 !important; margin-bottom: 5px !important; line-height: 1.2 !important; }
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .strength-card-value { color: #ffffff !important; font-size: 22px !important; font-weight: 900 !important; line-height: 1.1 !important; }
+        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .strength-card-actual { background: #050505 !important; border: 2.2px solid #d4af37 !important; border-top: 5px solid #fbbf24 !important; border-radius: 10px !important; padding: 14px 16px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; text-align: center !important; min-height: 82px !important; box-shadow: none !important; }
+        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .strength-card-title { color: #fbbf24 !important; font-size: 17.8px !important; font-weight: 800 !important; margin-bottom: 5px !important; line-height: 1.2 !important; }
+        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .strength-card-value { color: #ffffff !important; font-size: 28.5px !important; font-weight: 900 !important; line-height: 1.1 !important; }
         body.is-exporting-pdf.exporting-portrait #comp-display-wrap .print-table col.col-label { width: 25% !important; }
         body.is-exporting-pdf.exporting-portrait #comp-display-wrap .print-table col.col-count { width: 13% !important; }
         body.is-exporting-pdf.exporting-portrait #comp-display-wrap .print-table col.col-names { width: 62% !important; }
         body.is-exporting-pdf.exporting-portrait #comp-display-wrap .print-table td,
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .print-table th { padding: 11px 13px !important; font-size: 14px !important; line-height: 1.3 !important; font-weight: 800 !important; }
+        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .print-table th { padding: 13.5px 15px !important; font-size: 17.8px !important; line-height: 1.32 !important; font-weight: 800 !important; }
         body.is-exporting-pdf.exporting-portrait #power-display-wrap .print-table td,
-        body.is-exporting-pdf.exporting-portrait #power-display-wrap .print-table th { padding: 15px 18px !important; font-size: 16.5px !important; line-height: 1.35 !important; font-weight: 800 !important; }
+        body.is-exporting-pdf.exporting-portrait #power-display-wrap .print-table th { padding: 18px 21px !important; font-size: 20.7px !important; line-height: 1.35 !important; font-weight: 800 !important; }
         body.is-exporting-pdf .print-table,
-        body.is-exporting-pdf .print-table td {
-            background: #050505 !important;
-            background-color: #050505 !important;
-            color: #ffffff !important;
-            border: 0.65px solid rgba(255, 255, 255, 0.14) !important;
-            box-shadow: none !important;
-        }
-        body.is-exporting-pdf .print-table { border: 1px solid rgba(255, 255, 255, 0.22) !important; }
+        body.is-exporting-pdf .print-table td { background: #050505 !important; color: #ffffff !important; border: 0.85px solid rgba(255, 255, 255, 0.18) !important; box-shadow: none !important; }
+        body.is-exporting-pdf .print-table { border: 1.3px solid rgba(255, 255, 255, 0.28) !important; }
         body.is-exporting-pdf .print-table thead tr:first-child th,
-        body.is-exporting-pdf .print-table th {
-            background: #2c3542 !important;
-            background-color: #2c3542 !important;
-            color: #fef08a !important;
-            border: 0.65px solid rgba(255, 255, 255, 0.18) !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important;
-        }
+        body.is-exporting-pdf .print-table th { background: #2c3542 !important; color: #fef08a !important; border: 0.85px solid rgba(255, 255, 255, 0.22) !important; border-bottom: 1.3px solid rgba(255, 255, 255, 0.34) !important; }
 
+        /* PDF التقرير المصور (+15% تكبير منضبط للصور والعناوين والحواف) */
         body.is-exporting-pdf.exporting-portrait #view-documentation .doc-slots-hint,
         body.is-exporting-pdf.exporting-portrait #view-documentation .doc-page-divider-banner,
         body.is-exporting-pdf.exporting-portrait #view-documentation .loc-header,
@@ -505,46 +531,118 @@
         body.is-exporting-pdf.exporting-portrait #view-documentation .general-note-header,
         body.is-exporting-pdf.exporting-portrait #view-documentation .action-buttons-grid { display: none !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .doc-page-one,
-        body.is-exporting-pdf.exporting-portrait #view-documentation .doc-page-two { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 794px !important; min-height: 1123px !important; padding: 12px 26px 20px 26px !important; margin: 0 auto !important; background: #050505 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .doc-page-two { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 794px !important; min-height: 1123px !important; padding: 11px 18px 16px 18px !important; margin: 0 auto !important; background: #050505 !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .doc-page-two.empty-second-page { display: none !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .grid-2-meta { display: flex !important; justify-content: center !important; align-items: center !important; gap: 34px !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .grid-2-meta { display: flex !important; justify-content: center !important; align-items: center !important; gap: 36px !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .doc-meta-card .form-group { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 8px !important; margin-bottom: 0 !important; width: auto !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .doc-meta-card .form-group label { color: #fbbf24 !important; font-size: 14px !important; font-weight: 900 !important; margin-bottom: 0 !important; width: auto !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .doc-meta-card .form-group label { color: #fbbf24 !important; font-size: 17.8px !important; font-weight: 900 !important; margin-bottom: 0 !important; width: auto !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .doc-meta-card .form-group label::after { content: ':' !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .print-only-field { display: inline-block !important; background: transparent !important; color: #ffffff !important; border: none !important; padding: 0 !important; font-size: 14px !important; font-weight: 900 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .print-only-field { display: inline-block !important; background: transparent !important; color: #ffffff !important; border: none !important; padding: 0 !important; font-size: 17.8px !important; font-weight: 900 !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .notes-group.empty-note,
         body.is-exporting-pdf.exporting-portrait #view-documentation .general-note-card.empty-note,
         body.is-exporting-pdf.exporting-portrait #view-documentation .photo-box.empty-photo,
         body.is-exporting-pdf.exporting-portrait #view-documentation #generalNotesContainer.all-empty { display: none !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 6px !important; margin-bottom: 0 !important; width: 100% !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .location-card { background: #050505 !important; border: 1.5px solid #0a2447 !important; border-right: 4px solid #fbbf24 !important; border-radius: 7px !important; padding: 6px 12px !important; margin: 0 !important; overflow: hidden !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .loc-print-inline-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 12px !important; width: 100% !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 150px !important; max-width: 150px !important; overflow: hidden !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .loc-name-underlined { display: inline-block !important; font-size: 13px !important; font-weight: 900 !important; color: #fef08a !important; background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.55) !important; border-radius: 12px !important; padding: 2px 12px !important; line-height: 1.2 !important; word-break: break-word !important; width: fit-content !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 5px !important; margin-bottom: 0 !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .location-card { background: #050505 !important; border: 1.8px solid #0a2447 !important; border-right: 5px solid #fbbf24 !important; border-radius: 8px !important; padding: 5px 11px !important; margin: 0 !important; overflow: hidden !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .loc-print-inline-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 11px !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 170px !important; max-width: 170px !important; overflow: hidden !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .loc-name-underlined { display: inline-block !important; font-size: 16.6px !important; font-weight: 900 !important; color: #fef08a !important; background: #050505 !important; border: 1.2px solid rgba(251, 191, 36, 0.65) !important; border-radius: 12px !important; padding: 2.5px 14px !important; line-height: 1.2 !important; word-break: break-word !important; width: fit-content !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .photos-grid-4 { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 10px !important; flex: 1 !important; min-width: 0 !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .photo-box { border: 2.4px solid #0a2447 !important; padding: 4px !important; border-radius: 6px !important; background: #050505 !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 78px !important; height: 78px !important; min-width: 78px !important; max-width: 78px !important; flex: 0 0 78px !important; overflow: hidden !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .preview-img { width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; aspect-ratio: 1 / 1 !important; object-fit: cover !important; object-position: center !important; border-radius: 3.5px !important; border: none !important; display: block !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .notes-group { margin-top: 3px !important; padding-top: 3px !important; border-top: 1px dashed rgba(212, 175, 55, 0.35) !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .photo-box { border: 2.8px solid #0a2447 !important; padding: 4px !important; border-radius: 7px !important; background: #050505 !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 92px !important; height: 92px !important; min-width: 92px !important; max-width: 92px !important; flex: 0 0 92px !important; overflow: hidden !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .preview-img { width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; aspect-ratio: 1 / 1 !important; object-fit: cover !important; object-position: center !important; border-radius: 4px !important; border: none !important; display: block !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .notes-group { margin-top: 3px !important; padding-top: 3px !important; border-top: 1px dashed rgba(212, 175, 55, 0.4) !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .notes-group label { display: none !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .note-print { display: block !important; font-size: 12px !important; padding: 2px 10px !important; line-height: 1.2 !important; text-align: right !important; background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 3.5px solid #fbbf24 !important; border-radius: 5px !important; color: #ffffff !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .note-print .note-prefix,
-        body.is-exporting-pdf.exporting-portrait #view-documentation .general-note-print .note-prefix { color: #fbbf24 !important; font-weight: 900 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .note-print { display: block !important; font-size: 15px !important; padding: 2.5px 11px !important; line-height: 1.2 !important; text-align: right !important; background: #050505 !important; border: 1.2px solid rgba(251, 191, 36, 0.55) !important; border-right: 4px solid #fbbf24 !important; border-radius: 5px !important; color: #ffffff !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .note-print .note-prefix, body.is-exporting-pdf.exporting-portrait #view-documentation .general-note-print .note-prefix { color: #fbbf24 !important; font-weight: 900 !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation #generalNotesContainer { display: flex !important; flex-direction: column !important; gap: 4px !important; margin-top: 5px !important; width: 100% !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .general-note-card { background: #050505 !important; border: 1.2px solid rgba(251, 191, 36, 0.5) !important; border-right: 4px solid #fbbf24 !important; border-radius: 7px !important; padding: 5px 12px !important; margin-bottom: 0 !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .general-note-print { display: block !important; font-size: 12.2px !important; text-align: right !important; color: #ffffff !important; line-height: 1.2 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .general-note-card { background: #050505 !important; border: 1.4px solid rgba(251, 191, 36, 0.58) !important; border-right: 4.5px solid #fbbf24 !important; border-radius: 7px !important; padding: 5.5px 13px !important; margin-bottom: 0 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .general-note-print { display: block !important; font-size: 15.5px !important; text-align: right !important; color: #ffffff !important; line-height: 1.2 !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .doc-closing-page { display: flex !important; flex-direction: column !important; justify-content: space-between !important; width: 794px !important; height: 1123px !important; max-height: 1123px !important; overflow: hidden !important; padding: 30px !important; margin: 0 auto !important; background: #050505 !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .closing-center-box { display: block !important; text-align: center !important; margin: auto 0 !important; padding: 30px !important; width: 100% !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .footer-main { text-align: center !important; font-size: 42px !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.3 !important; width: 100% !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .footer-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; font-size: 16px !important; font-weight: 800 !important; color: #fbbf24 !important; border-top: 2px solid #d4af37 !important; padding-top: 12px !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .footer-main { text-align: center !important; font-size: 52px !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.3 !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .footer-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; font-size: 20px !important; font-weight: 800 !important; color: #fbbf24 !important; border-top: 2.5px solid #d4af37 !important; padding-top: 12px !important; }
 
+        /* الطباعة الرسمية A4 Portrait (+15% تكبير منضبط للجداول والخطوط والحواف) */
         @media print {
-            html, body { background: #050505 !important; background-color: #050505 !important; color: #f8fafc !important; padding: 0 !important; margin: 0 !important; width: 210mm !important; min-height: 297mm !important; height: auto !important; overflow: visible !important; zoom: 1 !important; transform: none !important; }
-            .container, .view.active, .doc-page-one, .doc-page-two, .doc-closing-page, #display-wrap, #power-display-wrap, #comp-display-wrap { background: #050505 !important; background-color: #050505 !important; box-shadow: none !important; animation: none !important; filter: none !important; }
-            .no-print, .no-print-actions, .landscape-print-notice, .screen-only-field, .hijri-popover, .upload-label, input, select, textarea, button, #form-wrap, #power-form-wrap, #comp-form-wrap, #officialMatchFormWrap { display: none !important; }
+            html, body { background: #050505 !important; color: #f8fafc !important; padding: 0 !important; margin: 0 !important; width: 210mm !important; min-height: 297mm !important; height: auto !important; overflow: visible !important; zoom: 1 !important; transform: none !important; }
+            .container, .view.active, .doc-page-one, .doc-page-two, .doc-closing-page, #display-wrap, #power-display-wrap, #comp-display-wrap { background: #050505 !important; box-shadow: none !important; animation: none !important; filter: none !important; }
+            .no-print, .no-print-actions, .landscape-print-notice, .screen-only-field, .hijri-popover, .upload-label, input, select, textarea, button, #form-wrap, #power-form-wrap, #comp-form-wrap, #officialMatchFormWrap, .pdf-progress-overlay { display: none !important; }
             .container { padding: 0 !important; margin: 0 auto !important; width: 100% !important; max-width: 100% !important; display: block !important; }
             .view { display: none !important; }
             .view.active { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 auto !important; }
+
+            .doc-header, .header-section { background: #050505 !important; border: none !important; border-radius: 0 !important; padding: 2.5mm 5mm 1.5mm 5mm !important; margin-bottom: 1.5mm !important; text-align: center !important; width: 100% !important; }
+            .doc-header .dept-white, .header-section .dept-white { display: block !important; font-size: 29.5pt !important; color: #ffffff !important; font-weight: 900 !important; margin-top: 2mm !important; margin-bottom: 1.5mm !important; line-height: 1.18 !important; }
+            .doc-header .force-gold, .header-section .force-gold { display: block !important; font-size: 19pt !important; color: #ffd700 !important; font-weight: 900 !important; margin-bottom: 1.5mm !important; line-height: 1.18 !important; }
+            .report-title-main, .section-frame-badge { display: inline-block !important; border: none !important; background: transparent !important; padding: 0.5mm 5mm !important; font-size: 16pt !important; color: #ffffff !important; font-weight: 900 !important; margin-top: 0.5mm !important; }
+            .global-date-banner, #view-documentation.active .doc-meta-card { background: #050505 !important; border: 2px solid #d4af37 !important; border-right: 6px solid #fbbf24 !important; border-left: 6px solid #fbbf24 !important; border-radius: 10px !important; padding: 2mm 9mm !important; margin: 0 auto 2.5mm auto !important; display: flex !important; justify-content: center !important; align-items: center !important; flex-wrap: nowrap !important; gap: 9mm !important; font-size: 13.6pt !important; font-weight: 900 !important; width: fit-content !important; max-width: 94% !important; box-shadow: none !important; }
+            .date-lbl { color: #fbbf24 !important; font-weight: 900 !important; }
+            .date-val { color: #ffffff !important; font-weight: 900 !important; }
+            .print-note-box { background: #050505 !important; border: 1.3px solid rgba(251, 191, 36, 0.55) !important; border-right: 4.5px solid #fbbf24 !important; border-radius: 7px !important; padding: 2.8mm 5mm !important; margin-top: 2.5mm !important; break-inside: avoid !important; }
+            .print-note-title { color: #ffffff !important; font-size: 13pt !important; font-weight: 900 !important; margin-bottom: 0.5mm !important; }
+            .print-note-content { color: rgba(226, 232, 240, 0.72) !important; font-size: 12.6pt !important; font-weight: 700 !important; line-height: 1.3 !important; }
+
+            #view-matches.active #display-wrap { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 210mm !important; min-height: 297mm !important; max-width: 210mm !important; border: none !important; padding: 4mm 5.5mm 7mm 5.5mm !important; margin: 0 auto !important; background: #050505 !important; page-break-after: avoid !important; break-after: avoid !important; }
+            #view-matches.active #cards-area { display: flex !important; flex-direction: column !important; gap: 3.4mm !important; width: 100% !important; }
+            #view-matches.active .match-card { display: flex !important; flex-direction: column !important; width: 100% !important; background: #0a111d !important; border: 2px solid #c8a24a !important; border-right: 6px solid #fbbf24 !important; border-radius: 9px !important; padding: 3.8mm 5mm !important; margin: 0 !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+            #view-matches.active .teams-display { display: flex !important; justify-content: center !important; align-items: center !important; flex-wrap: nowrap !important; font-size: 14.7pt !important; line-height: 1.28 !important; margin: 0 0 2.5mm 0 !important; gap: 3.5mm !important; padding: 2.5mm 4.5mm !important; border-radius: 6px !important; background: #050505 !important; border: 1.2px solid rgba(255, 255, 255, 0.25) !important; color: #ffffff !important; }
+            #view-matches.active .team-name { color: #ffffff !important; font-size: 14.2pt !important; font-weight: 800 !important; white-space: normal !important; word-break: break-word !important; }
+            #view-matches.active .team-vs { color: #fbbf24 !important; background: #050505 !important; border: 1.2px solid rgba(251, 191, 36, 0.7) !important; padding: 0.6mm 3mm !important; border-radius: 4px !important; font-size: 11.2pt !important; font-weight: 900 !important; }
+            #view-matches.active .meta-grid { display: grid !important; grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important; width: 100% !important; min-height: 15.5mm !important; padding: 2.5mm 3.6mm !important; margin-top: 0 !important; gap: 2.6mm !important; align-items: center !important; border-radius: 6px !important; background: #050505 !important; border: 1.2px solid rgba(255, 255, 255, 0.2) !important; }
+            #view-matches.active .meta-label { font-size: 12pt !important; color: #ffffff !important; font-weight: 800 !important; margin-bottom: 0.6mm !important; }
+            #view-matches.active .meta-value { font-size: 13.8pt !important; font-weight: 700 !important; color: rgba(226, 232, 240, 0.76) !important; }
+            #view-matches.active .meta-item.meta-time .meta-value { font-size: 12.6pt !important; white-space: nowrap !important; color: rgba(226, 232, 240, 0.76) !important; }
+
+            #view-dailypower.active #power-display-wrap, #view-completion.active #comp-display-wrap { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 210mm !important; min-height: 297mm !important; max-width: 210mm !important; border: none !important; padding: 3.5mm 6.5mm 7mm 6.5mm !important; margin: 0 auto !important; background: #050505 !important; page-break-after: avoid !important; break-after: avoid !important; }
+            #view-dailypower.active .print-footer, #view-completion.active .print-footer, #view-dailypower.active .signature-line, #view-completion.active .signature-line { display: none !important; }
+            #view-completion.active .support-print-badge { background: transparent !important; border: none !important; font-size: 15pt !important; padding: 1mm 3mm !important; color: #fbbf24 !important; }
+            #view-completion.active .strength-cards-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5mm !important; margin-bottom: 4mm !important; width: 100% !important; align-items: stretch !important; break-inside: avoid !important; }
+            #view-completion.active .strength-card-primary, #view-completion.active .strength-card-actual { background: #050505 !important; border: 2.3px solid #d4af37 !important; border-top: 5px solid #fbbf24 !important; border-radius: 10px !important; padding: 3.8mm 4.8mm !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; text-align: center !important; min-height: 22mm !important; box-shadow: none !important; }
+            #view-completion.active .strength-card-title { color: #fbbf24 !important; font-size: 14pt !important; font-weight: 800 !important; margin-bottom: 1.5mm !important; line-height: 1.2 !important; }
+            #view-completion.active .strength-card-value { color: #ffffff !important; font-size: 23.5pt !important; font-weight: 900 !important; line-height: 1.1 !important; }
+            #view-completion.active .print-table col.col-label { width: 25% !important; }
+            #view-completion.active .print-table col.col-count { width: 13% !important; }
+            #view-completion.active .print-table col.col-names { width: 62% !important; }
+            #view-completion.active .print-table td, #view-completion.active .print-table th { padding: 4.1mm 4.4mm !important; font-size: 13.8pt !important; line-height: 1.32 !important; font-weight: 800 !important; border: 0.85px solid rgba(255, 255, 255, 0.18) !important; }
+            #view-dailypower.active .print-table td, #view-dailypower.active .print-table th { padding: 5.5mm 6mm !important; font-size: 16.3pt !important; line-height: 1.35 !important; font-weight: 800 !important; border: 0.85px solid rgba(255, 255, 255, 0.18) !important; }
+            #view-completion.active .print-table, #view-dailypower.active .print-table { border: 1.3px solid rgba(255, 255, 255, 0.28) !important; }
+            #view-completion.active .print-table thead tr:first-child th, #view-dailypower.active .print-table thead tr:first-child th, #view-completion.active .print-table th, #view-dailypower.active .print-table th { background: #2c3542 !important; color: #fef08a !important; border-color: rgba(255, 255, 255, 0.22) !important; border-bottom: 1.3px solid rgba(255, 255, 255, 0.34) !important; }
+            #view-completion.active .print-table td, #view-dailypower.active .print-table td { background: #050505 !important; color: #ffffff !important; }
+            #view-completion.active .print-table tr, #view-dailypower.active .print-table tr { break-inside: avoid !important; }
+
+            #view-documentation.active .doc-slots-hint, #view-documentation.active .doc-page-divider-banner, #view-documentation.active .loc-header, #view-documentation.active .loc-name-bar, #view-documentation.active .loc-page-badge, #view-documentation.active .photo-box-header, #view-documentation.active .general-note-header, #view-documentation.active .action-buttons-grid { display: none !important; }
+            #view-documentation.active .doc-header { padding: 2.2mm 5mm 1.2mm 5mm !important; margin-bottom: 1.2mm !important; }
+            #view-documentation.active .doc-page-one, #view-documentation.active .doc-page-two { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 210mm !important; min-height: 297mm !important; padding: 2.8mm 5.5mm 4.5mm 5.5mm !important; margin: 0 auto !important; background: #050505 !important; }
+            #view-documentation.active .doc-page-two { break-before: page !important; page-break-before: always !important; }
+            #view-documentation.active .doc-page-two.empty-second-page { display: none !important; }
+            #view-documentation.active .grid-2-meta { display: flex !important; justify-content: center !important; align-items: center !important; gap: 9mm !important; }
+            #view-documentation.active .doc-meta-card .form-group { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 2mm !important; margin-bottom: 0 !important; width: auto !important; }
+            #view-documentation.active .doc-meta-card .form-group label { color: #fbbf24 !important; font-size: 13.6pt !important; font-weight: 900 !important; margin-bottom: 0 !important; width: auto !important; }
+            #view-documentation.active .doc-meta-card .form-group label::after { content: ':' !important; }
+            #view-documentation.active .print-only-field { display: inline-block !important; background: transparent !important; color: #ffffff !important; border: none !important; padding: 0 !important; font-size: 13.6pt !important; font-weight: 900 !important; }
+            #view-documentation.active .notes-group.empty-note, #view-documentation.active .general-note-card.empty-note, #view-documentation.active .photo-box.empty-photo, #view-documentation.active #generalNotesContainer.all-empty { display: none !important; }
+            #view-documentation.active .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 1.4mm !important; margin-bottom: 0 !important; width: 100% !important; }
+            #view-documentation.active .location-card { background: #050505 !important; border: 1.8px solid #0a2447 !important; border-right: 4.8px solid #fbbf24 !important; border-radius: 7px !important; padding: 1.4mm 3mm !important; margin: 0 !important; overflow: hidden !important; break-inside: avoid !important; }
+            #view-documentation.active .loc-print-inline-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 3mm !important; width: 100% !important; }
+            #view-documentation.active .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 44mm !important; max-width: 44mm !important; overflow: hidden !important; }
+            #view-documentation.active .loc-name-underlined { display: inline-block !important; font-size: 12.9pt !important; font-weight: 900 !important; color: #fef08a !important; background: #050505 !important; border: 1.2px solid rgba(251, 191, 36, 0.65) !important; border-radius: 12px !important; padding: 0.7mm 3.8mm !important; line-height: 1.2 !important; word-break: break-word !important; width: fit-content !important; }
+            #view-documentation.active .photos-grid-4 { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 2.5mm !important; flex: 1 !important; min-width: 0 !important; }
+            #view-documentation.active .photo-box { border: 2.8px solid #0a2447 !important; padding: 1.1mm !important; border-radius: 6px !important; background: #050505 !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 24.5mm !important; height: 24.5mm !important; min-width: 24.5mm !important; max-width: 24.5mm !important; flex: 0 0 24.5mm !important; overflow: hidden !important; }
+            #view-documentation.active .preview-img { width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; aspect-ratio: 1 / 1 !important; object-fit: cover !important; object-position: center !important; border-radius: 3.5px !important; border: none !important; display: block !important; }
+            #view-documentation.active .notes-group { margin-top: 0.8mm !important; padding-top: 0.8mm !important; border-top: 1px dashed rgba(212, 175, 55, 0.4) !important; }
+            #view-documentation.active .notes-group label { display: none !important; }
+            #view-documentation.active .note-print { display: block !important; font-size: 11.7pt !important; padding: 0.7mm 2.8mm !important; line-height: 1.2 !important; text-align: right !important; background: #050505 !important; border: 1.2px solid rgba(251, 191, 36, 0.55) !important; border-right: 4px solid #fbbf24 !important; border-radius: 5px !important; color: #ffffff !important; }
+            #view-documentation.active .note-print .note-prefix, #view-documentation.active .general-note-print .note-prefix { color: #fbbf24 !important; font-weight: 900 !important; }
+            #view-documentation.active #generalNotesContainer { display: flex !important; flex-direction: column !important; gap: 1mm !important; margin-top: 1.2mm !important; width: 100% !important; }
+            #view-documentation.active .general-note-card { background: #050505 !important; border: 1.4px solid rgba(251, 191, 36, 0.58) !important; border-right: 4.5px solid #fbbf24 !important; border-radius: 7px !important; padding: 1.3mm 3.2mm !important; margin-bottom: 0 !important; break-inside: avoid !important; }
+            #view-documentation.active .general-note-print { display: block !important; font-size: 12.1pt !important; text-align: right !important; color: #ffffff !important; line-height: 1.2 !important; }
+            #view-documentation.active .doc-closing-page { display: flex !important; flex-direction: column !important; justify-content: space-between !important; width: 210mm !important; height: 297mm !important; max-height: 297mm !important; overflow: hidden !important; break-before: page !important; page-break-before: always !important; padding: 8mm !important; margin: 0 auto !important; background: #050505 !important; }
+            #view-documentation.active .closing-center-box { display: block !important; text-align: center !important; margin: auto 0 !important; padding: 8mm !important; width: 100% !important; }
+            #view-documentation.active .footer-main { text-align: center !important; font-size: 41pt !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.3 !important; width: 100% !important; }
+            #view-documentation.active .footer-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; font-size: 15.5pt !important; font-weight: 800 !important; color: #fbbf24 !important; border-top: 2.5px solid #d4af37 !important; padding-top: 3mm !important; }
         }
+
+        /* توثيق المباراة الأفقي: دون تكبير إضافي */
         html.printing-official-match, body.printing-official-match, body.is-exporting-pdf.exporting-landscape { width: 297mm !important; min-width: 297mm !important; max-width: 297mm !important; min-height: 210mm !important; background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important; }
         body.printing-official-match .container, body.printing-official-match #view-official-match.active, body.printing-official-match #officialMatchPrintDeck, body.is-exporting-pdf.exporting-landscape #officialMatchPrintDeck { display: block !important; width: 297mm !important; max-width: 297mm !important; margin: 0 !important; padding: 0 !important; background: transparent !important; }
         .om-slide { width: 297mm !important; height: 210mm !important; margin: 0 !important; background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important; position: relative !important; overflow: hidden !important; page-break-after: always !important; break-after: page !important; page-break-inside: avoid !important; break-inside: avoid !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; padding: 11mm 15mm !important; }
@@ -552,124 +650,59 @@
         .om-corner-logos-box { position: absolute !important; top: 9mm !important; right: 13mm !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 2mm !important; z-index: 20 !important; max-width: 60mm !important; }
         .om-logos-row { display: flex !important; align-items: center !important; justify-content: center !important; gap: 3mm !important; }
         .om-top-logo-img { height: 21mm !important; width: auto !important; max-width: 28mm !important; object-fit: contain !important; display: block !important; }
-        .om-top-logo-caption { color: #ffffff !important; font-size: 11.5pt !important; font-weight: 900 !important; text-align: center !important; line-height: 1.2 !important; white-space: nowrap !important; }
+        .om-top-logo-caption { color: #ffffff !important; font-size: 13pt !important; font-weight: 900 !important; text-align: center !important; line-height: 1.2 !important; white-space: nowrap !important; }
         .om-cover-center { margin: auto !important; text-align: center !important; z-index: 5 !important; width: 84% !important; }
-        .om-cover-main-title { font-size: 40pt !important; font-weight: 900 !important; color: #ffffff !important; margin-bottom: 3mm !important; line-height: 1.2 !important; }
-        .om-cover-sub-title { font-size: 24pt !important; font-weight: 800 !important; color: #e6d598 !important; margin-bottom: 15mm !important; }
-        .om-cover-teams { font-size: 27pt !important; font-weight: 900 !important; color: #ffffff !important; padding-bottom: 4mm !important; border-bottom: 2.5px solid #e6d598 !important; display: inline-block !important; min-width: 60% !important; padding-left: 12mm !important; padding-right: 12mm !important; margin-bottom: 4mm !important; }
+        .om-cover-main-title { font-size: 44pt !important; font-weight: 900 !important; color: #ffffff !important; margin-bottom: 3mm !important; line-height: 1.2 !important; }
+        .om-cover-sub-title { font-size: 27pt !important; font-weight: 800 !important; color: #e6d598 !important; margin-bottom: 15mm !important; }
+        .om-cover-teams { font-size: 29pt !important; font-weight: 900 !important; color: #ffffff !important; padding-bottom: 4mm !important; border-bottom: 2.5px solid #e6d598 !important; display: inline-block !important; min-width: 60% !important; padding-left: 12mm !important; padding-right: 12mm !important; margin-bottom: 4mm !important; }
         .om-cover-teams .vs-badge { color: #fbbf24 !important; margin: 0 5mm !important; font-style: normal !important; font-weight: 900 !important; letter-spacing: 1px !important; }
-        .om-cover-stadium { font-size: 20pt !important; font-weight: 800 !important; color: #f3e5ab !important; }
+        .om-cover-stadium { font-size: 22pt !important; font-weight: 800 !important; color: #f3e5ab !important; }
         .om-cover-bottom-bar { width: 100% !important; border-bottom: 2px solid #aa8c2c !important; padding-bottom: 2mm !important; display: flex !important; justify-content: flex-end !important; z-index: 5 !important; }
-        .om-cover-effort-label { color: #a89968 !important; font-size: 15pt !important; font-weight: 800 !important; }
+        .om-cover-effort-label { color: #a89968 !important; font-size: 16pt !important; font-weight: 800 !important; }
         .om-photos-header-bar { width: 100% !important; border-bottom: 2px solid #aa8c2c !important; padding-bottom: 2.5mm !important; margin-bottom: 5mm !important; display: flex !important; align-items: center !important; justify-content: center !important; position: relative !important; min-height: 15mm !important; z-index: 5 !important; }
         .om-camera-icon { position: absolute !important; left: 0 !important; top: 0 !important; width: 15mm !important; height: 12mm !important; color: #8c7a48 !important; }
-        .om-photos-header-title { color: #d4af37 !important; font-size: 20pt !important; font-weight: 900 !important; }
-        .om-photos-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(2, minmax(0, 1fr)) !important; gap: 7mm 24mm !important; flex: 1 !important; width: 94% !important; margin: 0 auto !important; z-index: 5 !important; min-height: 0 !important; }
+        .om-photos-header-title { color: #d4af37 !important; font-size: 22pt !important; font-weight: 900 !important; }
+        .om-photos-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-rows: repeat(2, minmax(0, 1fr)) !important; gap: 7mm 24mm !important; flex: 1 !important; width: 94% !important; margin: 0 auto !important; z-index: 5 !important; min-height: 0 !important; }
         .om-photos-grid.no-header-grid { margin-top: 4mm !important; margin-bottom: 4mm !important; }
         .om-photo-frame { width: 100% !important; height: 100% !important; border-radius: 10px !important; overflow: hidden !important; background: #0a0a0a !important; border: 2.5px solid #d4af37 !important; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.25) inset !important; padding: 3px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
         .om-photo-frame.empty-slot { visibility: hidden !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
         .om-photo-frame img { width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 7px !important; display: block !important; }
         .om-closing-center { margin: auto !important; text-align: center !important; z-index: 5 !important; }
-        .om-closing-phrase { font-family: 'Amiri', 'Cairo', serif !important; font-size: 46pt !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.35 !important; }
+        .om-closing-phrase { font-family: 'Amiri', 'Cairo', serif !important; font-size: 50pt !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.35 !important; }
         .om-closing-footer { width: 100% !important; display: flex !important; justify-content: space-between !important; align-items: flex-end !important; z-index: 5 !important; gap: 8mm !important; }
-        .om-closing-right-txt { color: #f3e5ab !important; font-size: 14pt !important; font-weight: 800 !important; white-space: nowrap !important; }
+        .om-closing-right-txt { color: #f3e5ab !important; font-size: 15.5pt !important; font-weight: 800 !important; white-space: nowrap !important; }
         .om-closing-line { flex: 1 !important; height: 2px !important; background: #aa8c2c !important; margin-bottom: 3mm !important; }
-        .om-closing-left-txt { color: #ffffff !important; font-size: 15pt !important; font-weight: 900 !important; white-space: nowrap !important; }
-
-        @media print {
-            .doc-header .dept-white,
-            .header-section .dept-white,
-            .om-top-logo-caption,
-            .om-closing-left-txt,
-            .signature-line {
-                font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
-                font-weight: 900 !important;
-            }
-        }
-        body.is-exporting-pdf .doc-header .dept-white,
-        body.is-exporting-pdf .header-section .dept-white,
-        body.is-exporting-pdf .om-top-logo-caption,
-        body.is-exporting-pdf .om-closing-left-txt,
-        body.is-exporting-pdf .signature-line {
-            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
-            font-weight: 900 !important;
-        }
-
-        @media print {
-            .doc-header, .header-section { background: #050505 !important; border: none !important; border-radius: 0 !important; padding: 3mm 6mm 1.5mm 6mm !important; margin-bottom: 1.5mm !important; text-align: center !important; width: 100% !important; }
-            .doc-header .dept-white, .header-section .dept-white { display: block !important; font-size: 23pt !important; color: #ffffff !important; font-weight: 900 !important; margin-top: 3mm !important; margin-bottom: 1.5mm !important; line-height: 1.2 !important; }
-            .doc-header .force-gold, .header-section .force-gold { display: block !important; font-size: 14pt !important; color: #ffd700 !important; font-weight: 900 !important; margin-bottom: 1.5mm !important; line-height: 1.2 !important; }
-            .report-title-main, .section-frame-badge { display: inline-block !important; border: none !important; background: transparent !important; padding: 0.5mm 6mm !important; font-size: 12pt !important; color: #ffffff !important; font-weight: 900 !important; margin-top: 0.5mm !important; }
-            .global-date-banner, #view-documentation.active .doc-meta-card { background: #050505 !important; border: 1.5px solid #d4af37 !important; border-right: 5px solid #fbbf24 !important; border-left: 5px solid #fbbf24 !important; border-radius: 9px !important; padding: 1.4mm 9mm !important; margin: 0 auto 2.5mm auto !important; display: flex !important; justify-content: center !important; align-items: center !important; flex-wrap: nowrap !important; gap: 9mm !important; font-size: 10.5pt !important; font-weight: 900 !important; width: fit-content !important; max-width: 92% !important; box-shadow: none !important; }
-            .date-lbl { color: #fbbf24 !important; font-weight: 900 !important; }
-            .date-val { color: #ffffff !important; font-weight: 900 !important; }
-            .print-note-box { background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 4px solid #fbbf24 !important; border-radius: 6px !important; padding: 2.5mm 4.5mm !important; margin-top: 2.5mm !important; break-inside: avoid !important; }
-            .print-note-title { color: #ffffff !important; font-size: 10pt !important; font-weight: 900 !important; margin-bottom: 0.5mm !important; }
-            .print-note-content { color: rgba(226, 232, 240, 0.62) !important; font-size: 10pt !important; font-weight: 700 !important; line-height: 1.3 !important; }
-            #view-matches.active #display-wrap { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 210mm !important; min-height: 297mm !important; max-width: 210mm !important; border: none !important; padding: 4.5mm 6.5mm 8mm 6.5mm !important; margin: 0 auto !important; background: #050505 !important; page-break-after: avoid !important; break-after: avoid !important; }
-            #view-matches.active #cards-area { display: flex !important; flex-direction: column !important; gap: 3.3mm !important; width: 100% !important; }
-            #view-matches.active .match-card { display: flex !important; flex-direction: column !important; width: 100% !important; background: #0a111d !important; border: 1.5px solid #c8a24a !important; border-right: 5px solid #fbbf24 !important; border-radius: 8px !important; padding: 3.4mm 4.8mm !important; margin: 0 !important; break-inside: avoid !important; page-break-inside: avoid !important; }
-            #view-matches.active .teams-display { display: flex !important; justify-content: center !important; align-items: center !important; flex-wrap: nowrap !important; font-size: 11.4pt !important; line-height: 1.28 !important; margin: 0 0 2.4mm 0 !important; gap: 3.5mm !important; padding: 2mm 4.2mm !important; border-radius: 5px !important; background: #050505 !important; border: 1px solid rgba(255, 255, 255, 0.22) !important; color: #ffffff !important; }
-            #view-matches.active .team-name { color: #ffffff !important; font-size: 11pt !important; font-weight: 800 !important; white-space: normal !important; word-break: break-word !important; }
-            #view-matches.active .team-vs { color: #fbbf24 !important; background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.65) !important; padding: 0.5mm 2.6mm !important; border-radius: 4px !important; font-size: 8.8pt !important; font-style: normal !important; font-weight: 900 !important; }
-            #view-matches.active .meta-grid { display: grid !important; grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important; width: 100% !important; min-height: 13mm !important; padding: 2mm 3.2mm !important; margin-top: 0 !important; gap: 2.5mm !important; align-items: center !important; border-radius: 5px !important; background: #050505 !important; border: 1px solid rgba(255, 255, 255, 0.16) !important; }
-            #view-matches.active .meta-label { font-size: 9.2pt !important; color: #ffffff !important; font-weight: 800 !important; margin-bottom: 0.6mm !important; }
-            #view-matches.active .meta-value { font-size: 10.9pt !important; font-weight: 700 !important; color: rgba(226, 232, 240, 0.68) !important; }
-            #view-matches.active .meta-item.meta-time .meta-value { font-size: 9.9pt !important; white-space: nowrap !important; color: rgba(226, 232, 240, 0.68) !important; }
-            #view-dailypower.active #power-display-wrap, #view-completion.active #comp-display-wrap { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 210mm !important; min-height: 297mm !important; max-width: 210mm !important; border: none !important; padding: 4mm 8mm 8mm 8mm !important; margin: 0 auto !important; background: #050505 !important; page-break-after: avoid !important; break-after: avoid !important; }
-            #view-dailypower.active .print-footer, #view-completion.active .print-footer, #view-dailypower.active .signature-line, #view-completion.active .signature-line { display: none !important; }
-            #view-completion.active .support-print-badge { background: transparent !important; border: none !important; font-size: 11pt !important; padding: 1mm 3mm !important; color: #fbbf24 !important; }
-            #view-completion.active .strength-cards-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5mm !important; margin-bottom: 4mm !important; width: 100% !important; align-items: stretch !important; break-inside: avoid !important; }
-            #view-completion.active .strength-card-primary, #view-completion.active .strength-card-actual { background: #050505 !important; border: 2px solid #d4af37 !important; border-top: 4px solid #fbbf24 !important; border-radius: 9px !important; padding: 3mm 4mm !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; text-align: center !important; min-height: 18mm !important; box-shadow: none !important; }
-            #view-completion.active .strength-card-title { color: #fbbf24 !important; font-size: 10.5pt !important; font-weight: 800 !important; margin-bottom: 1.5mm !important; line-height: 1.2 !important; }
-            #view-completion.active .strength-card-value { color: #ffffff !important; font-size: 17pt !important; font-weight: 900 !important; line-height: 1.1 !important; }
-            #view-completion.active .print-table col.col-label { width: 25% !important; }
-            #view-completion.active .print-table col.col-count { width: 13% !important; }
-            #view-completion.active .print-table col.col-names { width: 62% !important; }
-            #view-completion.active .print-table td, #view-completion.active .print-table th { padding: 3mm 3.5mm !important; font-size: 10.5pt !important; line-height: 1.3 !important; font-weight: 800 !important; border: 0.65px solid rgba(255, 255, 255, 0.14) !important; }
-            #view-dailypower.active .print-table td, #view-dailypower.active .print-table th { padding: 4mm 5mm !important; font-size: 12.5pt !important; line-height: 1.35 !important; font-weight: 800 !important; border: 0.65px solid rgba(255, 255, 255, 0.14) !important; }
-            #view-completion.active .print-table, #view-dailypower.active .print-table { border: 1px solid rgba(255, 255, 255, 0.22) !important; }
-            #view-completion.active .print-table thead tr:first-child th, #view-dailypower.active .print-table thead tr:first-child th, #view-completion.active .print-table th, #view-dailypower.active .print-table th { background: #2c3542 !important; color: #fef08a !important; border-color: rgba(255, 255, 255, 0.18) !important; border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important; }
-            #view-completion.active .print-table td, #view-dailypower.active .print-table td { background: #050505 !important; color: #ffffff !important; }
-            #view-completion.active .print-table tr, #view-dailypower.active .print-table tr { break-inside: avoid !important; }
-            #view-documentation.active .doc-slots-hint, #view-documentation.active .doc-page-divider-banner, #view-documentation.active .loc-header, #view-documentation.active .loc-name-bar, #view-documentation.active .loc-page-badge, #view-documentation.active .photo-box-header, #view-documentation.active .general-note-header, #view-documentation.active .action-buttons-grid { display: none !important; }
-            #view-documentation.active .doc-header { padding: 2.5mm 6mm 1.2mm 6mm !important; margin-bottom: 1.2mm !important; }
-            #view-documentation.active .doc-page-one, #view-documentation.active .doc-page-two { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 210mm !important; min-height: 297mm !important; padding: 3mm 7mm 5mm 7mm !important; margin: 0 auto !important; background: #050505 !important; }
-            #view-documentation.active .doc-page-two { break-before: page !important; page-break-before: always !important; }
-            #view-documentation.active .doc-page-two.empty-second-page { display: none !important; }
-            #view-documentation.active .grid-2-meta { display: flex !important; justify-content: center !important; align-items: center !important; gap: 9mm !important; }
-            #view-documentation.active .doc-meta-card .form-group { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 2mm !important; margin-bottom: 0 !important; width: auto !important; }
-            #view-documentation.active .doc-meta-card .form-group label { color: #fbbf24 !important; font-size: 10.5pt !important; font-weight: 900 !important; margin-bottom: 0 !important; width: auto !important; }
-            #view-documentation.active .doc-meta-card .form-group label::after { content: ':' !important; }
-            #view-documentation.active .print-only-field { display: inline-block !important; background: transparent !important; color: #ffffff !important; border: none !important; padding: 0 !important; font-size: 10.5pt !important; font-weight: 900 !important; }
-            #view-documentation.active .notes-group.empty-note, #view-documentation.active .general-note-card.empty-note, #view-documentation.active .photo-box.empty-photo, #view-documentation.active #generalNotesContainer.all-empty { display: none !important; }
-            #view-documentation.active .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 1.4mm !important; margin-bottom: 0 !important; width: 100% !important; }
-            #view-documentation.active .location-card { background: #050505 !important; border: 1.5px solid #0a2447 !important; border-right: 4px solid #fbbf24 !important; border-radius: 7px !important; padding: 1.4mm 3mm !important; margin: 0 !important; overflow: hidden !important; break-inside: avoid !important; }
-            #view-documentation.active .loc-print-inline-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 3mm !important; width: 100% !important; }
-            #view-documentation.active .loc-print-label-col { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 40mm !important; max-width: 40mm !important; overflow: hidden !important; }
-            #view-documentation.active .loc-name-underlined { display: inline-block !important; font-size: 10pt !important; font-weight: 900 !important; color: #fef08a !important; background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.55) !important; border-radius: 12px !important; padding: 0.6mm 3.5mm !important; line-height: 1.2 !important; word-break: break-word !important; width: fit-content !important; }
-            #view-documentation.active .photos-grid-4 { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 2.5mm !important; flex: 1 !important; min-width: 0 !important; }
-            #view-documentation.active .photo-box { border: 2.4px solid #0a2447 !important; padding: 1.1mm !important; border-radius: 6px !important; background: #050505 !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 20.5mm !important; height: 20.5mm !important; min-width: 20.5mm !important; max-width: 20.5mm !important; flex: 0 0 20.5mm !important; overflow: hidden !important; }
-            #view-documentation.active .preview-img { width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; aspect-ratio: 1 / 1 !important; object-fit: cover !important; object-position: center !important; border-radius: 3.5px !important; border: none !important; display: block !important; }
-            #view-documentation.active .notes-group { margin-top: 0.8mm !important; padding-top: 0.8mm !important; border-top: 1px dashed rgba(212, 175, 55, 0.35) !important; }
-            #view-documentation.active .notes-group label { display: none !important; }
-            #view-documentation.active .note-print { display: block !important; font-size: 9pt !important; padding: 0.6mm 2.5mm !important; line-height: 1.2 !important; text-align: right !important; background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 3.5px solid #fbbf24 !important; border-radius: 5px !important; color: #ffffff !important; }
-            #view-documentation.active .note-print .note-prefix, #view-documentation.active .general-note-print .note-prefix { color: #fbbf24 !important; font-weight: 900 !important; }
-            #view-documentation.active #generalNotesContainer { display: flex !important; flex-direction: column !important; gap: 1mm !important; margin-top: 1.2mm !important; width: 100% !important; }
-            #view-documentation.active .general-note-card { background: #050505 !important; border: 1.2px solid rgba(251, 191, 36, 0.5) !important; border-right: 4px solid #fbbf24 !important; border-radius: 7px !important; padding: 1.2mm 3mm !important; margin-bottom: 0 !important; break-inside: avoid !important; }
-            #view-documentation.active .general-note-print { display: block !important; font-size: 9.2pt !important; text-align: right !important; color: #ffffff !important; line-height: 1.2 !important; }
-            #view-documentation.active .doc-closing-page { display: flex !important; flex-direction: column !important; justify-content: space-between !important; width: 210mm !important; height: 297mm !important; max-height: 297mm !important; overflow: hidden !important; break-before: page !important; page-break-before: always !important; padding: 8mm !important; margin: 0 auto !important; background: #050505 !important; }
-            #view-documentation.active .closing-center-box { display: block !important; text-align: center !important; margin: auto 0 !important; padding: 8mm !important; width: 100% !important; }
-            #view-documentation.active .footer-main { text-align: center !important; font-size: 32pt !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.3 !important; width: 100% !important; }
-            #view-documentation.active .footer-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; font-size: 12pt !important; font-weight: 800 !important; color: #fbbf24 !important; border-top: 2px solid #d4af37 !important; padding-top: 3mm !important; }
-        }
+        .om-closing-left-txt { color: #ffffff !important; font-size: 16.5pt !important; font-weight: 900 !important; white-space: nowrap !important; }
     </style>
 </head>
 <body>
     <div id="navTransitionCurtain" class="nav-transition-curtain" aria-hidden="true"></div>
 
-    <div class="container">
+    <div id="pdfProgressOverlay" class="pdf-progress-overlay" role="status" aria-live="polite">
+        <div class="pdf-progress-card">
+            <div class="pdf-ring-wrap">
+                <svg class="pdf-ring-svg" viewBox="0 0 116 116">
+                    <defs>
+                        <linearGradient id="pdfGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fff1be" />
+                            <stop offset="55%" stop-color="#e5c163" />
+                            <stop offset="100%" stop-color="#14b8a6" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="pdf-ring-track" cx="58" cy="58" r="48"></circle>
+                    <circle id="pdfRingFill" class="pdf-ring-fill" cx="58" cy="58" r="48"></circle>
+                </svg>
+                <div class="pdf-ring-center">
+                    <span id="pdfCounterNum" class="pdf-counter-num">0%</span>
+                    <span id="pdfCheckMark" class="pdf-check-mark">✓</span>
+                </div>
+            </div>
+            <div id="pdfStatusTitle" class="pdf-status-title">جارٍ تجهيز ملف PDF...</div>
+            <div id="pdfStatusSub" class="pdf-status-sub">تنسيق الصفحات والخطوط</div>
+        </div>
+    </div>
 
+    <div class="container">
         <div id="view-welcome" class="view active welcome-screen">
             <div class="welcome-gate-card" id="gateCard">
                 <div class="welcome-badge">منظومة التقارير الميدانية</div>
@@ -978,10 +1011,10 @@
                 <div id="matches-note-display"></div>
 
                 <div class="no-print-actions">
-                    <button type="button" class="match-btn-primary" onclick="printStandardReport()">طباعة السجل</button>
+                    <button type="button" class="match-btn-primary" onclick="printStandardReport('جدول المباريات')">طباعة السجل</button>
                     <button type="button" class="match-btn-secondary" onclick="resetView('form-wrap', 'display-wrap')">تعديل البيانات</button>
                 </div>
-                <button type="button" class="btn-pdf-download no-print" onclick="downloadSingleSectionPDF('display-wrap', 'جدول_المباريات.pdf', this)">PDF (تنزيل ملف عمودي مباشر)</button>
+                <button type="button" class="btn-pdf-download no-print" onclick="downloadSingleSectionPDF('display-wrap', 'قوة المهمات والواجبات الخاصة - جدول المباريات.pdf', this, 'جدول المباريات')">PDF (تنزيل ملف عمودي مباشر)</button>
             </div>
         </div>
 
@@ -1070,10 +1103,10 @@
                 <div class="print-footer"><div></div><div class="signature-line">شرطة منطقة الجوف</div></div>
 
                 <div class="no-print-actions">
-                    <button type="button" class="match-btn-primary" onclick="printStandardReport()">طباعة التقرير</button>
+                    <button type="button" class="match-btn-primary" onclick="printStandardReport('النشاط اليومي')">طباعة التقرير</button>
                     <button type="button" class="match-btn-secondary" onclick="resetView('power-form-wrap', 'power-display-wrap')">تعديل البيانات</button>
                 </div>
-                <button type="button" class="btn-pdf-download no-print" onclick="downloadSingleSectionPDF('power-display-wrap', 'النشاط_اليومي.pdf', this)">PDF (تنزيل ملف عمودي مباشر)</button>
+                <button type="button" class="btn-pdf-download no-print" onclick="downloadSingleSectionPDF('power-display-wrap', 'قوة المهمات والواجبات الخاصة - النشاط اليومي.pdf', this, 'النشاط اليومي')">PDF (تنزيل ملف عمودي مباشر)</button>
             </div>
         </div>
 
@@ -1168,15 +1201,16 @@
                 <div class="print-footer"><div></div><div class="signature-line">شرطة منطقة الجوف</div></div>
 
                 <div class="no-print-actions">
-                    <button type="button" class="match-btn-primary" onclick="printStandardReport()">طباعة التقرير</button>
+                    <button type="button" class="match-btn-primary" onclick="printStandardReport('التكميل اليومي')">طباعة التقرير</button>
                     <button type="button" class="match-btn-secondary" onclick="resetView('comp-form-wrap', 'comp-display-wrap')">تعديل البيانات</button>
                 </div>
-                <button type="button" class="btn-pdf-download no-print" onclick="downloadSingleSectionPDF('comp-display-wrap', 'التكميل_اليومي.pdf', this)">PDF (تنزيل ملف عمودي مباشر)</button>
+                <button type="button" class="btn-pdf-download no-print" onclick="downloadSingleSectionPDF('comp-display-wrap', 'قوة المهمات والواجبات الخاصة - التكميل اليومي.pdf', this, 'التكميل اليومي')">PDF (تنزيل ملف عمودي مباشر)</button>
             </div>
         </div>
     </div>
 
     <script>
+        const BASE_DOC_TITLE = 'قوة المهمات والواجبات الخاصة';
         const COMP_CATEGORIES = [
             { key: 'absent', label: 'الغياب' },
             { key: 'leaves', label: 'الإجازة' },
@@ -1190,22 +1224,75 @@
 
         const OFFICIAL_MATCH_LOGO1_KEY = 'aljawf_official_match_logo1_v1';
         const DRAFT_STATE_KEY = 'aljawf_field_draft_v2';
+        const PDF_RING_CIRCUMFERENCE = 2 * Math.PI * 48;
+
+        let pdfProgressTimer = null;
+        let pdfCurrentPercent = 0;
+
+        function setReportDocumentTitle(suffix = '') {
+            document.title = suffix ? `${BASE_DOC_TITLE} - ${suffix}` : BASE_DOC_TITLE;
+        }
+
+        function showPdfProgress(subText = 'تنسيق الصفحات والخطوط') {
+            const overlay = document.getElementById('pdfProgressOverlay');
+            const numEl = document.getElementById('pdfCounterNum');
+            const titleEl = document.getElementById('pdfStatusTitle');
+            const subEl = document.getElementById('pdfStatusSub');
+            if (!overlay) return;
+
+            if (pdfProgressTimer) { clearInterval(pdfProgressTimer); pdfProgressTimer = null; }
+            pdfCurrentPercent = 0;
+            overlay.classList.remove('done');
+            overlay.classList.add('active');
+            if (titleEl) titleEl.textContent = 'جارٍ تجهيز ملف PDF...';
+            if (subEl) subEl.textContent = subText;
+            setPdfProgress(8);
+
+            pdfProgressTimer = setInterval(() => {
+                if (pdfCurrentPercent < 86) {
+                    const step = pdfCurrentPercent < 45 ? 7 : 3;
+                    setPdfProgress(Math.min(86, pdfCurrentPercent + step));
+                }
+            }, 140);
+        }
+
+        function setPdfProgress(pct, subText = null) {
+            pdfCurrentPercent = Math.max(0, Math.min(100, Math.round(pct)));
+            const ring = document.getElementById('pdfRingFill');
+            const numEl = document.getElementById('pdfCounterNum');
+            const subEl = document.getElementById('pdfStatusSub');
+            if (ring) ring.style.strokeDashoffset = String(PDF_RING_CIRCUMFERENCE * (1 - pdfCurrentPercent / 100));
+            if (numEl) numEl.textContent = `${toArabicDigits(pdfCurrentPercent)}%`;
+            if (subText && subEl) subEl.textContent = subText;
+        }
+
+        function finishPdfProgress(success = true) {
+            const overlay = document.getElementById('pdfProgressOverlay');
+            const titleEl = document.getElementById('pdfStatusTitle');
+            const subEl = document.getElementById('pdfStatusSub');
+            if (pdfProgressTimer) { clearInterval(pdfProgressTimer); pdfProgressTimer = null; }
+            if (!overlay) return;
+
+            if (success) {
+                setPdfProgress(100, 'اكتمل التصدير بنجاح');
+                overlay.classList.add('done');
+                if (titleEl) titleEl.textContent = 'تم حفظ PDF بنجاح';
+                setTimeout(() => overlay.classList.remove('active', 'done'), 1150);
+            } else {
+                overlay.classList.remove('active', 'done');
+            }
+        }
 
         function isIOSDevice() {
             return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         }
 
-        function getPdfScale() {
-            return isIOSDevice() ? 1.5 : 2;
-        }
+        function getPdfScale() { return isIOSDevice() ? 1.5 : 2; }
 
         function escapeHtml(text) {
             return String(text)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
         function setForcedPrintOrientation(mode) {
@@ -1221,23 +1308,15 @@
             reader.onload = function(event) {
                 const img = new Image();
                 img.onload = function() {
-                    let width = img.width;
-                    let height = img.height;
+                    let width = img.width, height = img.height;
                     if (width > maxDimension || height > maxDimension) {
-                        if (width > height) {
-                            height = Math.round((height * maxDimension) / width);
-                            width = maxDimension;
-                        } else {
-                            width = Math.round((width * maxDimension) / height);
-                            height = maxDimension;
-                        }
+                        if (width > height) { height = Math.round((height * maxDimension) / width); width = maxDimension; }
+                        else { width = Math.round((width * maxDimension) / height); height = maxDimension; }
                     }
                     const canvas = document.createElement('canvas');
-                    canvas.width = width;
-                    canvas.height = height;
+                    canvas.width = width; canvas.height = height;
                     canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-                    const outputType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-                    callback(canvas.toDataURL(outputType, quality));
+                    callback(canvas.toDataURL(file.type === 'image/png' ? 'image/png' : 'image/jpeg', quality));
                 };
                 img.onerror = () => callback(event.target.result);
                 img.src = event.target.result;
@@ -1275,61 +1354,38 @@
                     const img = box.querySelector('.preview-img');
                     const hasImg = img && img.getAttribute('src') && img.getAttribute('src').trim() !== '';
                     box.classList.toggle('empty-photo', !hasImg);
-                    if (!hasImg) {
-                        box.style.setProperty('display', 'none', 'important');
-                        return;
-                    }
+                    if (!hasImg) { box.style.setProperty('display', 'none', 'important'); return; }
                     box.style.setProperty('display', 'flex', 'important');
-                    box.style.setProperty('width', '78px', 'important');
-                    box.style.setProperty('height', '78px', 'important');
-                    box.style.setProperty('min-width', '78px', 'important');
-                    box.style.setProperty('max-width', '78px', 'important');
-                    box.style.setProperty('flex', '0 0 78px', 'important');
-                    box.style.setProperty('border', '2.4px solid #0a2447', 'important');
+                    box.style.setProperty('width', '92px', 'important');
+                    box.style.setProperty('height', '92px', 'important');
+                    box.style.setProperty('min-width', '92px', 'important');
+                    box.style.setProperty('max-width', '92px', 'important');
+                    box.style.setProperty('flex', '0 0 92px', 'important');
+                    box.style.setProperty('border', '2.8px solid #0a2447', 'important');
                     box.style.setProperty('padding', '4px', 'important');
                     box.style.setProperty('background', '#050505', 'important');
                     box.style.setProperty('overflow', 'hidden', 'important');
                     img.style.setProperty('display', 'block', 'important');
                     img.style.setProperty('width', '100%', 'important');
                     img.style.setProperty('height', '100%', 'important');
-                    img.style.setProperty('max-width', '100%', 'important');
-                    img.style.setProperty('max-height', '100%', 'important');
-                    img.style.setProperty('aspect-ratio', '1 / 1', 'important');
                     img.style.setProperty('object-fit', 'cover', 'important');
                     img.style.setProperty('object-position', 'center', 'important');
                 });
                 const labelCol = card.querySelector('.loc-print-label-col');
                 if (labelCol) {
-                    labelCol.style.setProperty('flex', filledBoxes.length === 1 ? '0 0 144px' : '0 0 150px', 'important');
-                    labelCol.style.setProperty('max-width', filledBoxes.length === 1 ? '144px' : '150px', 'important');
+                    labelCol.style.setProperty('flex', filledBoxes.length === 1 ? '0 0 164px' : '0 0 170px', 'important');
+                    labelCol.style.setProperty('max-width', filledBoxes.length === 1 ? '164px' : '170px', 'important');
                 }
             });
         }
 
         function clearDocumentationExportInlineStyles() {
             document.querySelectorAll('#view-documentation .photos-grid-4, #view-documentation .loc-print-label-col, #view-documentation .photo-box, #view-documentation .preview-img').forEach(el => {
-                el.style.removeProperty('display');
-                el.style.removeProperty('flex-wrap');
-                el.style.removeProperty('align-items');
-                el.style.removeProperty('justify-content');
-                el.style.removeProperty('gap');
-                el.style.removeProperty('flex');
-                el.style.removeProperty('width');
-                el.style.removeProperty('height');
-                el.style.removeProperty('min-width');
-                el.style.removeProperty('max-width');
-                el.style.removeProperty('max-height');
-                el.style.removeProperty('aspect-ratio');
-                el.style.removeProperty('border');
-                el.style.removeProperty('padding');
-                el.style.removeProperty('background');
-                el.style.removeProperty('overflow');
-                el.style.removeProperty('object-fit');
-                el.style.removeProperty('object-position');
+                el.removeAttribute('style');
             });
         }
 
-        window.downloadSingleSectionPDF = async function(elementId, filename, btnEl) {
+        window.downloadSingleSectionPDF = async function(elementId, filename, btnEl, titleSuffix = '') {
             if (!ensurePdfLibrariesLoaded()) return;
             const target = document.getElementById(elementId);
             if (!target) return;
@@ -1337,19 +1393,15 @@
             const isMatches = elementId === 'display-wrap';
             const originalText = btnEl ? btnEl.textContent : '';
             if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'جارٍ تجهيز ملف PDF...'; }
+            setReportDocumentTitle(titleSuffix);
+            showPdfProgress('معالجة الجدول والعناوين');
 
             const tempWrapper = document.createElement('div');
             tempWrapper.className = isMatches
                 ? 'view active is-exporting-pdf exporting-portrait exporting-matches'
                 : 'view active is-exporting-pdf exporting-portrait';
             if (isMatches) tempWrapper.id = 'view-matches';
-            tempWrapper.style.position = 'fixed';
-            tempWrapper.style.left = '-9999px';
-            tempWrapper.style.top = '0';
-            tempWrapper.style.width = '794px';
-            tempWrapper.style.zIndex = '-1';
-            tempWrapper.style.direction = 'rtl';
-            tempWrapper.style.background = '#050505';
+            tempWrapper.style.cssText = 'position:fixed;left:-9999px;top:0;width:794px;z-index:-1;direction:rtl;background:#050505;';
 
             try {
                 await document.fonts.ready;
@@ -1363,6 +1415,7 @@
                 document.body.appendChild(tempWrapper);
 
                 await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+                setPdfProgress(55, 'تصوير الصفحة بجودة عالية');
 
                 const canvas = await html2canvas(clone, {
                     scale: isMatches ? (isIOSDevice() ? 1.25 : 1.75) : getPdfScale(),
@@ -1373,52 +1426,43 @@
                     logging: false
                 });
 
+                setPdfProgress(90, 'إنشاء ملف PDF');
                 const { jsPDF } = window.jspdf;
-                const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-                const pageWidthMm = 210;
-                const pageHeightMm = 297;
+                const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', title: `${BASE_DOC_TITLE}${titleSuffix ? ' - ' + titleSuffix : ''}` });
+                const pageWidthMm = 210, pageHeightMm = 297;
                 const renderedHeightMm = (canvas.height * pageWidthMm) / canvas.width;
 
                 pdf.setFillColor(5, 5, 5);
                 pdf.rect(0, 0, pageWidthMm, pageHeightMm, 'F');
 
                 if (!isMatches || renderedHeightMm <= pageHeightMm) {
-                    const imgData = canvas.toDataURL('image/jpeg', 0.96);
-                    pdf.addImage(imgData, 'JPEG', 0, 0, pageWidthMm, isMatches ? renderedHeightMm : Math.min(renderedHeightMm, pageHeightMm));
+                    pdf.addImage(canvas.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, pageWidthMm, isMatches ? renderedHeightMm : Math.min(renderedHeightMm, pageHeightMm));
                 } else {
                     const pageHeightPx = Math.floor((canvas.width * pageHeightMm) / pageWidthMm);
-                    let offsetY = 0;
-                    let pageIndex = 0;
+                    let offsetY = 0, pageIndex = 0;
                     while (offsetY < canvas.height) {
                         const sliceH = Math.min(pageHeightPx, canvas.height - offsetY);
                         const sliceCanvas = document.createElement('canvas');
-                        sliceCanvas.width = canvas.width;
-                        sliceCanvas.height = sliceH;
+                        sliceCanvas.width = canvas.width; sliceCanvas.height = sliceH;
                         const ctx = sliceCanvas.getContext('2d');
-                        ctx.fillStyle = '#050505';
-                        ctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+                        ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
                         ctx.drawImage(canvas, 0, offsetY, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
-
-                        if (pageIndex > 0) {
-                            pdf.addPage('a4', 'portrait');
-                            pdf.setFillColor(5, 5, 5);
-                            pdf.rect(0, 0, pageWidthMm, pageHeightMm, 'F');
-                        }
-                        const sliceHeightMm = (sliceH * pageWidthMm) / canvas.width;
-                        pdf.addImage(sliceCanvas.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, pageWidthMm, sliceHeightMm);
-
-                        offsetY += sliceH;
-                        pageIndex++;
+                        if (pageIndex > 0) { pdf.addPage('a4', 'portrait'); pdf.setFillColor(5, 5, 5); pdf.rect(0, 0, pageWidthMm, pageHeightMm, 'F'); }
+                        pdf.addImage(sliceCanvas.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, pageWidthMm, (sliceH * pageWidthMm) / canvas.width);
+                        offsetY += sliceH; pageIndex++;
                     }
                 }
 
                 pdf.save(filename);
+                finishPdfProgress(true);
             } catch (err) {
                 console.error(err);
+                finishPdfProgress(false);
                 alert('حدث خطأ أثناء إنشاء ملف PDF.');
             } finally {
                 tempWrapper.remove();
                 document.body.classList.remove('is-exporting-pdf', 'exporting-portrait', 'exporting-matches');
+                setReportDocumentTitle('');
                 if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText; }
             }
         };
@@ -1431,17 +1475,13 @@
 
             const originalText = btnEl ? btnEl.textContent : '';
             if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'جارٍ تجهيز ملف PDF...'; }
+            setReportDocumentTitle('التقرير المصور');
+            showPdfProgress('تجهيز صفحات التقرير المصور');
 
             const tempWrapper = document.createElement('div');
             tempWrapper.className = 'view active is-exporting-pdf exporting-portrait';
             tempWrapper.id = 'view-documentation';
-            tempWrapper.style.position = 'fixed';
-            tempWrapper.style.left = '-9999px';
-            tempWrapper.style.top = '0';
-            tempWrapper.style.width = '794px';
-            tempWrapper.style.zIndex = '-1';
-            tempWrapper.style.direction = 'rtl';
-            tempWrapper.style.background = '#050505';
+            tempWrapper.style.cssText = 'position:fixed;left:-9999px;top:0;width:794px;z-index:-1;direction:rtl;background:#050505;';
             document.body.appendChild(tempWrapper);
 
             document.body.classList.add('is-exporting-pdf', 'exporting-portrait');
@@ -1457,42 +1497,36 @@
                 pages.push(document.getElementById('docClosingPage'));
 
                 const { jsPDF } = window.jspdf;
-                const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', title: `${BASE_DOC_TITLE} - التقرير المصور` });
 
                 for (let i = 0; i < pages.length; i++) {
                     const pageEl = pages[i];
                     if (!pageEl) continue;
+                    setPdfProgress(15 + Math.round(((i + 0.5) / pages.length) * 75), `صفحة ${toArabicDigits(i + 1)} من ${toArabicDigits(pages.length)}`);
                     tempWrapper.innerHTML = '';
                     const clone = pageEl.cloneNode(true);
                     clone.querySelectorAll('.no-print, .btn-pdf-download, .btn-doc-print').forEach(n => n.remove());
                     tempWrapper.appendChild(clone);
                     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-                    const canvas = await html2canvas(clone, {
-                        scale: getPdfScale(),
-                        useCORS: true,
-                        backgroundColor: '#050505',
-                        width: 794,
-                        height: 1123,
-                        windowWidth: 794,
-                        windowHeight: 1123
-                    });
-                    const imgData = canvas.toDataURL('image/jpeg', 0.94);
+                    const canvas = await html2canvas(clone, { scale: getPdfScale(), useCORS: true, backgroundColor: '#050505', width: 794, height: 1123, windowWidth: 794, windowHeight: 1123 });
                     if (i > 0) pdf.addPage('a4', 'portrait');
-                    pdf.setFillColor(5, 5, 5);
-                    pdf.rect(0, 0, 210, 297, 'F');
-                    pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+                    pdf.setFillColor(5, 5, 5); pdf.rect(0, 0, 210, 297, 'F');
+                    pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 210, 297);
                 }
 
-                pdf.save('تقرير_التوثيق_المصور.pdf');
+                pdf.save('قوة المهمات والواجبات الخاصة - التقرير المصور.pdf');
+                finishPdfProgress(true);
             } catch (err) {
                 console.error(err);
+                finishPdfProgress(false);
                 alert('حدث خطأ أثناء إنشاء ملف PDF للتوثيق.');
             } finally {
                 tempWrapper.remove();
                 clearDocumentationExportInlineStyles();
                 document.body.classList.remove('is-exporting-pdf', 'exporting-portrait');
                 cleanupPrintClasses();
+                setReportDocumentTitle('');
                 if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText; }
             }
         };
@@ -1503,57 +1537,44 @@
 
             const originalText = btnEl ? btnEl.textContent : '';
             if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'جارٍ تجهيز PDF أفقي...'; }
+            setReportDocumentTitle('توثيق المباراة');
+            showPdfProgress('تجهيز شرائح المباراة الأفقية');
 
             const tempWrapper = document.createElement('div');
             tempWrapper.className = 'is-exporting-pdf exporting-landscape';
-            tempWrapper.style.position = 'fixed';
-            tempWrapper.style.left = '-9999px';
-            tempWrapper.style.top = '0';
-            tempWrapper.style.width = '1122px';
-            tempWrapper.style.zIndex = '-1';
-            tempWrapper.style.direction = 'rtl';
-            tempWrapper.style.background = '#050505';
+            tempWrapper.style.cssText = 'position:fixed;left:-9999px;top:0;width:1122px;z-index:-1;direction:rtl;background:#050505;';
             document.body.appendChild(tempWrapper);
 
             try {
                 await document.fonts.ready;
                 const originalSlides = Array.from(document.querySelectorAll('#officialMatchPrintDeck .om-slide'));
-                if (originalSlides.length === 0) { alert('لا توجد شرائح لتصديرها.'); return; }
+                if (originalSlides.length === 0) { finishPdfProgress(false); alert('لا توجد شرائح لتصديرها.'); return; }
 
                 const { jsPDF } = window.jspdf;
-                const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+                const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', title: `${BASE_DOC_TITLE} - توثيق المباراة` });
 
                 for (let i = 0; i < originalSlides.length; i++) {
+                    setPdfProgress(15 + Math.round(((i + 0.5) / originalSlides.length) * 75), `شريحة ${toArabicDigits(i + 1)} من ${toArabicDigits(originalSlides.length)}`);
                     tempWrapper.innerHTML = '';
                     const clone = originalSlides[i].cloneNode(true);
-                    clone.style.setProperty('width', '1122px', 'important');
-                    clone.style.setProperty('height', '794px', 'important');
-                    clone.style.setProperty('min-width', '1122px', 'important');
-                    clone.style.setProperty('min-height', '794px', 'important');
-                    clone.style.setProperty('margin', '0', 'important');
-                    clone.style.setProperty('display', 'flex', 'important');
-                    clone.style.setProperty('flex-direction', 'column', 'important');
-                    clone.style.setProperty('justify-content', 'space-between', 'important');
-                    clone.style.setProperty('padding', '42px 56px', 'important');
-                    clone.style.setProperty('position', 'relative', 'important');
-                    clone.style.setProperty('overflow', 'hidden', 'important');
-                    clone.style.setProperty('box-sizing', 'border-box', 'important');
+                    clone.style.cssText = 'width:1122px!important;height:794px!important;min-width:1122px!important;min-height:794px!important;margin:0!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;padding:42px 56px!important;position:relative!important;overflow:hidden!important;box-sizing:border-box!important;';
                     tempWrapper.appendChild(clone);
-
                     await new Promise(r => setTimeout(r, 100));
 
                     const canvas = await html2canvas(clone, { scale: getPdfScale(), useCORS: true, allowTaint: true, backgroundColor: '#050505', width: 1122, height: 794, windowWidth: 1122, windowHeight: 794 });
-                    const imgData = canvas.toDataURL('image/jpeg', 0.94);
                     if (i > 0) pdf.addPage('a4', 'landscape');
-                    pdf.addImage(imgData, 'JPEG', 0, 0, 297, 210);
+                    pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 297, 210);
                 }
 
-                pdf.save('توثيق_المباراة_أفقي.pdf');
+                pdf.save('قوة المهمات والواجبات الخاصة - توثيق المباراة.pdf');
+                finishPdfProgress(true);
             } catch (err) {
                 console.error(err);
+                finishPdfProgress(false);
                 alert('حدث خطأ أثناء إنشاء ملف PDF لتوثيق المباراة.');
             } finally {
                 tempWrapper.remove();
+                setReportDocumentTitle('');
                 if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText; }
             }
         };
@@ -1578,30 +1599,24 @@
 
         function collectMatchEntriesData() {
             return Array.from(document.querySelectorAll('#entries-container .match-entry')).map(el => ({
-                t1: el.querySelector('.inp-t1')?.value || '',
-                t2: el.querySelector('.inp-t2')?.value || '',
-                game: el.querySelector('.inp-game')?.value || '',
-                grade: el.querySelector('.inp-grade')?.value || '',
-                time: el.querySelector('.inp-time')?.value || '',
-                location: el.querySelector('.inp-location')?.value || ''
+                t1: el.querySelector('.inp-t1')?.value || '', t2: el.querySelector('.inp-t2')?.value || '',
+                game: el.querySelector('.inp-game')?.value || '', grade: el.querySelector('.inp-grade')?.value || '',
+                time: el.querySelector('.inp-time')?.value || '', location: el.querySelector('.inp-location')?.value || ''
             }));
         }
 
         window.saveDraftState = function() {
             try {
-                const compCounts = {};
-                const compNames = {};
+                const compCounts = {}, compNames = {};
                 COMP_CATEGORIES.forEach(cat => {
                     compCounts[cat.key] = parseInt(document.getElementById(`count-${cat.key}`)?.value, 10) || 0;
                     compNames[cat.key] = Array.from(document.querySelectorAll(`.name-field-${cat.key}`)).map(i => i.value);
                 });
-
                 const draft = {
                     compTotal: document.getElementById('comp-total')?.value ?? '100',
                     compSupport: document.getElementById('comp-support')?.value ?? '0',
                     compNote: document.getElementById('comp-note-input')?.value || '',
-                    compCounts,
-                    compNames,
+                    compCounts, compNames,
                     powerViolators: document.getElementById('power-violators')?.value ?? '0',
                     powerTraffic: document.getElementById('power-traffic')?.value ?? '0',
                     powerPublic: document.getElementById('power-public')?.value ?? '0',
@@ -1627,25 +1642,19 @@
                 if (!raw) return;
                 const d = JSON.parse(raw);
                 if (!d || typeof d !== 'object') return;
-
                 if (d.compTotal !== undefined) document.getElementById('comp-total').value = d.compTotal;
                 if (d.compSupport !== undefined) document.getElementById('comp-support').value = d.compSupport;
-
                 if (d.compCounts) {
                     Object.keys(d.compCounts).forEach(cat => {
                         const cntEl = document.getElementById(`count-${cat}`);
                         if (cntEl) {
-                            cntEl.value = d.compCounts[cat];
-                            updateNameInputs(cat);
+                            cntEl.value = d.compCounts[cat]; updateNameInputs(cat);
                             const savedNames = (d.compNames && d.compNames[cat]) || [];
-                            document.querySelectorAll(`.name-field-${cat}`).forEach((inp, idx) => {
-                                if (savedNames[idx] !== undefined) inp.value = savedNames[idx];
-                            });
+                            document.querySelectorAll(`.name-field-${cat}`).forEach((inp, idx) => { if (savedNames[idx] !== undefined) inp.value = savedNames[idx]; });
                         }
                     });
                 }
                 calculateActualStrength();
-
                 if (d.compNote) { document.getElementById('comp-note-input').value = d.compNote; document.getElementById('comp-note-box').style.display = 'block'; document.getElementById('comp-note-btn').style.display = 'none'; }
                 if (d.powerViolators !== undefined) document.getElementById('power-violators').value = d.powerViolators;
                 if (d.powerTraffic !== undefined) document.getElementById('power-traffic').value = d.powerTraffic;
@@ -1656,7 +1665,6 @@
                 if (d.powerCustomName !== undefined) document.getElementById('power-custom-name').value = d.powerCustomName;
                 if (d.powerCustomCount !== undefined) document.getElementById('power-custom-count').value = d.powerCustomCount;
                 if (d.powerNote) { document.getElementById('power-note-input').value = d.powerNote; document.getElementById('power-note-box').style.display = 'block'; document.getElementById('power-note-btn').style.display = 'none'; }
-
                 if (Array.isArray(d.matchesEntries) && d.matchesEntries.length > 0) {
                     while (document.querySelectorAll('#entries-container .match-entry').length < d.matchesEntries.length) window.addEntry();
                     document.querySelectorAll('#entries-container .match-entry').forEach((el, idx) => {
@@ -1670,7 +1678,6 @@
                         if (el.querySelector('.inp-location')) el.querySelector('.inp-location').value = item.location || '';
                     });
                 }
-
                 if (d.matchesNote) { document.getElementById('matches-note-input').value = d.matchesNote; document.getElementById('matches-note-box').style.display = 'block'; document.getElementById('matches-note-btn').style.display = 'none'; }
                 if (d.omTeam1 !== undefined) document.getElementById('om-team1').value = d.omTeam1;
                 if (d.omTeam2 !== undefined) document.getElementById('om-team2').value = d.omTeam2;
@@ -1679,61 +1686,39 @@
         }
 
         ['input', 'change'].forEach(evt => {
-            document.addEventListener(evt, e => {
-                if (e.target && e.target.matches('input, select, textarea')) window.saveDraftState();
-            });
+            document.addEventListener(evt, e => { if (e.target && e.target.matches('input, select, textarea')) window.saveDraftState(); });
         });
 
         window.toggleNoteBox = function(sectionKey) {
-            const box = document.getElementById(`${sectionKey}-note-box`);
-            const btn = document.getElementById(`${sectionKey}-note-btn`);
-            const input = document.getElementById(`${sectionKey}-note-input`);
+            const box = document.getElementById(`${sectionKey}-note-box`), btn = document.getElementById(`${sectionKey}-note-btn`), input = document.getElementById(`${sectionKey}-note-input`);
             if (!box) return;
             const isHidden = box.style.display === 'none' || box.style.display === '';
-            if (isHidden) {
-                box.style.display = 'block';
-                if (btn) btn.style.display = 'none';
-                if (input) input.focus();
-            } else {
-                if (input) input.value = '';
-                box.style.display = 'none';
-                if (btn) btn.style.display = 'inline-flex';
-            }
+            if (isHidden) { box.style.display = 'block'; if (btn) btn.style.display = 'none'; if (input) input.focus(); }
+            else { if (input) input.value = ''; box.style.display = 'none'; if (btn) btn.style.display = 'inline-flex'; }
             window.saveDraftState();
         };
 
         function renderNoteSection(sectionKey, displayElementId) {
-            const target = document.getElementById(displayElementId);
-            const input = document.getElementById(`${sectionKey}-note-input`);
+            const target = document.getElementById(displayElementId), input = document.getElementById(`${sectionKey}-note-input`);
             if (!target) return;
             const noteValue = input ? input.value.trim() : '';
-            target.innerHTML = noteValue
-                ? `<div class="print-note-box"><div class="print-note-title">ملاحظة</div><div class="print-note-content">${escapeHtml(noteValue)}</div></div>`
-                : '';
+            target.innerHTML = noteValue ? `<div class="print-note-box"><div class="print-note-title">ملاحظة</div><div class="print-note-content">${escapeHtml(noteValue)}</div></div>` : '';
         }
 
-        let viewTransitionTimer = null;
-        let curtainTimer = null;
-
+        let viewTransitionTimer = null, curtainTimer = null;
         function performViewSwitch(viewId, isBack) {
-            const currentView = document.querySelector('.view.active');
-            const targetView = document.getElementById(viewId);
+            const currentView = document.querySelector('.view.active'), targetView = document.getElementById(viewId);
             if (!targetView || currentView === targetView) return;
-
             if (viewTransitionTimer) { clearTimeout(viewTransitionTimer); viewTransitionTimer = null; }
             document.querySelectorAll('.view.leaving').forEach(v => v.classList.remove('leaving', 'nav-back-anim'));
-
             if (currentView) {
-                currentView.classList.remove('active', 'nav-back-anim');
-                currentView.classList.add('leaving');
+                currentView.classList.remove('active', 'nav-back-anim'); currentView.classList.add('leaving');
                 if (isBack) currentView.classList.add('nav-back-anim');
                 viewTransitionTimer = setTimeout(() => currentView.classList.remove('leaving', 'nav-back-anim'), 340);
             }
-
             targetView.classList.remove('nav-back-anim');
             if (isBack) targetView.classList.add('nav-back-anim');
             targetView.classList.add('active');
-
             window.scrollTo({ top: 0, behavior: 'instant' });
             setForcedPrintOrientation(viewId === 'view-official-match' ? 'landscape' : 'portrait');
         }
@@ -1742,46 +1727,29 @@
             window.closeHijriPopover();
             const curtain = document.getElementById('navTransitionCurtain');
             const applySwitch = () => {
-                if (typeof document.startViewTransition === 'function' && !isIOSDevice()) {
-                    document.startViewTransition(() => performViewSwitch(viewId, isBack));
-                } else {
-                    performViewSwitch(viewId, isBack);
-                }
+                if (typeof document.startViewTransition === 'function' && !isIOSDevice()) document.startViewTransition(() => performViewSwitch(viewId, isBack));
+                else performViewSwitch(viewId, isBack);
             };
-
             if (curtain) {
                 if (curtainTimer) clearTimeout(curtainTimer);
-                curtain.classList.add('active');
-                applySwitch();
+                curtain.classList.add('active'); applySwitch();
                 curtainTimer = setTimeout(() => curtain.classList.remove('active'), 240);
-            } else {
-                applySwitch();
-            }
+            } else applySwitch();
         };
 
         let lastHijriLabel = '';
         function updateClockAndDate() {
             const now = new Date();
-            const seconds = now.getSeconds();
-            const minutes = now.getMinutes();
-            const hours = now.getHours();
-
-            const secondHand = document.getElementById('second-hand');
-            const minuteHand = document.getElementById('minute-hand');
-            const hourHand = document.getElementById('hour-hand');
-
-            if (secondHand) secondHand.style.transform = `rotate(${(seconds / 60) * 360}deg)`;
-            if (minuteHand) minuteHand.style.transform = `rotate(${((minutes / 60) * 360) + ((seconds / 60) * 6)}deg)`;
-            if (hourHand) hourHand.style.transform = `rotate(${(((hours % 12) / 12) * 360) + ((minutes / 60) * 30)}deg)`;
-
-            const timeArabic = now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            const s = now.getSeconds(), m = now.getMinutes(), h = now.getHours();
+            const sh = document.getElementById('second-hand'), mh = document.getElementById('minute-hand'), hh = document.getElementById('hour-hand');
+            if (sh) sh.style.transform = `rotate(${(s / 60) * 360}deg)`;
+            if (mh) mh.style.transform = `rotate(${((m / 60) * 360) + ((s / 60) * 6)}deg)`;
+            if (hh) hh.style.transform = `rotate(${(((h % 12) / 12) * 360) + ((m / 60) * 30)}deg)`;
             const hubTimeEl = document.getElementById('hub-digital-time');
-            if (hubTimeEl) hubTimeEl.textContent = timeArabic;
-
-            const h = gregorianToHijriParts(now);
-            const monthName = (HIJRI_MONTHS.find(m => m.num === h.month) || { name: '' }).name;
-            const hijriText = `${toArabicDigits(h.day)} ${monthName} ${toArabicDigits(h.year)} هـ`;
-
+            if (hubTimeEl) hubTimeEl.textContent = now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            const hj = gregorianToHijriParts(now);
+            const monthName = (HIJRI_MONTHS.find(x => x.num === hj.month) || { name: '' }).name;
+            const hijriText = `${toArabicDigits(hj.day)} ${monthName} ${toArabicDigits(hj.year)} هـ`;
             if (hijriText !== lastHijriLabel) {
                 lastHijriLabel = hijriText;
                 const hubChip = document.getElementById('hub-hijri-chip');
@@ -1790,23 +1758,11 @@
         }
         setInterval(updateClockAndDate, 1000);
 
-        const CAMERA_OUTLINE_SVG = `
-            <svg class="om-camera-icon" viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M6 15 H18 L23 8 H41 L46 15 H58 V46 H6 Z"/>
-                <circle cx="32" cy="30" r="10"/>
-                <circle cx="32" cy="30" r="5"/>
-                <rect x="48" y="19" width="5" height="3"/>
-            </svg>
-        `;
-
-        let officialLogo1Src = '';
-        let officialSlideCounter = 0;
+        const CAMERA_OUTLINE_SVG = `<svg class="om-camera-icon" viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 15 H18 L23 8 H41 L46 15 H58 V46 H6 Z"/><circle cx="32" cy="30" r="10"/><circle cx="32" cy="30" r="5"/><rect x="48" y="19" width="5" height="3"/></svg>`;
+        let officialLogo1Src = '', officialSlideCounter = 0;
 
         function syncOfficialLogoUI() {
-            const thumb = document.getElementById('om-logo1-thumb');
-            const status = document.getElementById('om-logo1-status');
-            const addBtn = document.getElementById('om-logo1-add-btn');
-            const delBtn = document.getElementById('om-logo1-del-btn');
+            const thumb = document.getElementById('om-logo1-thumb'), status = document.getElementById('om-logo1-status'), addBtn = document.getElementById('om-logo1-add-btn'), delBtn = document.getElementById('om-logo1-del-btn');
             if (officialLogo1Src) {
                 if (thumb) { thumb.src = officialLogo1Src; thumb.style.display = 'block'; }
                 if (status) status.textContent = 'تم إضافة شعار القسم بنجاح ✓';
@@ -1820,11 +1776,7 @@
             }
         }
 
-        function initOfficialMatchLogos() {
-            try { officialLogo1Src = localStorage.getItem(OFFICIAL_MATCH_LOGO1_KEY) || ''; } catch (e) {}
-            syncOfficialLogoUI();
-        }
-
+        function initOfficialMatchLogos() { try { officialLogo1Src = localStorage.getItem(OFFICIAL_MATCH_LOGO1_KEY) || ''; } catch (e) {} syncOfficialLogoUI(); }
         window.handleOfficialLogoUpload = function(input) {
             const file = input.files && input.files[0];
             if (!file) return;
@@ -1834,7 +1786,6 @@
                 syncOfficialLogoUI();
             });
         };
-
         window.removeOfficialLogo = function() {
             officialLogo1Src = '';
             const input = document.getElementById('om-logo1-input');
@@ -1851,18 +1802,10 @@
             let slotsHtml = '';
             for (let i = 1; i <= 4; i++) {
                 const slotKey = `${slideId}_${i}`;
-                slotsHtml += `
-                    <div class="official-photo-slot">
-                        <div class="photo-box-header"><span>صورة ${toArabicDigits(i)}</span><button type="button" class="btn-clear-img" onclick="clearMediaSlot('${slotKey}')">تفريغ</button></div>
-                        <label class="upload-label" id="${slotKey}_lbl" for="${slotKey}_file"><span class="upload-plus-sign">+</span></label>
-                        <input type="file" id="${slotKey}_file" accept="image/*" style="display:none" onchange="handleMediaUpload(this, '${slotKey}')">
-                        <img id="${slotKey}_img" class="preview-img" alt="صورة ${i}">
-                    </div>
-                `;
+                slotsHtml += `<div class="official-photo-slot"><div class="photo-box-header"><span>صورة ${toArabicDigits(i)}</span><button type="button" class="btn-clear-img" onclick="clearMediaSlot('${slotKey}')">تفريغ</button></div><label class="upload-label" id="${slotKey}_lbl" for="${slotKey}_file"><span class="upload-plus-sign">+</span></label><input type="file" id="${slotKey}_file" accept="image/*" style="display:none" onchange="handleMediaUpload(this, '${slotKey}')"><img id="${slotKey}_img" class="preview-img" alt="صورة ${i}"></div>`;
             }
             const card = document.createElement('div');
-            card.className = 'official-slide-card';
-            card.id = slideId;
+            card.className = 'official-slide-card'; card.id = slideId;
             card.innerHTML = `<div class="official-slide-header"><span class="official-slide-badge">صفحة الصور ${toArabicDigits(currentCount)}</span><button type="button" class="btn-delete" onclick="removeOfficialMatchSlide('${slideId}')">حذف الصفحة</button></div><div class="official-grid-2x2">${slotsHtml}</div>`;
             container.appendChild(card);
             renumberOfficialSlides();
@@ -1892,8 +1835,7 @@
 
             let html = `<div class="om-slide">${coverLogosHtml}<div class="om-cover-center"><div class="om-cover-main-title">تقرير مصور</div><div class="om-cover-sub-title">قوة المهمات والواجبات الخاصة</div><div class="om-cover-teams">${escapeHtml(t1)} <span class="vs-badge">VS</span> ${escapeHtml(t2)}</div><div class="om-cover-stadium">${escapeHtml(stadium)}</div></div><div class="om-cover-bottom-bar"><span class="om-cover-effort-label">توثيق الجهود</span></div></div>`;
 
-            const slideCards = Array.from(document.querySelectorAll('#officialMatchSlidesContainer .official-slide-card'));
-            slideCards.forEach((card, index) => {
+            Array.from(document.querySelectorAll('#officialMatchSlidesContainer .official-slide-card')).forEach((card, index) => {
                 const imgs = Array.from(card.querySelectorAll('.preview-img'));
                 const gridItemsHtml = imgs.map(img => {
                     const src = img.getAttribute('src');
@@ -1909,6 +1851,7 @@
         }
 
         window.printOfficialMatchReport = function() {
+            setReportDocumentTitle('توثيق المباراة');
             setForcedPrintOrientation('landscape');
             document.documentElement.classList.add('printing-official-match');
             document.body.classList.add('printing-official-match');
@@ -1916,7 +1859,8 @@
             window.print();
         };
 
-        window.printStandardReport = function() {
+        window.printStandardReport = function(suffix = '') {
+            setReportDocumentTitle(suffix);
             setForcedPrintOrientation('portrait');
             window.print();
         };
@@ -1935,8 +1879,7 @@
             const currentCount = container.querySelectorAll('.match-entry').length + 1;
             const entryId = `entry-${entryCount}`;
             const div = document.createElement('div');
-            div.className = 'match-entry';
-            div.id = entryId;
+            div.className = 'match-entry'; div.id = entryId;
             div.innerHTML = `
                 <div class="match-entry-header"><h3 class="match-entry-title">المباراة ${currentCount}</h3><button type="button" class="btn-delete-match" onclick="removeMatchEntry('${entryId}')">حذف المباراة</button></div>
                 <div class="form-row"><div class="form-group"><label>الفريق الأول (المستضيف)</label><input type="text" class="inp-t1" placeholder="اسم الفريق الأول"></div><div class="form-group"><label>الفريق الثاني (الضيف)</label><input type="text" class="inp-t2" placeholder="اسم الفريق الثاني"></div></div>
@@ -1958,9 +1901,7 @@
             const globalDay = document.getElementById('matches-day').value || '---';
             const globalDate = document.getElementById('matchesHijriDateDisplay').value || '---';
             const entries = document.getElementsByClassName('match-entry');
-
             document.getElementById('global-banner-area').innerHTML = `<div class="global-date-banner"><span><span class="date-lbl">اليوم:</span> <span class="date-val">${escapeHtml(globalDay)}</span></span><span><span class="date-lbl">التاريخ:</span> <span class="date-val">${escapeHtml(globalDate)}</span></span></div>`;
-
             const cardsArea = document.getElementById('cards-area');
             const fragment = document.createDocumentFragment();
             for (const el of entries) {
@@ -1971,14 +1912,12 @@
                 const t2 = el.querySelector('.inp-t2').value || 'فريق ب';
                 const grade = el.querySelector('.inp-grade').value || '---';
                 const loc = el.querySelector('.inp-location').value || '---';
-
                 const card = document.createElement('div');
                 card.className = 'match-card';
                 card.innerHTML = `<div class="teams-display"><div class="team-name">${escapeHtml(t1)}</div><div class="team-vs">VS</div><div class="team-name">${escapeHtml(t2)}</div></div><div class="meta-grid"><div class="meta-item"><span class="meta-label">اللعبة</span><span class="meta-value">${escapeHtml(game)}</span></div><div class="meta-item"><span class="meta-label">الدرجة</span><span class="meta-value">${escapeHtml(grade)}</span></div><div class="meta-item meta-time"><span class="meta-label">الوقت</span><span class="meta-value">${escapeHtml(time)}</span></div><div class="meta-item"><span class="meta-label">الموقع</span><span class="meta-value">${escapeHtml(loc)}</span></div></div>`;
                 fragment.appendChild(card);
             }
-            cardsArea.innerHTML = '';
-            cardsArea.appendChild(fragment);
+            cardsArea.innerHTML = ''; cardsArea.appendChild(fragment);
             renderNoteSection('matches', 'matches-note-display');
             document.getElementById('form-wrap').style.display = 'none';
             document.getElementById('display-wrap').style.display = 'block';
@@ -1993,10 +1932,7 @@
             const input = document.getElementById(`count-${category}`);
             let val = (parseInt(input.value, 10) || 0) + delta;
             if (val < 0) val = 0;
-            input.value = val;
-            updateNameInputs(category);
-            calculateActualStrength();
-            window.saveDraftState();
+            input.value = val; updateNameInputs(category); calculateActualStrength(); window.saveDraftState();
         };
 
         window.updateNameInputs = function(category) {
@@ -2007,19 +1943,13 @@
             const existingValues = Array.from(container.querySelectorAll('input')).map(inp => inp.value);
             const fragment = document.createDocumentFragment();
             for (let i = 0; i < count; i++) {
-                const div = document.createElement('div');
-                div.className = 'name-input-item';
-                const inp = document.createElement('input');
-                inp.type = 'text';
-                inp.className = `name-field-${category}`;
+                const div = document.createElement('div'); div.className = 'name-input-item';
+                const inp = document.createElement('input'); inp.type = 'text'; inp.className = `name-field-${category}`;
                 inp.placeholder = `أدخل اسم الفرد رقم ${i + 1}`;
                 inp.value = existingValues[i] !== undefined ? existingValues[i] : '';
-                div.appendChild(inp);
-                fragment.appendChild(div);
+                div.appendChild(inp); fragment.appendChild(div);
             }
-            container.innerHTML = '';
-            container.appendChild(fragment);
-            calculateActualStrength();
+            container.innerHTML = ''; container.appendChild(fragment); calculateActualStrength();
         };
 
         window.calculateActualStrength = function() {
@@ -2035,17 +1965,14 @@
             const actual = parseInt(document.getElementById('comp-actual').value, 10) || 0;
             const day = document.getElementById('comp-day-editable').value || '---';
             const date = document.getElementById('compHijriDateDisplay').value || '---';
-
             const supportDisplay = document.getElementById('comp-support-display');
             if (supportDisplay) supportDisplay.textContent = support;
-
             document.getElementById('comp-banner-area').innerHTML = `<div class="global-date-banner"><span><span class="date-lbl">اليوم:</span> <span class="date-val">${escapeHtml(day)}</span></span><span><span class="date-lbl">التاريخ:</span> <span class="date-val">${escapeHtml(date)}</span></span></div>`;
             const rowsHtml = COMP_CATEGORIES.map(cat => {
                 const count = parseInt(document.getElementById(`count-${cat.key}`).value, 10) || 0;
                 const names = Array.from(document.querySelectorAll(`.name-field-${cat.key}`)).map(inp => inp.value.trim()).filter(Boolean);
                 return `<tr><td>${escapeHtml(cat.label)}</td><td>${count}</td><td>${escapeHtml(names.length > 0 ? names.join('، ') : '---')}</td></tr>`;
             }).join('');
-
             document.getElementById('comp-table-area').innerHTML = `<div class="strength-cards-grid"><div class="strength-card-primary"><div class="strength-card-title">القوة الأساسية (الملاك)</div><div class="strength-card-value">${total}</div></div><div class="strength-card-actual"><div class="strength-card-title">القوة الفعلية (الموجودة)</div><div class="strength-card-value">${actual}</div></div></div><table class="print-table"><colgroup><col class="col-label"><col class="col-count"><col class="col-names"></colgroup><thead><tr><th>البيان</th><th>العدد</th><th>الأسماء</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
             renderNoteSection('comp', 'comp-note-display');
             document.getElementById('comp-form-wrap').style.display = 'none';
@@ -2063,7 +1990,6 @@
             const vehicleRaw = document.getElementById('power-vehicle').value.trim();
             const customName = document.getElementById('power-custom-name').value.trim();
             const customCountRaw = document.getElementById('power-custom-count').value.trim();
-
             document.getElementById('power-banner-area').innerHTML = `<div class="global-date-banner"><span><span class="date-lbl">اليوم:</span> <span class="date-val">${escapeHtml(day)}</span></span><span><span class="date-lbl">التاريخ:</span> <span class="date-val">${escapeHtml(date)}</span></span></div>`;
             const rows = [
                 { label: 'مخالفي نظام الإقامة والعمل', value: violators },
@@ -2075,7 +2001,6 @@
             if (vehicleRaw !== '' && (parseInt(vehicleRaw, 10) || 0) > 0) rows.push({ label: 'ضبط مركبة مطلوبة', value: parseInt(vehicleRaw, 10) || 0 });
             const customCount = parseInt(customCountRaw, 10) || 0;
             if (customName || (customCountRaw !== '' && customCount > 0)) rows.push({ label: customName || 'مخالفة إضافية', value: customCount });
-
             document.getElementById('power-table-area').innerHTML = `<table class="print-table"><thead><tr><th>نوع المخالفة / النشاط</th><th>العدد</th></tr></thead><tbody>${rows.map(r => `<tr><td>${escapeHtml(r.label)}</td><td>${r.value}</td></tr>`).join('')}</tbody></table>`;
             renderNoteSection('power', 'power-note-display');
             document.getElementById('power-form-wrap').style.display = 'none';
@@ -2124,18 +2049,13 @@
         function populateHijriWheelsForScope(scopeKey, selectedYear, selectedMonth, selectedDay) {
             const cfg = HIJRI_SCOPES[scopeKey];
             if (!cfg) return;
-            const daySel = document.getElementById(cfg.daySelId);
-            const monthSel = document.getElementById(cfg.monthSelId);
-            const yearSel = document.getElementById(cfg.yearSelId);
+            const daySel = document.getElementById(cfg.daySelId), monthSel = document.getElementById(cfg.monthSelId), yearSel = document.getElementById(cfg.yearSelId);
             if (!daySel || !monthSel || !yearSel) return;
             daySel.innerHTML = Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">${toArabicDigits(String(i + 1).padStart(2, '0'))}</option>`).join('');
             monthSel.innerHTML = HIJRI_MONTHS.map(m => `<option value="${m.num}">${toArabicDigits(String(m.num).padStart(2, '0'))} - ${m.name}</option>`).join('');
-            const startYear = Math.min(1440, selectedYear - 5);
-            const endYear = Math.max(1455, selectedYear + 5);
+            const startYear = Math.min(1440, selectedYear - 5), endYear = Math.max(1455, selectedYear + 5);
             yearSel.innerHTML = Array.from({ length: endYear - startYear + 1 }, (_, i) => `<option value="${startYear + i}">${toArabicDigits(String(startYear + i))}</option>`).join('');
-            daySel.value = String(selectedDay);
-            monthSel.value = String(selectedMonth);
-            yearSel.value = String(selectedYear);
+            daySel.value = String(selectedDay); monthSel.value = String(selectedMonth); yearSel.value = String(selectedYear);
         }
 
         function syncHijriStateForScope(scopeKey, year, month, day, syncWeekday = true) {
@@ -2178,12 +2098,7 @@
             if (!cfg) return;
             syncHijriStateForScope(scopeKey, parseInt(document.getElementById(cfg.yearSelId).value, 10), parseInt(document.getElementById(cfg.monthSelId).value, 10), parseInt(document.getElementById(cfg.daySelId).value, 10), true);
         };
-
-        window.setTodayHijri = function(scopeKey = 'doc') {
-            const todayParts = gregorianToHijriParts(new Date());
-            syncHijriStateForScope(scopeKey, todayParts.year, todayParts.month, todayParts.day, true);
-        };
-
+        window.setTodayHijri = function(scopeKey = 'doc') { const t = gregorianToHijriParts(new Date()); syncHijriStateForScope(scopeKey, t.year, t.month, t.day, true); };
         window.toggleHijriPopover = function(event, scopeKey = 'doc') {
             if (event) event.stopPropagation();
             const cfg = HIJRI_SCOPES[scopeKey];
@@ -2194,18 +2109,11 @@
             window.closeHijriPopover();
             if (willOpen) pop.classList.add('open');
         };
-
-        window.closeHijriPopover = function() {
-            Object.values(HIJRI_SCOPES).forEach(cfg => {
-                const pop = document.getElementById(cfg.popoverId);
-                if (pop) pop.classList.remove('open');
-            });
-        };
+        window.closeHijriPopover = function() { Object.values(HIJRI_SCOPES).forEach(cfg => { const pop = document.getElementById(cfg.popoverId); if (pop) pop.classList.remove('open'); }); };
 
         document.addEventListener('click', function(event) {
             const clickedInsideAny = Object.values(HIJRI_SCOPES).some(cfg => {
-                const pop = document.getElementById(cfg.popoverId);
-                const disp = document.getElementById(cfg.displayId);
+                const pop = document.getElementById(cfg.popoverId), disp = document.getElementById(cfg.displayId);
                 return (pop && pop.contains(event.target)) || (disp && disp.contains(event.target));
             });
             if (!clickedInsideAny) window.closeHijriPopover();
@@ -2215,22 +2123,18 @@
             if (!timeStr) return '';
             const [hStr, mStr] = timeStr.split(':');
             let hour = parseInt(hStr, 10);
-            const minute = mStr || '00';
-            const period = hour >= 12 ? 'م' : 'ص';
+            const minute = mStr || '00', period = hour >= 12 ? 'م' : 'ص';
             hour = hour % 12 || 12;
             return `${String(hour).padStart(2, '0')}:${minute} ${period}`;
         }
 
-        const LOCATIONS_PER_PAGE = 10;
-        const MAX_DOC_LOCATIONS = 12;
-        const PHOTOS_PER_LOCATION = 4;
+        const LOCATIONS_PER_PAGE = 10, MAX_DOC_LOCATIONS = 12, PHOTOS_PER_LOCATION = 4;
         let locationCount = 0;
 
         window.handleMediaUpload = function(input, slotKey) {
             const file = input.files && input.files[0];
             if (!file) return;
-            const lbl = document.getElementById(`${slotKey}_lbl`);
-            const img = document.getElementById(`${slotKey}_img`);
+            const lbl = document.getElementById(`${slotKey}_lbl`), img = document.getElementById(`${slotKey}_img`);
             compressImageFile(file, 1000, 0.78, function(compressedUrl) {
                 if (img) { img.src = compressedUrl; img.style.display = 'block'; }
                 if (lbl) lbl.style.display = 'none';
@@ -2238,11 +2142,9 @@
         };
 
         window.clearMediaSlot = function(slotKey) {
-            const img = document.getElementById(`${slotKey}_img`);
+            const img = document.getElementById(`${slotKey}_img`), inp = document.getElementById(`${slotKey}_file`), lbl = document.getElementById(`${slotKey}_lbl`);
             if (img) { img.removeAttribute('src'); img.style.display = 'none'; }
-            const inp = document.getElementById(`${slotKey}_file`);
             if (inp) inp.value = '';
-            const lbl = document.getElementById(`${slotKey}_lbl`);
             if (lbl) lbl.style.display = 'flex';
         };
 
@@ -2250,26 +2152,19 @@
 
         function syncPrintFields() {
             setForcedPrintOrientation('portrait');
-            document.documentElement.classList.add('printing-doc');
-            document.body.classList.add('printing-doc');
+            document.documentElement.classList.add('printing-doc'); document.body.classList.add('printing-doc');
             document.getElementById('printDayText').textContent = document.getElementById('daySelect').value;
             document.getElementById('printDateHijriText').textContent = document.getElementById('hijriDateDisplay').value.trim();
 
-            const locationCards = Array.from(document.querySelectorAll('.location-card'));
-            locationCards.forEach((card, index) => {
-                const locInput = card.querySelector('.loc-name-input');
-                const locUnderlined = card.querySelector('.loc-name-underlined');
+            Array.from(document.querySelectorAll('.location-card')).forEach((card, index) => {
+                const locInput = card.querySelector('.loc-name-input'), locUnderlined = card.querySelector('.loc-name-underlined');
                 if (locInput && locUnderlined) locUnderlined.textContent = locInput.value.trim() || `الموقع ${toArabicDigits(index + 1)}`;
-
-                const noteGroup = card.querySelector('.notes-group');
-                const noteInput = card.querySelector('.note-input');
-                const notePrint = card.querySelector('.note-print');
+                const noteGroup = card.querySelector('.notes-group'), noteInput = card.querySelector('.note-input'), notePrint = card.querySelector('.note-print');
                 if (noteInput && noteGroup) {
                     const val = noteInput.value.trim();
                     if (!val) { noteGroup.classList.add('empty-note'); if (notePrint) notePrint.textContent = ''; }
                     else { noteGroup.classList.remove('empty-note'); if (notePrint) notePrint.innerHTML = `<span class="note-prefix">تغطية: </span>${escapeHtml(val)}`; }
                 }
-
                 card.querySelectorAll('.photo-box').forEach(box => {
                     const img = box.querySelector('.preview-img');
                     const hasImg = img && img.getAttribute('src') && img.getAttribute('src').trim() !== '';
@@ -2279,15 +2174,13 @@
 
             let hasAnyGeneralNote = false;
             document.querySelectorAll('.general-note-card').forEach(card => {
-                const noteInput = card.querySelector('.general-note-input');
-                const notePrint = card.querySelector('.general-note-print');
+                const noteInput = card.querySelector('.general-note-input'), notePrint = card.querySelector('.general-note-print');
                 if (noteInput) {
                     const val = noteInput.value.trim();
                     if (!val) { card.classList.add('empty-note'); if (notePrint) notePrint.textContent = ''; }
                     else { hasAnyGeneralNote = true; card.classList.remove('empty-note'); if (notePrint) notePrint.innerHTML = `<span class="note-prefix">ملاحظة: </span>${escapeHtml(val)}`; }
                 }
             });
-
             const genContainer = document.getElementById('generalNotesContainer');
             if (genContainer) genContainer.classList.toggle('all-empty', !hasAnyGeneralNote);
         }
@@ -2296,6 +2189,7 @@
             document.documentElement.classList.remove('printing-doc', 'printing-official-match');
             document.body.classList.remove('printing-doc', 'printing-official-match');
             document.querySelectorAll('.empty-note, .empty-photo, .all-empty').forEach(el => el.classList.remove('empty-note', 'empty-photo', 'all-empty'));
+            setReportDocumentTitle('');
             const officialMatchView = document.getElementById('view-official-match');
             setForcedPrintOrientation(officialMatchView && officialMatchView.classList.contains('active') ? 'landscape' : 'portrait');
         }
@@ -2305,9 +2199,7 @@
             if (!card) return;
             const activeSlots = parseInt(card.dataset.activeSlots || '1', 10);
             card.querySelectorAll('.photo-box').forEach((box, idx) => { box.style.display = idx < activeSlots ? 'block' : 'none'; });
-            const addSlotBtn = card.querySelector('.btn-add-photo-slot');
-            const removeSlotBtn = card.querySelector('.btn-remove-photo-slot');
-            const countLabel = card.querySelector('.loc-slot-count-text');
+            const addSlotBtn = card.querySelector('.btn-add-photo-slot'), removeSlotBtn = card.querySelector('.btn-remove-photo-slot'), countLabel = card.querySelector('.loc-slot-count-text');
             if (countLabel) countLabel.textContent = `عدد الصور: ${toArabicDigits(activeSlots)} / ٤`;
             if (addSlotBtn) addSlotBtn.disabled = activeSlots >= PHOTOS_PER_LOCATION;
             if (removeSlotBtn) removeSlotBtn.disabled = activeSlots <= 1;
@@ -2316,42 +2208,33 @@
         window.changeLocationPhotoSlots = function(locId, delta) {
             const card = document.getElementById(locId);
             if (!card) return;
-            const current = parseInt(card.dataset.activeSlots || '1', 10);
-            const next = current + delta;
+            const next = (parseInt(card.dataset.activeSlots || '1', 10)) + delta;
             if (next < 1 || next > PHOTOS_PER_LOCATION) return;
-            if (delta < 0) window.clearMediaSlot(`${locId}_m_${current}`);
+            if (delta < 0) window.clearMediaSlot(`${locId}_m_${next + 1}`);
             card.dataset.activeSlots = String(next);
             renderLocationPhotoSlots(locId);
         };
 
         function redistributeLocationsAcrossPages() {
-            const p1 = document.getElementById('locationsContainerPage1');
-            const p2 = document.getElementById('locationsContainerPage2');
-            const pageTwoWrapper = document.getElementById('docPageTwo');
-            const pageTwoBanner = document.getElementById('docPageTwoBanner');
+            const p1 = document.getElementById('locationsContainerPage1'), p2 = document.getElementById('locationsContainerPage2');
+            const pageTwoWrapper = document.getElementById('docPageTwo'), pageTwoBanner = document.getElementById('docPageTwoBanner');
             const genNotesContainer = document.getElementById('generalNotesContainer');
             if (!p1 || !p2) return;
-
             const allCards = Array.from(document.querySelectorAll('.location-card'));
             allCards.forEach((card, index) => {
                 const targetParent = index < LOCATIONS_PER_PAGE ? p1 : p2;
                 if (card.parentElement !== targetParent) targetParent.appendChild(card);
-                const title = card.querySelector('.loc-title');
-                if (title) title.textContent = `الموقع ${toArabicDigits(index + 1)}`;
-                const pageBadge = card.querySelector('.loc-page-badge');
-                if (pageBadge) pageBadge.textContent = index < LOCATIONS_PER_PAGE ? 'الصفحة ١' : 'الصفحة ٢';
+                const title = card.querySelector('.loc-title'); if (title) title.textContent = `الموقع ${toArabicDigits(index + 1)}`;
+                const pageBadge = card.querySelector('.loc-page-badge'); if (pageBadge) pageBadge.textContent = index < LOCATIONS_PER_PAGE ? 'الصفحة ١' : 'الصفحة ٢';
             });
-
             const hasPageTwo = allCards.length > LOCATIONS_PER_PAGE;
             if (pageTwoWrapper) pageTwoWrapper.classList.toggle('empty-second-page', !hasPageTwo);
             if (pageTwoBanner) pageTwoBanner.classList.toggle('visible-on-screen', hasPageTwo);
-
             if (genNotesContainer) {
                 const pageOneWrapper = document.getElementById('docPageOne');
                 if (hasPageTwo && pageTwoWrapper) pageTwoWrapper.appendChild(genNotesContainer);
                 else if (pageOneWrapper) pageOneWrapper.appendChild(genNotesContainer);
             }
-
             const addLocBtn = document.getElementById('addLocationBtn');
             if (addLocBtn) {
                 const remaining = MAX_DOC_LOCATIONS - allCards.length;
@@ -2366,56 +2249,39 @@
             locationCount++;
             const targetContainer = currentLocations < LOCATIONS_PER_PAGE ? document.getElementById('locationsContainerPage1') : document.getElementById('locationsContainerPage2');
             const locId = `loc_${locationCount}`;
-            const card = document.createElement('div');
-            card.className = 'location-card';
-            card.id = locId;
-            card.dataset.activeSlots = '1';
-
+            const card = document.createElement('div'); card.className = 'location-card'; card.id = locId; card.dataset.activeSlots = '1';
             let photosHtml = '';
             for (let i = 1; i <= PHOTOS_PER_LOCATION; i++) {
                 const slotKey = `${locId}_m_${i}`;
                 photosHtml += `<div class="photo-box" style="${i === 1 ? 'display:block;' : 'display:none;'}"><div class="photo-box-header"><span>صورة ${toArabicDigits(i)}</span><button type="button" class="btn-clear-img" onclick="clearMediaSlot('${slotKey}')">تفريغ</button></div><label class="upload-label" id="${slotKey}_lbl" for="${slotKey}_file"><span class="upload-plus-sign">+</span><span class="upload-type-hint">صورة</span></label><input type="file" id="${slotKey}_file" accept="image/*" style="display:none" onchange="handleMediaUpload(this, '${slotKey}')"><img id="${slotKey}_img" class="preview-img" alt="صورة ${i}"></div>`;
             }
-
-            card.innerHTML = `
-                <div class="loc-header"><div class="loc-title-wrap"><span class="loc-title">الموقع ${toArabicDigits(currentLocations + 1)}</span><span class="loc-page-badge">${currentLocations < LOCATIONS_PER_PAGE ? 'الصفحة ١' : 'الصفحة ٢'}</span><div class="loc-photo-controls"><span class="loc-photo-controls-label loc-slot-count-text">عدد الصور: ١ / ٤</span><button type="button" class="btn-photo-slot btn-add-photo-slot" onclick="changeLocationPhotoSlots('${locId}', 1)">+</button><button type="button" class="btn-photo-slot btn-remove-photo-slot" onclick="changeLocationPhotoSlots('${locId}', -1)" disabled>-</button></div></div><button type="button" class="btn-delete" onclick="removeLocation('${locId}')">حذف الموقع</button></div>
-                <div class="loc-name-bar"><label>اسم الموقع</label><input type="text" class="loc-name-input screen-only-field" placeholder="اكتب اسم الموقع (مثال: منتزه الديدحان)"></div>
-                <div class="loc-print-inline-row"><div class="loc-print-label-col"><span class="loc-name-underlined"></span></div><div class="photos-grid-4" id="${locId}_photos">${photosHtml}</div></div>
-                <div class="form-group notes-group" id="${locId}_noteGroup"><label>تغطية</label><input type="text" class="note-input screen-only-field" placeholder="أضف تغطية حول الموقع إن وجدت..."><div class="note-print print-only-field"></div></div>
-            `;
-
+            card.innerHTML = `<div class="loc-header"><div class="loc-title-wrap"><span class="loc-title">الموقع ${toArabicDigits(currentLocations + 1)}</span><span class="loc-page-badge">${currentLocations < LOCATIONS_PER_PAGE ? 'الصفحة ١' : 'الصفحة ٢'}</span><div class="loc-photo-controls"><span class="loc-photo-controls-label loc-slot-count-text">عدد الصور: ١ / ٤</span><button type="button" class="btn-photo-slot btn-add-photo-slot" onclick="changeLocationPhotoSlots('${locId}', 1)">+</button><button type="button" class="btn-photo-slot btn-remove-photo-slot" onclick="changeLocationPhotoSlots('${locId}', -1)" disabled>-</button></div></div><button type="button" class="btn-delete" onclick="removeLocation('${locId}')">حذف الموقع</button></div><div class="loc-name-bar"><label>اسم الموقع</label><input type="text" class="loc-name-input screen-only-field" placeholder="اكتب اسم الموقع (مثال: منتزه الديدحان)"></div><div class="loc-print-inline-row"><div class="loc-print-label-col"><span class="loc-name-underlined"></span></div><div class="photos-grid-4" id="${locId}_photos">${photosHtml}</div></div><div class="form-group notes-group" id="${locId}_noteGroup"><label>تغطية</label><input type="text" class="note-input screen-only-field" placeholder="أضف تغطية حول الموقع إن وجدت..."><div class="note-print print-only-field"></div></div>`;
             const nameInput = card.querySelector('.loc-name-input');
             if (nameInput && defaultName) nameInput.value = defaultName;
             targetContainer.appendChild(card);
-            renderLocationPhotoSlots(locId);
-            redistributeLocationsAcrossPages();
+            renderLocationPhotoSlots(locId); redistributeLocationsAcrossPages();
         };
 
         window.removeLocation = function(locId) {
             const el = document.getElementById(locId);
             if (!el) return;
             for (let i = 1; i <= PHOTOS_PER_LOCATION; i++) window.clearMediaSlot(`${locId}_m_${i}`);
-            el.remove();
-            redistributeLocationsAcrossPages();
+            el.remove(); redistributeLocationsAcrossPages();
         };
 
         function updateGeneralNoteButtonVisibility() {
             const existingNotes = document.querySelectorAll('.general-note-card').length;
-            const addBtn = document.getElementById('addGeneralNoteBtn');
-            const grid = document.getElementById('actionButtonsGrid');
+            const addBtn = document.getElementById('addGeneralNoteBtn'), grid = document.getElementById('actionButtonsGrid');
             if (existingNotes >= 1) { if (addBtn) addBtn.classList.add('hidden-once'); if (grid) grid.classList.add('single-col'); }
             else { if (addBtn) addBtn.classList.remove('hidden-once'); if (grid) grid.classList.remove('single-col'); }
         }
 
         window.addGeneralNote = function() {
             if (document.querySelectorAll('.general-note-card').length >= 1) { updateGeneralNoteButtonVisibility(); return; }
-            const card = document.createElement('div');
-            card.className = 'general-note-card';
-            card.id = 'gen_note_single';
+            const card = document.createElement('div'); card.className = 'general-note-card'; card.id = 'gen_note_single';
             card.innerHTML = `<div class="general-note-header"><span class="general-note-title">ملاحظة (اختياري)</span><button type="button" class="btn-delete" onclick="removeGeneralNote('gen_note_single')">حذف</button></div><div class="form-group"><input type="text" class="general-note-input screen-only-field" placeholder="اكتب ملاحظتك هنا إن وجدت..."><div class="general-note-print print-only-field"></div></div>`;
             document.getElementById('generalNotesContainer').appendChild(card);
-            redistributeLocationsAcrossPages();
-            updateGeneralNoteButtonVisibility();
+            redistributeLocationsAcrossPages(); updateGeneralNoteButtonVisibility();
         };
 
         window.removeGeneralNote = function(noteId) {
@@ -2425,6 +2291,7 @@
 
         window.prepareAndPrint = function() {
             window.closeHijriPopover();
+            setReportDocumentTitle('التقرير المصور');
             redistributeLocationsAcrossPages();
             syncPrintFields();
             window.print();
@@ -2433,26 +2300,21 @@
         window.addEventListener('beforeprint', function() {
             window.closeHijriPopover();
             const docView = document.getElementById('view-documentation');
-            if (docView && docView.classList.contains('active')) { setForcedPrintOrientation('portrait'); redistributeLocationsAcrossPages(); syncPrintFields(); }
+            if (docView && docView.classList.contains('active')) { setReportDocumentTitle('التقرير المصور'); setForcedPrintOrientation('portrait'); redistributeLocationsAcrossPages(); syncPrintFields(); }
             const officialMatchView = document.getElementById('view-official-match');
-            if (officialMatchView && officialMatchView.classList.contains('active')) { setForcedPrintOrientation('landscape'); document.documentElement.classList.add('printing-official-match'); document.body.classList.add('printing-official-match'); buildOfficialMatchPrintDeck(); }
+            if (officialMatchView && officialMatchView.classList.contains('active')) { setReportDocumentTitle('توثيق المباراة'); setForcedPrintOrientation('landscape'); document.documentElement.classList.add('printing-official-match'); document.body.classList.add('printing-official-match'); buildOfficialMatchPrintDeck(); }
         });
 
         window.addEventListener('afterprint', cleanupPrintClasses);
 
         (function initApp() {
+            setReportDocumentTitle('');
             setForcedPrintOrientation('portrait');
-            buildCompletionCategories();
-            calculateActualStrength();
-            initOfficialMatchLogos();
+            buildCompletionCategories(); calculateActualStrength(); initOfficialMatchLogos();
             const todayH = gregorianToHijriParts(new Date());
-            initAllHijriScopes(todayH);
-            initSharedDaySelects();
-            window.addLocation('منتزه الديدحان');
-            updateGeneralNoteButtonVisibility();
-            window.addOfficialMatchSlide();
-            restoreDraftState();
-            updateClockAndDate();
+            initAllHijriScopes(todayH); initSharedDaySelects();
+            window.addLocation('منتزه الديدحان'); updateGeneralNoteButtonVisibility();
+            window.addOfficialMatchSlide(); restoreDraftState(); updateClockAndDate();
         })();
     </script>
 </body>
