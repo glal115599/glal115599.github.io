@@ -236,19 +236,20 @@
         .btn-delete { background: rgba(153, 27, 27, 0.32); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.65); padding: 5px 12px; border-radius: 9px; cursor: pointer; font-size: 0.88rem; font-weight: 800; }
         .btn-delete:hover { background: #991b1b; color: #ffffff; }
         .loc-print-inline-row { display: block; width: 100%; }
-        .photos-grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; width: 100%; }
-        .photo-box { border: 3px solid var(--navy-dark); border-top: 4px solid #2563eb; border-radius: 14px; padding: 8px; text-align: center; background: #071324; min-width: 0; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(229, 193, 99, 0.28); }
-        .photo-box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.78rem; font-weight: 800; color: var(--gold-light); gap: 4px; }
-        .btn-clear-img { background: rgba(255, 255, 255, 0.08); color: #f4f4f5; border: 1px solid rgba(255, 255, 255, 0.18); padding: 2px 6px; border-radius: 7px; font-size: 0.72rem; font-weight: 700; cursor: pointer; flex-shrink: 0; }
-        .upload-label { display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1 / 1; width: 100%; cursor: pointer; color: var(--gold-light); font-weight: 900; border: 1.5px dashed rgba(229, 193, 99, 0.48); background: #080e1a; border-radius: 11px; gap: 4px; padding: 4px; overflow: hidden; }
-        .upload-plus-sign { font-size: 1.9rem; font-weight: 700; line-height: 1; color: var(--gold-bright); }
-        .upload-type-hint { font-size: 0.68rem; color: var(--text-dim); font-weight: 700; }
-        .preview-img { width: 100%; max-width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; border-radius: 10px; border: 2px solid var(--navy-dark); display: none; }
+
+        /* شبكة 6 صور في سطرين (3 صور في كل سطر) مع تكبير واضح */
+        .photos-grid-6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%; }
+        .photo-box { border: 3px solid var(--navy-dark); border-top: 4px solid #2563eb; border-radius: 14px; padding: 10px; text-align: center; background: #071324; min-width: 0; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(229, 193, 99, 0.28); }
+        .photo-box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.84rem; font-weight: 800; color: var(--gold-light); gap: 4px; }
+        .btn-clear-img { background: rgba(255, 255, 255, 0.08); color: #f4f4f5; border: 1px solid rgba(255, 255, 255, 0.18); padding: 2px 7px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+        .upload-label { display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 4 / 3; width: 100%; cursor: pointer; color: var(--gold-light); font-weight: 900; border: 1.5px dashed rgba(229, 193, 99, 0.48); background: #080e1a; border-radius: 11px; gap: 4px; padding: 4px; overflow: hidden; }
+        .upload-plus-sign { font-size: 2.2rem; font-weight: 700; line-height: 1; color: var(--gold-bright); }
+        .upload-type-hint { font-size: 0.76rem; color: var(--text-dim); font-weight: 700; }
+        .preview-img { width: 100%; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; border-radius: 10px; border: 2px solid var(--navy-dark); display: none; }
         .notes-group { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255, 255, 255, 0.12); margin-bottom: 0; }
         .action-buttons-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; width: 100%; }
         .btn-add-loc { width: 100%; background: rgba(200, 162, 74, 0.12); border: 1.5px dashed var(--gold-bright); color: var(--gold-light); height: 50px; padding: 0 14px; border-radius: 12px; font-size: 1.03rem; font-weight: 800; cursor: pointer; }
         .btn-doc-print { width: 100%; background: linear-gradient(135deg, #f3d789 0%, #9a741e 100%); color: #060a12; border: 1px solid rgba(245, 230, 186, 0.55); height: 54px; padding: 0 16px; border-radius: 13px; font-size: 1.15rem; font-weight: 900; cursor: pointer; margin-bottom: 4px; }
-        .doc-closing-page .closing-center-box, .doc-closing-page .footer-bottom { display: none; }
 
         .actual-strength-box { background: linear-gradient(145deg, #112036, #080e1a); padding: 1.05rem; border-radius: 14px; border: 1.5px solid var(--gold-bright); margin-top: 1.25rem; text-align: center; width: 100%; }
         .actual-strength-box label { color: var(--gold-light); font-size: 1.08rem; margin-bottom: 0.5rem; }
@@ -360,117 +361,25 @@
         body.is-exporting-pdf.exporting-portrait.exporting-matches .meta-grid { min-height: 46px !important; padding: 7px 11px !important; }
 
         body.is-exporting-pdf.exporting-portrait .doc-header,
-        body.is-exporting-pdf.exporting-portrait .header-section {
-            background: #050505 !important;
-            border: none !important;
-            border-radius: 0 !important;
-            padding: 12px 24px 6px 24px !important;
-            margin-bottom: 6px !important;
-            text-align: center !important;
-            width: 100% !important;
-            box-shadow: none !important;
-        }
+        body.is-exporting-pdf.exporting-portrait .header-section { background: #050505 !important; border: none !important; border-radius: 0 !important; padding: 12px 24px 6px 24px !important; margin-bottom: 6px !important; text-align: center !important; width: 100% !important; box-shadow: none !important; }
         body.is-exporting-pdf.exporting-portrait .doc-header .dept-white,
-        body.is-exporting-pdf.exporting-portrait .header-section .dept-white {
-            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
-            font-size: 31px !important;
-            color: #ffffff !important;
-            font-weight: 900 !important;
-            margin-bottom: 6px !important;
-            line-height: 1.2 !important;
-        }
+        body.is-exporting-pdf.exporting-portrait .header-section .dept-white { font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important; font-size: 31px !important; color: #ffffff !important; font-weight: 900 !important; margin-bottom: 6px !important; line-height: 1.2 !important; }
         body.is-exporting-pdf.exporting-portrait .doc-header .force-gold,
-        body.is-exporting-pdf.exporting-portrait .header-section .force-gold {
-            font-size: 19px !important;
-            color: #ffd700 !important;
-            font-weight: 900 !important;
-            margin-bottom: 6px !important;
-            line-height: 1.2 !important;
-        }
+        body.is-exporting-pdf.exporting-portrait .header-section .force-gold { font-size: 19px !important; color: #ffd700 !important; font-weight: 900 !important; margin-bottom: 6px !important; line-height: 1.2 !important; }
         body.is-exporting-pdf.exporting-portrait .report-title-main,
-        body.is-exporting-pdf.exporting-portrait .section-frame-badge {
-            border: none !important;
-            background: transparent !important;
-            padding: 2px 24px !important;
-            font-size: 16px !important;
-            color: #ffffff !important;
-            font-weight: 900 !important;
-        }
+        body.is-exporting-pdf.exporting-portrait .section-frame-badge { border: none !important; background: transparent !important; padding: 2px 24px !important; font-size: 16px !important; color: #ffffff !important; font-weight: 900 !important; }
         body.is-exporting-pdf.exporting-portrait .global-date-banner,
-        body.is-exporting-pdf.exporting-portrait .doc-meta-card {
-            background: #050505 !important;
-            border: 1.5px solid #d4af37 !important;
-            border-right: 5px solid #fbbf24 !important;
-            border-left: 5px solid #fbbf24 !important;
-            border-radius: 9px !important;
-            padding: 6px 34px !important;
-            margin: 0 auto 10px auto !important;
-            display: flex !important;
-            justify-content: center !important;
-            align-items: center !important;
-            flex-wrap: nowrap !important;
-            gap: 34px !important;
-            font-size: 14px !important;
-            font-weight: 900 !important;
-            width: fit-content !important;
-            box-shadow: none !important;
-        }
-        body.is-exporting-pdf.exporting-portrait .print-note-box {
-            background: #050505 !important;
-            border: 1px solid rgba(251, 191, 36, 0.45) !important;
-            border-right: 4px solid #fbbf24 !important;
-            border-radius: 6px !important;
-            padding: 10px 18px !important;
-            margin-top: 10px !important;
-        }
-        body.is-exporting-pdf.exporting-portrait .print-note-title { color: #ffffff !important; font-size: 13.5px !important; font-weight: 900 !important; margin-bottom: 2px !important; }
-        body.is-exporting-pdf.exporting-portrait .print-note-content { color: rgba(226, 232, 240, 0.62) !important; }
+        body.is-exporting-pdf.exporting-portrait .doc-meta-card { background: #050505 !important; border: 1.5px solid #d4af37 !important; border-right: 5px solid #fbbf24 !important; border-left: 5px solid #fbbf24 !important; border-radius: 9px !important; padding: 6px 34px !important; margin: 0 auto 10px auto !important; display: flex !important; justify-content: center !important; align-items: center !important; flex-wrap: nowrap !important; gap: 34px !important; font-size: 14px !important; font-weight: 900 !important; width: fit-content !important; box-shadow: none !important; }
 
-        body.is-exporting-pdf.exporting-portrait #cards-area { display: flex !important; flex-direction: column !important; gap: 11px !important; width: 100% !important; }
-        body.is-exporting-pdf.exporting-portrait .match-card { display: flex !important; flex-direction: column !important; width: 100% !important; background: #0a111d !important; border: 1.5px solid #c8a24a !important; border-right: 6px solid #fbbf24 !important; border-radius: 10px !important; padding: 11px 16px !important; margin: 0 !important; box-shadow: none !important; }
-        body.is-exporting-pdf.exporting-portrait .teams-display { display: flex !important; justify-content: center !important; align-items: center !important; flex-wrap: nowrap !important; font-size: 15.5px !important; line-height: 1.3 !important; margin: 0 0 8px 0 !important; gap: 12px !important; padding: 8px 15px !important; border-radius: 6px !important; background: #050505 !important; border: 1px solid rgba(255, 255, 255, 0.22) !important; color: #ffffff !important; }
-        body.is-exporting-pdf.exporting-portrait .team-name { flex: 1 1 0 !important; min-width: 0 !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; word-break: break-word !important; overflow-wrap: anywhere !important; color: #ffffff !important; font-size: 15px !important; font-weight: 800 !important; letter-spacing: 0 !important; }
-        body.is-exporting-pdf.exporting-portrait .team-name:first-child { text-align: left !important; }
-        body.is-exporting-pdf.exporting-portrait .team-name:last-child { text-align: right !important; }
-        body.is-exporting-pdf.exporting-portrait .team-vs { color: #fbbf24 !important; background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.65) !important; padding: 2px 10px !important; border-radius: 5px !important; font-size: 11.5px !important; font-style: normal !important; font-weight: 900 !important; flex-shrink: 0 !important; }
-        body.is-exporting-pdf.exporting-portrait .meta-grid { display: grid !important; grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important; width: 100% !important; min-height: 46px !important; padding: 7px 11px !important; margin-top: 0 !important; gap: 9px !important; align-items: center !important; border-radius: 5px !important; background: #050505 !important; border: 1px solid rgba(255, 255, 255, 0.16) !important; }
-        body.is-exporting-pdf.exporting-portrait .meta-label { font-size: 12.5px !important; color: #ffffff !important; font-weight: 800 !important; margin-bottom: 2px !important; }
-        body.is-exporting-pdf.exporting-portrait .meta-value,
-        body.is-exporting-pdf.exporting-portrait .meta-item.meta-time .meta-value { color: rgba(226, 232, 240, 0.68) !important; }
-        body.is-exporting-pdf.exporting-portrait .meta-value { font-size: 14.5px !important; font-weight: 700 !important; }
-        body.is-exporting-pdf.exporting-portrait .meta-item.meta-time .meta-value { font-size: 13.5px !important; white-space: nowrap !important; }
-
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .print-footer,
-        body.is-exporting-pdf.exporting-portrait #power-display-wrap .print-footer,
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .signature-line,
-        body.is-exporting-pdf.exporting-portrait #power-display-wrap .signature-line { display: none !important; }
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .support-print-badge { background: transparent !important; border: none !important; font-size: 14.5px !important; padding: 4px 12px !important; color: #fbbf24 !important; }
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .strength-cards-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 18px !important; margin-bottom: 16px !important; width: 100% !important; align-items: stretch !important; }
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .strength-card-primary,
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .strength-card-actual { background: #050505 !important; border: 2px solid #d4af37 !important; border-top: 4px solid #fbbf24 !important; border-radius: 9px !important; padding: 12px 16px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; text-align: center !important; min-height: 68px !important; box-shadow: none !important; }
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .strength-card-title { color: #fbbf24 !important; font-size: 14px !important; font-weight: 800 !important; margin-bottom: 5px !important; line-height: 1.2 !important; }
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .strength-card-value { color: #ffffff !important; font-size: 22px !important; font-weight: 900 !important; line-height: 1.1 !important; }
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .print-table col.col-label { width: 25% !important; }
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .print-table col.col-count { width: 13% !important; }
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .print-table col.col-names { width: 62% !important; }
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .print-table td,
-        body.is-exporting-pdf.exporting-portrait #comp-display-wrap .print-table th { padding: 11px 13px !important; font-size: 14px !important; line-height: 1.3 !important; font-weight: 800 !important; }
-        body.is-exporting-pdf.exporting-portrait #power-display-wrap .print-table td,
-        body.is-exporting-pdf.exporting-portrait #power-display-wrap .print-table th { padding: 15px 18px !important; font-size: 16.5px !important; line-height: 1.35 !important; font-weight: 800 !important; }
-        body.is-exporting-pdf .print-table,
-        body.is-exporting-pdf .print-table td { background: #050505 !important; background-color: #050505 !important; color: #ffffff !important; border: 0.65px solid rgba(255, 255, 255, 0.14) !important; box-shadow: none !important; }
-        body.is-exporting-pdf .print-table { border: 1px solid rgba(255, 255, 255, 0.22) !important; }
-        body.is-exporting-pdf .print-table thead tr:first-child th,
-        body.is-exporting-pdf .print-table th { background: #2c3542 !important; background-color: #2c3542 !important; color: #fef08a !important; border: 0.65px solid rgba(255, 255, 255, 0.18) !important; border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important; }
-
-        /* تنسيق التوثيق في PDF (٦ صور مرنة في سطر واحد + تغطية تحت + ٦ مواقع في الصفحة الأولى) */
+        /* تنسيق التوثيق في PDF: 6 صور مكبرة في سطرين (3 في كل سطر) + تغطية + بدون صفحة ختامية */
         body.is-exporting-pdf.exporting-portrait #view-documentation .doc-slots-hint,
         body.is-exporting-pdf.exporting-portrait #view-documentation .doc-page-divider-banner,
         body.is-exporting-pdf.exporting-portrait #view-documentation .loc-header,
+        body.is-exporting-pdf.exporting-portrait #view-documentation .loc-page-badge,
         body.is-exporting-pdf.exporting-portrait #view-documentation .photo-box-header,
         body.is-exporting-pdf.exporting-portrait #view-documentation .action-buttons-grid { display: none !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .doc-page-one,
-        body.is-exporting-pdf.exporting-portrait #view-documentation .doc-page-two { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 794px !important; min-height: 1123px !important; padding: 12px 24px 18px 24px !important; margin: 0 auto !important; background: #050505 !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .doc-page-two { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 794px !important; min-height: 1123px !important; padding: 14px 26px 24px 26px !important; margin: 0 auto !important; background: #050505 !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .doc-page-two.empty-second-page { display: none !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .grid-2-meta { display: flex !important; justify-content: center !important; align-items: center !important; gap: 34px !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .doc-meta-card .form-group { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 8px !important; margin-bottom: 0 !important; width: auto !important; }
@@ -479,121 +388,26 @@
         body.is-exporting-pdf.exporting-portrait #view-documentation .print-only-field { display: inline-block !important; background: transparent !important; color: #ffffff !important; border: none !important; padding: 0 !important; font-size: 14px !important; font-weight: 900 !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .notes-group.empty-note,
         body.is-exporting-pdf.exporting-portrait #view-documentation .photo-box.empty-photo { display: none !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 8px !important; margin-bottom: 0 !important; width: 100% !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .location-card { background: #050505 !important; border: 1.5px solid #0a2447 !important; border-right: 4px solid #fbbf24 !important; border-radius: 8px !important; padding: 7px 11px !important; margin: 0 !important; overflow: hidden !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .loc-print-inline-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; width: 100% !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .photos-grid-6 { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 9px !important; width: 100% !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .photo-box { border: 2.4px solid #0a2447 !important; padding: 3px !important; border-radius: 7px !important; background: #050505 !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 84px !important; height: 84px !important; min-width: 84px !important; max-width: 84px !important; flex: 0 0 84px !important; overflow: hidden !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .preview-img { width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; aspect-ratio: 1 / 1 !important; object-fit: cover !important; object-position: center !important; border-radius: 4px !important; border: none !important; display: block !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .notes-group { margin-top: 5px !important; padding-top: 4px !important; border-top: 1px dashed rgba(212, 175, 55, 0.35) !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 14px !important; margin-bottom: 0 !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .location-card { background: #050505 !important; border: 1.5px solid #0a2447 !important; border-right: 4px solid #fbbf24 !important; border-radius: 9px !important; padding: 12px 14px !important; margin: 0 !important; overflow: hidden !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .photos-grid-6 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; width: 100% !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .photo-box { border: 2.4px solid #0a2447 !important; padding: 5px !important; border-radius: 8px !important; background: #050505 !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; height: 156px !important; overflow: hidden !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .preview-img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; border-radius: 5px !important; border: none !important; display: block !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .notes-group { margin-top: 8px !important; padding-top: 6px !important; border-top: 1px dashed rgba(212, 175, 55, 0.35) !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .notes-group label { display: none !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .note-print { display: block !important; font-size: 12px !important; padding: 3px 9px !important; line-height: 1.25 !important; text-align: right !important; background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 3.5px solid #fbbf24 !important; border-radius: 5px !important; color: #ffffff !important; }
+        body.is-exporting-pdf.exporting-portrait #view-documentation .note-print { display: block !important; font-size: 13px !important; padding: 5px 12px !important; line-height: 1.35 !important; text-align: right !important; background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 3.5px solid #fbbf24 !important; border-radius: 6px !important; color: #ffffff !important; }
         body.is-exporting-pdf.exporting-portrait #view-documentation .note-print .note-prefix { color: #fbbf24 !important; font-weight: 900 !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .doc-closing-page { display: flex !important; flex-direction: column !important; justify-content: space-between !important; width: 794px !important; height: 1123px !important; max-height: 1123px !important; overflow: hidden !important; padding: 30px !important; margin: 0 auto !important; background: #050505 !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .closing-center-box { display: block !important; text-align: center !important; margin: auto 0 !important; padding: 30px !important; width: 100% !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .footer-main { text-align: center !important; font-size: 42px !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.3 !important; width: 100% !important; }
-        body.is-exporting-pdf.exporting-portrait #view-documentation .footer-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; font-size: 16px !important; font-weight: 800 !important; color: #fbbf24 !important; border-top: 2px solid #d4af37 !important; padding-top: 12px !important; }
 
         @media print {
             html, body { background: #050505 !important; background-color: #050505 !important; color: #f8fafc !important; padding: 0 !important; margin: 0 !important; width: 210mm !important; min-height: 297mm !important; height: auto !important; overflow: visible !important; zoom: 1 !important; transform: none !important; }
-            .container, .view.active, .doc-page-one, .doc-page-two, .doc-closing-page, #display-wrap, #power-display-wrap, #comp-display-wrap { background: #050505 !important; background-color: #050505 !important; box-shadow: none !important; animation: none !important; filter: none !important; }
+            .container, .view.active, .doc-page-one, .doc-page-two, #display-wrap, #power-display-wrap, #comp-display-wrap { background: #050505 !important; background-color: #050505 !important; box-shadow: none !important; animation: none !important; filter: none !important; }
             .no-print, .no-print-actions, .landscape-print-notice, .screen-only-field, .hijri-popover, .upload-label, input, select, textarea, button, #form-wrap, #power-form-wrap, #comp-form-wrap, #officialMatchFormWrap { display: none !important; }
             .container { padding: 0 !important; margin: 0 auto !important; width: 100% !important; max-width: 100% !important; display: block !important; }
             .view { display: none !important; }
             .view.active { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 auto !important; }
-        }
-        html.printing-official-match, body.printing-official-match, body.is-exporting-pdf.exporting-landscape { width: 297mm !important; min-width: 297mm !important; max-width: 297mm !important; min-height: 210mm !important; background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important; }
-        body.printing-official-match .container, body.printing-official-match #view-official-match.active, body.printing-official-match #officialMatchPrintDeck, body.is-exporting-pdf.exporting-landscape #officialMatchPrintDeck { display: block !important; width: 297mm !important; max-width: 297mm !important; margin: 0 !important; padding: 0 !important; background: transparent !important; }
-        .om-slide { width: 297mm !important; height: 210mm !important; margin: 0 !important; background: linear-gradient(90deg, #050505 0%, #1c1607 32%, #685012 72%, #b58d1c 100%) !important; position: relative !important; overflow: hidden !important; page-break-after: always !important; break-after: page !important; page-break-inside: avoid !important; break-inside: avoid !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; padding: 11mm 15mm !important; }
-        .om-slide:last-child { page-break-after: auto !important; break-after: auto !important; }
-        .om-corner-logos-box { position: absolute !important; top: 9mm !important; right: 13mm !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 2mm !important; z-index: 20 !important; max-width: 60mm !important; }
-        .om-logos-row { display: flex !important; align-items: center !important; justify-content: center !important; gap: 3mm !important; }
-        .om-top-logo-img { height: 21mm !important; width: auto !important; max-width: 28mm !important; object-fit: contain !important; display: block !important; }
-        .om-top-logo-caption { color: #ffffff !important; font-size: 11.5pt !important; font-weight: 900 !important; text-align: center !important; line-height: 1.2 !important; white-space: nowrap !important; }
-        .om-cover-center { margin: auto !important; text-align: center !important; z-index: 5 !important; width: 84% !important; }
-        .om-cover-main-title { font-size: 40pt !important; font-weight: 900 !important; color: #ffffff !important; margin-bottom: 3mm !important; line-height: 1.2 !important; }
-        .om-cover-sub-title { font-size: 24pt !important; font-weight: 800 !important; color: #e6d598 !important; margin-bottom: 15mm !important; }
-        .om-cover-teams { font-size: 27pt !important; font-weight: 900 !important; color: #ffffff !important; padding-bottom: 4mm !important; border-bottom: 2.5px solid #e6d598 !important; display: inline-block !important; min-width: 60% !important; padding-left: 12mm !important; padding-right: 12mm !important; margin-bottom: 4mm !important; }
-        .om-cover-teams .vs-badge { color: #fbbf24 !important; margin: 0 5mm !important; font-style: normal !important; font-weight: 900 !important; letter-spacing: 1px !important; }
-        .om-cover-stadium { font-size: 20pt !important; font-weight: 800 !important; color: #f3e5ab !important; }
-        .om-cover-bottom-bar { width: 100% !important; border-bottom: 2px solid #aa8c2c !important; padding-bottom: 2mm !important; display: flex !important; justify-content: flex-end !important; z-index: 5 !important; }
-        .om-cover-effort-label { color: #a89968 !important; font-size: 15pt !important; font-weight: 800 !important; }
-        .om-photos-header-bar { width: 100% !important; border-bottom: 2px solid #aa8c2c !important; padding-bottom: 2.5mm !important; margin-bottom: 5mm !important; display: flex !important; align-items: center !important; justify-content: center !important; position: relative !important; min-height: 15mm !important; z-index: 5 !important; }
-        .om-camera-icon { position: absolute !important; left: 0 !important; top: 0 !important; width: 15mm !important; height: 12mm !important; color: #8c7a48 !important; }
-        .om-photos-header-title { color: #d4af37 !important; font-size: 20pt !important; font-weight: 900 !important; }
-        .om-photos-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(2, minmax(0, 1fr)) !important; gap: 7mm 24mm !important; flex: 1 !important; width: 94% !important; margin: 0 auto !important; z-index: 5 !important; min-height: 0 !important; }
-        .om-photos-grid.no-header-grid { margin-top: 4mm !important; margin-bottom: 4mm !important; }
-        .om-photo-frame { width: 100% !important; height: 100% !important; border-radius: 10px !important; overflow: hidden !important; background: #0a0a0a !important; border: 2.5px solid #d4af37 !important; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.25) inset !important; padding: 3px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
-        .om-photo-frame.empty-slot { visibility: hidden !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
-        .om-photo-frame img { width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 7px !important; display: block !important; }
-        .om-closing-center { margin: auto !important; text-align: center !important; z-index: 5 !important; }
-        .om-closing-phrase { font-family: 'Amiri', 'Cairo', serif !important; font-size: 46pt !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.35 !important; }
-        .om-closing-footer { width: 100% !important; display: flex !important; justify-content: space-between !important; align-items: flex-end !important; z-index: 5 !important; gap: 8mm !important; }
-        .om-closing-right-txt { color: #f3e5ab !important; font-size: 14pt !important; font-weight: 800 !important; white-space: nowrap !important; }
-        .om-closing-line { flex: 1 !important; height: 2px !important; background: #aa8c2c !important; margin-bottom: 3mm !important; }
-        .om-closing-left-txt { color: #ffffff !important; font-size: 15pt !important; font-weight: 900 !important; white-space: nowrap !important; }
-
-        @media print {
-            .doc-header .dept-white,
-            .header-section .dept-white,
-            .om-top-logo-caption,
-            .om-closing-left-txt,
-            .signature-line {
-                font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
-                font-weight: 900 !important;
-            }
-        }
-        body.is-exporting-pdf .doc-header .dept-white,
-        body.is-exporting-pdf .header-section .dept-white,
-        body.is-exporting-pdf .om-top-logo-caption,
-        body.is-exporting-pdf .om-closing-left-txt,
-        body.is-exporting-pdf .signature-line {
-            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
-            font-weight: 900 !important;
-        }
-
-        @media print {
-            .doc-header, .header-section { background: #050505 !important; border: none !important; border-radius: 0 !important; padding: 3mm 6mm 1.5mm 6mm !important; margin-bottom: 1.5mm !important; text-align: center !important; width: 100% !important; }
-            .doc-header .dept-white, .header-section .dept-white { display: block !important; font-size: 23pt !important; color: #ffffff !important; font-weight: 900 !important; margin-top: 3mm !important; margin-bottom: 1.5mm !important; line-height: 1.2 !important; }
-            .doc-header .force-gold, .header-section .force-gold { display: block !important; font-size: 14pt !important; color: #ffd700 !important; font-weight: 900 !important; margin-bottom: 1.5mm !important; line-height: 1.2 !important; }
-            .report-title-main, .section-frame-badge { display: inline-block !important; border: none !important; background: transparent !important; padding: 0.5mm 6mm !important; font-size: 12pt !important; color: #ffffff !important; font-weight: 900 !important; margin-top: 0.5mm !important; }
-            .global-date-banner, #view-documentation.active .doc-meta-card { background: #050505 !important; border: 1.5px solid #d4af37 !important; border-right: 5px solid #fbbf24 !important; border-left: 5px solid #fbbf24 !important; border-radius: 9px !important; padding: 1.4mm 9mm !important; margin: 0 auto 2.5mm auto !important; display: flex !important; justify-content: center !important; align-items: center !important; flex-wrap: nowrap !important; gap: 9mm !important; font-size: 10.5pt !important; font-weight: 900 !important; width: fit-content !important; max-width: 92% !important; box-shadow: none !important; }
-            .date-lbl { color: #fbbf24 !important; font-weight: 900 !important; }
-            .date-val { color: #ffffff !important; font-weight: 900 !important; }
-            .print-note-box { background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 4px solid #fbbf24 !important; border-radius: 6px !important; padding: 2.5mm 4.5mm !important; margin-top: 2.5mm !important; break-inside: avoid !important; }
-            .print-note-title { color: #ffffff !important; font-size: 10pt !important; font-weight: 900 !important; margin-bottom: 0.5mm !important; }
-            .print-note-content { color: rgba(226, 232, 240, 0.62) !important; font-size: 10pt !important; font-weight: 700 !important; line-height: 1.3 !important; }
-            #view-matches.active #display-wrap { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 210mm !important; min-height: 297mm !important; max-width: 210mm !important; border: none !important; padding: 4.5mm 6.5mm 8mm 6.5mm !important; margin: 0 auto !important; background: #050505 !important; page-break-after: avoid !important; break-after: avoid !important; }
-            #view-matches.active #cards-area { display: flex !important; flex-direction: column !important; gap: 3.3mm !important; width: 100% !important; }
-            #view-matches.active .match-card { display: flex !important; flex-direction: column !important; width: 100% !important; background: #0a111d !important; border: 1.5px solid #c8a24a !important; border-right: 5px solid #fbbf24 !important; border-radius: 8px !important; padding: 3.4mm 4.8mm !important; margin: 0 !important; break-inside: avoid !important; page-break-inside: avoid !important; }
-            #view-matches.active .teams-display { display: flex !important; justify-content: center !important; align-items: center !important; flex-wrap: nowrap !important; font-size: 11.4pt !important; line-height: 1.28 !important; margin: 0 0 2.4mm 0 !important; gap: 3.5mm !important; padding: 2mm 4.2mm !important; border-radius: 5px !important; background: #050505 !important; border: 1px solid rgba(255, 255, 255, 0.22) !important; color: #ffffff !important; }
-            #view-matches.active .team-name { color: #ffffff !important; font-size: 11pt !important; font-weight: 800 !important; white-space: normal !important; word-break: break-word !important; }
-            #view-matches.active .team-vs { color: #fbbf24 !important; background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.65) !important; padding: 0.5mm 2.6mm !important; border-radius: 4px !important; font-size: 8.8pt !important; font-style: normal !important; font-weight: 900 !important; }
-            #view-matches.active .meta-grid { display: grid !important; grid-template-columns: 1.05fr 1.15fr 0.82fr 1.28fr !important; width: 100% !important; min-height: 13mm !important; padding: 2mm 3.2mm !important; margin-top: 0 !important; gap: 2.5mm !important; align-items: center !important; border-radius: 5px !important; background: #050505 !important; border: 1px solid rgba(255, 255, 255, 0.16) !important; }
-            #view-matches.active .meta-label { font-size: 9.2pt !important; color: #ffffff !important; font-weight: 800 !important; margin-bottom: 0.6mm !important; }
-            #view-matches.active .meta-value { font-size: 10.9pt !important; font-weight: 700 !important; color: rgba(226, 232, 240, 0.68) !important; }
-            #view-matches.active .meta-item.meta-time .meta-value { font-size: 9.9pt !important; white-space: nowrap !important; color: rgba(226, 232, 240, 0.68) !important; }
-            #view-dailypower.active #power-display-wrap, #view-completion.active #comp-display-wrap { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 210mm !important; min-height: 297mm !important; max-width: 210mm !important; border: none !important; padding: 4mm 8mm 8mm 8mm !important; margin: 0 auto !important; background: #050505 !important; page-break-after: avoid !important; break-after: avoid !important; }
-            #view-dailypower.active .print-footer, #view-completion.active .print-footer, #view-dailypower.active .signature-line, #view-completion.active .signature-line { display: none !important; }
-            #view-completion.active .support-print-badge { background: transparent !important; border: none !important; font-size: 11pt !important; padding: 1mm 3mm !important; color: #fbbf24 !important; }
-            #view-completion.active .strength-cards-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5mm !important; margin-bottom: 4mm !important; width: 100% !important; align-items: stretch !important; break-inside: avoid !important; }
-            #view-completion.active .strength-card-primary, #view-completion.active .strength-card-actual { background: #050505 !important; border: 2px solid #d4af37 !important; border-top: 4px solid #fbbf24 !important; border-radius: 9px !important; padding: 3mm 4mm !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; text-align: center !important; min-height: 18mm !important; box-shadow: none !important; }
-            #view-completion.active .strength-card-title { color: #fbbf24 !important; font-size: 10.5pt !important; font-weight: 800 !important; margin-bottom: 1.5mm !important; line-height: 1.2 !important; }
-            #view-completion.active .strength-card-value { color: #ffffff !important; font-size: 17pt !important; font-weight: 900 !important; line-height: 1.1 !important; }
-            #view-completion.active .print-table col.col-label { width: 25% !important; }
-            #view-completion.active .print-table col.col-count { width: 13% !important; }
-            #view-completion.active .print-table col.col-names { width: 62% !important; }
-            #view-completion.active .print-table td, #view-completion.active .print-table th { padding: 3mm 3.5mm !important; font-size: 10.5pt !important; line-height: 1.3 !important; font-weight: 800 !important; border: 0.65px solid rgba(255, 255, 255, 0.14) !important; }
-            #view-dailypower.active .print-table td, #view-dailypower.active .print-table th { padding: 4mm 5mm !important; font-size: 12.5pt !important; line-height: 1.35 !important; font-weight: 800 !important; border: 0.65px solid rgba(255, 255, 255, 0.14) !important; }
-            #view-completion.active .print-table, #view-dailypower.active .print-table { border: 1px solid rgba(255, 255, 255, 0.22) !important; }
-            #view-completion.active .print-table thead tr:first-child th, #view-dailypower.active .print-table thead tr:first-child th, #view-completion.active .print-table th, #view-dailypower.active .print-table th { background: #2c3542 !important; color: #fef08a !important; border-color: rgba(255, 255, 255, 0.18) !important; border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important; }
-            #view-completion.active .print-table td, #view-dailypower.active .print-table td { background: #050505 !important; color: #ffffff !important; }
-            #view-completion.active .print-table tr, #view-dailypower.active .print-table tr { break-inside: avoid !important; }
-
-            /* طباعة التوثيق: ٦ مواقع في الصفحة الأولى (موقع في كل سطر) + ٦ صور مرنة بسطر واحد + تغطية تحت */
-            #view-documentation.active .doc-slots-hint, #view-documentation.active .doc-page-divider-banner, #view-documentation.active .loc-header, #view-documentation.active .photo-box-header, #view-documentation.active .action-buttons-grid { display: none !important; }
-            #view-documentation.active .doc-header { padding: 2mm 6mm 1mm 6mm !important; margin-bottom: 1.2mm !important; }
-            #view-documentation.active .doc-page-one, #view-documentation.active .doc-page-two { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 210mm !important; min-height: 297mm !important; padding: 3mm 6.5mm 4.5mm 6.5mm !important; margin: 0 auto !important; background: #050505 !important; }
+            #view-documentation.active .doc-slots-hint, #view-documentation.active .doc-page-divider-banner, #view-documentation.active .loc-header, #view-documentation.active .loc-page-badge, #view-documentation.active .photo-box-header, #view-documentation.active .action-buttons-grid { display: none !important; }
+            #view-documentation.active .doc-header { padding: 2.5mm 6mm 1.5mm 6mm !important; margin-bottom: 2mm !important; }
+            #view-documentation.active .doc-page-one, #view-documentation.active .doc-page-two { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; width: 210mm !important; min-height: 297mm !important; padding: 4mm 7mm 6mm 7mm !important; margin: 0 auto !important; background: #050505 !important; }
             #view-documentation.active .doc-page-two { break-before: page !important; page-break-before: always !important; }
             #view-documentation.active .doc-page-two.empty-second-page { display: none !important; }
             #view-documentation.active .grid-2-meta { display: flex !important; justify-content: center !important; align-items: center !important; gap: 9mm !important; }
@@ -602,20 +416,15 @@
             #view-documentation.active .doc-meta-card .form-group label::after { content: ':' !important; }
             #view-documentation.active .print-only-field { display: inline-block !important; background: transparent !important; color: #ffffff !important; border: none !important; padding: 0 !important; font-size: 10.5pt !important; font-weight: 900 !important; }
             #view-documentation.active .notes-group.empty-note, #view-documentation.active .photo-box.empty-photo { display: none !important; }
-            #view-documentation.active .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 1.9mm !important; margin-bottom: 0 !important; width: 100% !important; }
-            #view-documentation.active .location-card { background: #050505 !important; border: 1.5px solid #0a2447 !important; border-right: 4px solid #fbbf24 !important; border-radius: 7px !important; padding: 1.7mm 2.8mm !important; margin: 0 !important; overflow: hidden !important; break-inside: avoid !important; }
-            #view-documentation.active .loc-print-inline-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; width: 100% !important; }
-            #view-documentation.active .photos-grid-6 { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 2.3mm !important; width: 100% !important; }
-            #view-documentation.active .photo-box { border: 2.3px solid #0a2447 !important; padding: 0.9mm !important; border-radius: 6px !important; background: #050505 !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 21.5mm !important; height: 21.5mm !important; min-width: 21.5mm !important; max-width: 21.5mm !important; flex: 0 0 21.5mm !important; overflow: hidden !important; }
-            #view-documentation.active .preview-img { width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; aspect-ratio: 1 / 1 !important; object-fit: cover !important; object-position: center !important; border-radius: 3.5px !important; border: none !important; display: block !important; }
-            #view-documentation.active .notes-group { margin-top: 1.1mm !important; padding-top: 0.9mm !important; border-top: 1px dashed rgba(212, 175, 55, 0.35) !important; }
+            #view-documentation.active .doc-locations-list { display: flex !important; flex-direction: column !important; gap: 3.5mm !important; margin-bottom: 0 !important; width: 100% !important; }
+            #view-documentation.active .location-card { background: #050505 !important; border: 1.5px solid #0a2447 !important; border-right: 4px solid #fbbf24 !important; border-radius: 7px !important; padding: 3mm 4mm !important; margin: 0 !important; overflow: hidden !important; break-inside: avoid !important; }
+            #view-documentation.active .photos-grid-6 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 3mm !important; width: 100% !important; }
+            #view-documentation.active .photo-box { border: 2px solid #0a2447 !important; padding: 1.5mm !important; border-radius: 6px !important; background: #050505 !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; height: 39mm !important; overflow: hidden !important; }
+            #view-documentation.active .preview-img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; border-radius: 4px !important; border: none !important; display: block !important; }
+            #view-documentation.active .notes-group { margin-top: 2mm !important; padding-top: 1.5mm !important; border-top: 1px dashed rgba(212, 175, 55, 0.35) !important; }
             #view-documentation.active .notes-group label { display: none !important; }
-            #view-documentation.active .note-print { display: block !important; font-size: 9pt !important; padding: 0.8mm 2.5mm !important; line-height: 1.22 !important; text-align: right !important; background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 3.5px solid #fbbf24 !important; border-radius: 5px !important; color: #ffffff !important; }
+            #view-documentation.active .note-print { display: block !important; font-size: 9.8pt !important; padding: 1.2mm 3mm !important; line-height: 1.3 !important; text-align: right !important; background: #050505 !important; border: 1px solid rgba(251, 191, 36, 0.45) !important; border-right: 3.5px solid #fbbf24 !important; border-radius: 5px !important; color: #ffffff !important; }
             #view-documentation.active .note-print .note-prefix { color: #fbbf24 !important; font-weight: 900 !important; }
-            #view-documentation.active .doc-closing-page { display: flex !important; flex-direction: column !important; justify-content: space-between !important; width: 210mm !important; height: 297mm !important; max-height: 297mm !important; overflow: hidden !important; break-before: page !important; page-break-before: always !important; padding: 8mm !important; margin: 0 auto !important; background: #050505 !important; }
-            #view-documentation.active .closing-center-box { display: block !important; text-align: center !important; margin: auto 0 !important; padding: 8mm !important; width: 100% !important; }
-            #view-documentation.active .footer-main { text-align: center !important; font-size: 32pt !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1.3 !important; width: 100% !important; }
-            #view-documentation.active .footer-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; font-size: 12pt !important; font-weight: 800 !important; color: #fbbf24 !important; border-top: 2px solid #d4af37 !important; padding-top: 3mm !important; }
         }
     </style>
 </head>
@@ -810,14 +619,14 @@
                 </section>
 
                 <div class="doc-slots-hint no-print">
-                    الصفحة الأولى تتسع لـ ٦ مواقع (موقع في كل سطر) — حتى ٦ صور في سطر واحد مع تغطية أسفل كل موقع
+                    يمكنك إضافة حتى ١٢ موقعاً (١٠ مواقع في الصفحة الأولى + ٢ موقع في الصفحة الثانية) — حتى ٦ صور مكبرة في سطرين وتغطية لكل موقع
                 </div>
 
                 <div id="locationsContainerPage1" class="doc-locations-list"></div>
             </div>
 
             <div id="docPageTwoBanner" class="doc-page-divider-banner no-print">
-                <span>— الصفحة الثانية (المواقع ٧ إلى ١٢ — بدون ترويسة أو تاريخ عند الطباعة) —</span>
+                <span>— الصفحة الثانية (المواقع ١١ إلى ١٢ — بدون ترويسة أو تاريخ عند الطباعة) —</span>
             </div>
 
             <div class="doc-page-two empty-second-page" id="docPageTwo">
@@ -825,16 +634,7 @@
             </div>
 
             <div class="action-buttons-grid no-print" id="actionButtonsGrid">
-                <button type="button" class="btn-add-loc" id="addLocationBtn" onclick="addLocation()">+ إضافة موقع (متبقي ١١)</button>
-            </div>
-
-            <div class="doc-closing-page" id="docClosingPage">
-                <div></div>
-                <div class="closing-center-box"><div class="footer-main">والله ولي التوفيق</div></div>
-                <div class="footer-bottom">
-                    <div class="footer-right">قوة المهمات والواجبات الخاصة</div>
-                    <div class="footer-left">جهود التوثيق</div>
-                </div>
+                <button type="button" class="btn-add-loc" id="addLocationBtn" onclick="addLocation()">+ إضافة موقع (متبقي 11)</button>
             </div>
 
             <button type="button" class="btn-doc-print no-print" onclick="prepareAndPrint()">طباعة التقرير</button>
@@ -1147,7 +947,7 @@
         }
 
         function getPdfScale() {
-            return isIOSDevice() ? 1.75 : 2.25;
+            return isIOSDevice() ? 1.5 : 2;
         }
 
         function escapeHtml(text) {
@@ -1167,7 +967,6 @@
                 : '@media print { @page { size: A4 portrait !important; margin: 0 !important; } }';
         }
 
-        /* تحسين جودة الصورة عند الإدراج (دقة عالية وضغط خفيف مع الحفاظ على الشفافية عند PNG) */
         function compressImageFile(file, maxDimension, quality, callback) {
             const reader = new FileReader();
             reader.onload = function(event) {
@@ -1187,12 +986,9 @@
                     const canvas = document.createElement('canvas');
                     canvas.width = width;
                     canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.imageSmoothingEnabled = true;
-                    ctx.imageSmoothingQuality = 'high';
-                    ctx.drawImage(img, 0, 0, width, height);
+                    canvas.getContext('2d').drawImage(img, 0, 0, width, height);
                     const outputType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-                    callback(outputType === 'image/png' ? canvas.toDataURL('image/png') : canvas.toDataURL(outputType, quality));
+                    callback(canvas.toDataURL(outputType, quality));
                 };
                 img.onerror = () => callback(event.target.result);
                 img.src = event.target.result;
@@ -1214,17 +1010,11 @@
         function normalizeDocumentationPhotosForExport() {
             document.querySelectorAll('#view-documentation .location-card').forEach(card => {
                 const boxes = Array.from(card.querySelectorAll('.photo-box'));
-                const filledBoxes = boxes.filter(box => {
-                    const img = box.querySelector('.preview-img');
-                    return img && img.getAttribute('src') && img.getAttribute('src').trim() !== '';
-                });
                 const grid = card.querySelector('.photos-grid-6');
                 if (grid) {
-                    grid.style.setProperty('display', 'flex', 'important');
-                    grid.style.setProperty('flex-wrap', 'nowrap', 'important');
-                    grid.style.setProperty('align-items', 'center', 'important');
-                    grid.style.setProperty('justify-content', 'center', 'important');
-                    grid.style.setProperty('gap', filledBoxes.length === 1 ? '0px' : '9px', 'important');
+                    grid.style.setProperty('display', 'grid', 'important');
+                    grid.style.setProperty('grid-template-columns', 'repeat(3, minmax(0, 1fr))', 'important');
+                    grid.style.setProperty('gap', '12px', 'important');
                 }
                 boxes.forEach(box => {
                     const img = box.querySelector('.preview-img');
@@ -1235,21 +1025,15 @@
                         return;
                     }
                     box.style.setProperty('display', 'flex', 'important');
-                    box.style.setProperty('width', '84px', 'important');
-                    box.style.setProperty('height', '84px', 'important');
-                    box.style.setProperty('min-width', '84px', 'important');
-                    box.style.setProperty('max-width', '84px', 'important');
-                    box.style.setProperty('flex', '0 0 84px', 'important');
+                    box.style.setProperty('width', '100%', 'important');
+                    box.style.setProperty('height', '156px', 'important');
                     box.style.setProperty('border', '2.4px solid #0a2447', 'important');
-                    box.style.setProperty('padding', '3px', 'important');
+                    box.style.setProperty('padding', '5px', 'important');
                     box.style.setProperty('background', '#050505', 'important');
                     box.style.setProperty('overflow', 'hidden', 'important');
                     img.style.setProperty('display', 'block', 'important');
                     img.style.setProperty('width', '100%', 'important');
                     img.style.setProperty('height', '100%', 'important');
-                    img.style.setProperty('max-width', '100%', 'important');
-                    img.style.setProperty('max-height', '100%', 'important');
-                    img.style.setProperty('aspect-ratio', '1 / 1', 'important');
                     img.style.setProperty('object-fit', 'cover', 'important');
                     img.style.setProperty('object-position', 'center', 'important');
                 });
@@ -1259,17 +1043,10 @@
         function clearDocumentationExportInlineStyles() {
             document.querySelectorAll('#view-documentation .photos-grid-6, #view-documentation .photo-box, #view-documentation .preview-img').forEach(el => {
                 el.style.removeProperty('display');
-                el.style.removeProperty('flex-wrap');
-                el.style.removeProperty('align-items');
-                el.style.removeProperty('justify-content');
+                el.style.removeProperty('grid-template-columns');
                 el.style.removeProperty('gap');
-                el.style.removeProperty('flex');
                 el.style.removeProperty('width');
                 el.style.removeProperty('height');
-                el.style.removeProperty('min-width');
-                el.style.removeProperty('max-width');
-                el.style.removeProperty('max-height');
-                el.style.removeProperty('aspect-ratio');
                 el.style.removeProperty('border');
                 el.style.removeProperty('padding');
                 el.style.removeProperty('background');
@@ -1315,7 +1092,7 @@
                 await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
                 const canvas = await html2canvas(clone, {
-                    scale: isMatches ? (isIOSDevice() ? 1.5 : 2) : getPdfScale(),
+                    scale: isMatches ? (isIOSDevice() ? 1.25 : 1.75) : getPdfScale(),
                     useCORS: true,
                     backgroundColor: '#050505',
                     width: 794,
@@ -1333,8 +1110,8 @@
                 pdf.rect(0, 0, pageWidthMm, pageHeightMm, 'F');
 
                 if (!isMatches || renderedHeightMm <= pageHeightMm) {
-                    const imgData = canvas.toDataURL('image/png');
-                    pdf.addImage(imgData, 'PNG', 0, 0, pageWidthMm, isMatches ? renderedHeightMm : Math.min(renderedHeightMm, pageHeightMm));
+                    const imgData = canvas.toDataURL('image/jpeg', 0.96);
+                    pdf.addImage(imgData, 'JPEG', 0, 0, pageWidthMm, isMatches ? renderedHeightMm : Math.min(renderedHeightMm, pageHeightMm));
                 } else {
                     const pageHeightPx = Math.floor((canvas.width * pageHeightMm) / pageWidthMm);
                     let offsetY = 0;
@@ -1355,7 +1132,7 @@
                             pdf.rect(0, 0, pageWidthMm, pageHeightMm, 'F');
                         }
                         const sliceHeightMm = (sliceH * pageWidthMm) / canvas.width;
-                        pdf.addImage(sliceCanvas.toDataURL('image/png'), 'PNG', 0, 0, pageWidthMm, sliceHeightMm);
+                        pdf.addImage(sliceCanvas.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, pageWidthMm, sliceHeightMm);
 
                         offsetY += sliceH;
                         pageIndex++;
@@ -1404,7 +1181,6 @@
                 const pages = [document.getElementById('docPageOne')];
                 const p2 = document.getElementById('docPageTwo');
                 if (p2 && !p2.classList.contains('empty-second-page')) pages.push(p2);
-                pages.push(document.getElementById('docClosingPage'));
 
                 const { jsPDF } = window.jspdf;
                 const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
@@ -1427,11 +1203,11 @@
                         windowWidth: 794,
                         windowHeight: 1123
                     });
-                    const imgData = canvas.toDataURL('image/png');
+                    const imgData = canvas.toDataURL('image/jpeg', 0.94);
                     if (i > 0) pdf.addPage('a4', 'portrait');
                     pdf.setFillColor(5, 5, 5);
                     pdf.rect(0, 0, 210, 297, 'F');
-                    pdf.addImage(imgData, 'PNG', 0, 0, 210, 297);
+                    pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
                 }
 
                 pdf.save('تقرير_التوثيق_المصور.pdf');
@@ -1493,9 +1269,9 @@
                     await new Promise(r => setTimeout(r, 100));
 
                     const canvas = await html2canvas(clone, { scale: getPdfScale(), useCORS: true, allowTaint: true, backgroundColor: '#050505', width: 1122, height: 794, windowWidth: 1122, windowHeight: 794 });
-                    const imgData = canvas.toDataURL('image/png');
+                    const imgData = canvas.toDataURL('image/jpeg', 0.94);
                     if (i > 0) pdf.addPage('a4', 'landscape');
-                    pdf.addImage(imgData, 'PNG', 0, 0, 297, 210);
+                    pdf.addImage(imgData, 'JPEG', 0, 0, 297, 210);
                 }
 
                 pdf.save('توثيق_المباراة_أفقي.pdf');
@@ -1778,7 +1554,7 @@
         window.handleOfficialLogoUpload = function(input) {
             const file = input.files && input.files[0];
             if (!file) return;
-            compressImageFile(file, 1200, 0.96, function(dataUrl) {
+            compressImageFile(file, 500, 0.85, function(dataUrl) {
                 officialLogo1Src = dataUrl;
                 try { localStorage.setItem(OFFICIAL_MATCH_LOGO1_KEY, dataUrl); } catch (err) {}
                 syncOfficialLogoUI();
@@ -2171,8 +1947,7 @@
             return `${String(hour).padStart(2, '0')}:${minute} ${period}`;
         }
 
-        /* ٦ مواقع في الصفحة الأولى (موقع في كل سطر) + ٦ صور لكل موقع */
-        const LOCATIONS_PER_PAGE = 6;
+        const LOCATIONS_PER_PAGE = 10;
         const MAX_DOC_LOCATIONS = 12;
         const PHOTOS_PER_LOCATION = 6;
         let locationCount = 0;
@@ -2182,7 +1957,7 @@
             if (!file) return;
             const lbl = document.getElementById(`${slotKey}_lbl`);
             const img = document.getElementById(`${slotKey}_img`);
-            compressImageFile(file, 2048, 0.96, function(compressedUrl) {
+            compressImageFile(file, 1000, 0.78, function(compressedUrl) {
                 if (img) { img.src = compressedUrl; img.style.display = 'block'; }
                 if (lbl) lbl.style.display = 'none';
             });
@@ -2207,7 +1982,7 @@
             document.getElementById('printDateHijriText').textContent = document.getElementById('hijriDateDisplay').value.trim();
 
             const locationCards = Array.from(document.querySelectorAll('.location-card'));
-            locationCards.forEach(card => {
+            locationCards.forEach((card) => {
                 const noteGroup = card.querySelector('.notes-group');
                 const noteInput = card.querySelector('.note-input');
                 const notePrint = card.querySelector('.note-print');
@@ -2236,7 +2011,7 @@
         function renderLocationPhotoSlots(locId) {
             const card = document.getElementById(locId);
             if (!card) return;
-            const activeSlots = parseInt(card.dataset.activeSlots || '1', 10);
+            const activeSlots = parseInt(card.dataset.activeSlots || '6', 10);
             card.querySelectorAll('.photo-box').forEach((box, idx) => { box.style.display = idx < activeSlots ? 'block' : 'none'; });
             const addSlotBtn = card.querySelector('.btn-add-photo-slot');
             const removeSlotBtn = card.querySelector('.btn-remove-photo-slot');
@@ -2249,7 +2024,7 @@
         window.changeLocationPhotoSlots = function(locId, delta) {
             const card = document.getElementById(locId);
             if (!card) return;
-            const current = parseInt(card.dataset.activeSlots || '1', 10);
+            const current = parseInt(card.dataset.activeSlots || '6', 10);
             const next = current + delta;
             if (next < 1 || next > PHOTOS_PER_LOCATION) return;
             if (delta < 0) window.clearMediaSlot(`${locId}_m_${current}`);
@@ -2295,16 +2070,16 @@
             const card = document.createElement('div');
             card.className = 'location-card';
             card.id = locId;
-            card.dataset.activeSlots = '1';
+            card.dataset.activeSlots = '6';
 
             let photosHtml = '';
             for (let i = 1; i <= PHOTOS_PER_LOCATION; i++) {
                 const slotKey = `${locId}_m_${i}`;
-                photosHtml += `<div class="photo-box" style="${i === 1 ? 'display:block;' : 'display:none;'}"><div class="photo-box-header"><span>صورة ${toArabicDigits(i)}</span><button type="button" class="btn-clear-img" onclick="clearMediaSlot('${slotKey}')">تفريغ</button></div><label class="upload-label" id="${slotKey}_lbl" for="${slotKey}_file"><span class="upload-plus-sign">+</span><span class="upload-type-hint">صورة</span></label><input type="file" id="${slotKey}_file" accept="image/*" style="display:none" onchange="handleMediaUpload(this, '${slotKey}')"><img id="${slotKey}_img" class="preview-img" alt="صورة ${i}"></div>`;
+                photosHtml += `<div class="photo-box" style="display:block;"><div class="photo-box-header"><span>صورة ${toArabicDigits(i)}</span><button type="button" class="btn-clear-img" onclick="clearMediaSlot('${slotKey}')">تفريغ</button></div><label class="upload-label" id="${slotKey}_lbl" for="${slotKey}_file"><span class="upload-plus-sign">+</span><span class="upload-type-hint">صورة</span></label><input type="file" id="${slotKey}_file" accept="image/*" style="display:none" onchange="handleMediaUpload(this, '${slotKey}')"><img id="${slotKey}_img" class="preview-img" alt="صورة ${i}"></div>`;
             }
 
             card.innerHTML = `
-                <div class="loc-header"><div class="loc-title-wrap"><span class="loc-title">الموقع ${toArabicDigits(currentLocations + 1)}</span><span class="loc-page-badge">${currentLocations < LOCATIONS_PER_PAGE ? 'الصفحة ١' : 'الصفحة ٢'}</span><div class="loc-photo-controls"><span class="loc-photo-controls-label loc-slot-count-text">عدد الصور: ١ / ٦</span><button type="button" class="btn-photo-slot btn-add-photo-slot" onclick="changeLocationPhotoSlots('${locId}', 1)">+</button><button type="button" class="btn-photo-slot btn-remove-photo-slot" onclick="changeLocationPhotoSlots('${locId}', -1)" disabled>-</button></div></div><button type="button" class="btn-delete" onclick="removeLocation('${locId}')">حذف الموقع</button></div>
+                <div class="loc-header"><div class="loc-title-wrap"><span class="loc-title">الموقع ${toArabicDigits(currentLocations + 1)}</span><span class="loc-page-badge">${currentLocations < LOCATIONS_PER_PAGE ? 'الصفحة ١' : 'الصفحة ٢'}</span><div class="loc-photo-controls"><span class="loc-photo-controls-label loc-slot-count-text">عدد الصور: ٦ / ٦</span><button type="button" class="btn-photo-slot btn-add-photo-slot" onclick="changeLocationPhotoSlots('${locId}', 1)" disabled>+</button><button type="button" class="btn-photo-slot btn-remove-photo-slot" onclick="changeLocationPhotoSlots('${locId}', -1)">-</button></div></div><button type="button" class="btn-delete" onclick="removeLocation('${locId}')">حذف الموقع</button></div>
                 <div class="loc-print-inline-row"><div class="photos-grid-6" id="${locId}_photos">${photosHtml}</div></div>
                 <div class="form-group notes-group" id="${locId}_noteGroup"><label>تغطية</label><input type="text" class="note-input screen-only-field" placeholder="أضف تغطية حول الموقع إن وجدت..."><div class="note-print print-only-field"></div></div>
             `;
